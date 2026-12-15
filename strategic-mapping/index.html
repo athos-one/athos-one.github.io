@@ -15,7 +15,7 @@
 (function(){var BASE='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
 var q=new URLSearchParams(location.search),o=new URLSearchParams();
 var pj=document.documentElement.dataset.forma==='pj'||q.get('f')==='pj';if(pj){o.set('f','pj');document.title='ATHOS Strategic Mapping · Empresas · ATHOS One'}
-var c=(q.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(c)o.set('c',c);
+var c=(q.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(c)o.set('cod',c);
 var s=o.toString();document.getElementById('sm').src=BASE+(s?'?'+s:'');})();
 </script>
 </body>
