@@ -225,7 +225,7 @@ svg.graf{width:100%;height:190px;display:block}
 .and .habil{font-size:15px}.and .habil b{color:var(--azul);font-weight:600}
 blockquote{margin:28px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--vivo);font:italic 400 clamp(22px,2.4vw,28px)/1.3 var(--ser);color:var(--azul)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.inst-logos{padding:clamp(48px,6vw,80px) 0;background:var(--claro)}
+.inst-logos{padding:clamp(48px,6vw,80px) 0;background:#fff}
 .inst-logos h2{text-align:center;font-size:clamp(20px,2.2vw,26px);color:var(--azul)}
 .logos{list-style:none;margin:clamp(28px,4vw,44px) auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(22px,3vw,38px) clamp(20px,2.4vw,30px);max-width:1080px}
 .logos li{display:flex;align-items:center;justify-content:center;height:64px}
@@ -375,6 +375,37 @@ footer p span{display:block}
   </div>
 </section>
 
+<!-- NÚMEROS -->
+<section class="band" id="cenario">
+  <div class="wrap">
+    <span class="lab">O cenário</span>
+    <h2>O maior risco é não ter um planejamento.</h2>
+    <div class="nums">
+      <div><b>4,12 mi</b><p>afastamentos temporários concedidos pelo INSS em 2025, cerca de 17% a mais que em 2024</p><small>Fonte: INSS, 2025</small></div>
+      <div><b>R$ 8.475,55</b><p>teto dos benefícios do INSS em 2026, mesmo para quem ganha muito mais</p><small>Fonte: INSS, 2026</small></div>
+      <div><b>76,6 anos</b><p>expectativa de vida ao nascer no Brasil, com o tempo de aposentadoria cada vez mais longo</p><small>Fonte: IBGE, 2024</small></div>
+      <div><b>12% a 25%</b><p>do patrimônio pode ser consumido por impostos e custos de inventário</p><small>Estimativa com ITCMD, honorários e custas</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- GESTÃO DE RISCOS: checklist -->
+<section class="band navy" id="riscos">
+  <div class="wrap">
+    <span class="lab">Mapa rápido de riscos</span>
+    <h2>Quantas dessas respostas você já tem?</h2>
+    <p class="lead">Marque o que já está resolvido. Leva menos de um minuto e nada sai deste aparelho.</p>
+    <div class="chk">
+      <div class="itens" id="itens"></div>
+      <div class="anel">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/><circle id="arco" cx="100" cy="100" r="84" fill="none" stroke="#38B6FF" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset .4s"/><text id="anelN" x="100" y="108" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial" font-weight="700" font-size="44">0/6</text><text x="100" y="134" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Titillium Web,Arial" font-size="14">pontos resolvidos</text></svg>
+        <p id="anelM"></p>
+        <div class="acoes" style="justify-content:center"><a class="btn p" href="#contato">Revisar os pontos em aberto</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SIMULADORES -->
 <section class="band sim" id="simuladores">
   <div class="wrap">
@@ -455,23 +486,6 @@ footer p span{display:block}
   </div>
 </section>
 
-<!-- GESTÃO DE RISCOS: checklist -->
-<section class="band navy" id="riscos">
-  <div class="wrap">
-    <span class="lab">Mapa rápido de riscos</span>
-    <h2>Quantas dessas respostas você já tem?</h2>
-    <p class="lead">Marque o que já está resolvido. Leva menos de um minuto e nada sai deste aparelho.</p>
-    <div class="chk">
-      <div class="itens" id="itens"></div>
-      <div class="anel">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/><circle id="arco" cx="100" cy="100" r="84" fill="none" stroke="#38B6FF" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset .4s"/><text id="anelN" x="100" y="108" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial" font-weight="700" font-size="44">0/6</text><text x="100" y="134" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Titillium Web,Arial" font-size="14">pontos resolvidos</text></svg>
-        <p id="anelM"></p>
-        <div class="acoes" style="justify-content:center"><a class="btn p" href="#contato">Revisar os pontos em aberto</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- MÉTODO -->
 <section class="band light" id="metodo">
   <div class="wrap">
@@ -496,10 +510,10 @@ footer p span{display:block}
     <p class="lead">O planejamento integra estratégia, gestão de riscos e instrumentos em uma única arquitetura patrimonial.</p>
     <div class="ins">
       <article><h3>Proteger</h3><span class="sub">renda e saúde</span><ul><li>Seguro de vida</li><li>Seguro de renda profissional</li><li>Responsabilidade civil profissional</li><li>Planos de saúde</li><li>Planos odontológicos</li></ul></article>
-      <article><h3>Construir</h3><span class="sub">futuro e aposentadoria</span><ul><li>Previdência privada (PGBL e VGBL)</li><li>Planejamento previdenciário além do INSS</li><li>Consórcios</li><li>Créditos e financiamentos</li><li>Soluções bancárias</li></ul></article>
+      <article><h3>Construir</h3><span class="sub">futuro e aposentadoria</span><ul><li>Consórcios</li><li>Créditos e financiamentos</li><li>Soluções bancárias</li><li>Previdência privada (PGBL e VGBL)</li><li>Planejamento previdenciário além do INSS</li></ul></article>
       <article><h3>Preservar</h3><span class="sub">família e empresa</span><ul><li>Seguros para sucessão e liquidez</li><li>Estruturação patrimonial</li><li>Holding, com advogados e contadores</li></ul></article>
     </div>
-    <p class="aviso">Primeiro o estudo, depois o instrumento. Indicamos qual usar, em que valor e por quê, conforme a sua realidade, e, se você quiser, conduzimos a contratação e o acompanhamento.</p>
+    <p class="aviso">Primeiro o diagnóstico, depois o instrumento. Indicamos qual usar, em que valor e por quê, conforme a sua realidade. E realizamos a contratação e o acompanhamento.</p>
   </div>
 </section>
 
@@ -508,7 +522,7 @@ footer p span{display:block}
   <div class="wrap">
     <h2>Seguradoras, operadoras e administradoras</h2>
     <ul class="logos">
-      <li><img src="img/logos/mag.png" alt="MAG Seguros" loading="lazy" style="width:3.86rem"></li>
+      <li><img src="img/logos/mag.png" alt="MAG Seguros" loading="lazy" style="width:3.86rem;position:relative;top:4px"></li>
       <li><img src="img/logos/azos.png" alt="Azos" loading="lazy" style="width:6.22rem"></li>
       <li><img src="img/logos/metlife.png" alt="MetLife" loading="lazy" style="width:7.45rem"></li>
       <li><img src="img/logos/prudential.png" alt="Prudential" loading="lazy" style="width:7.67rem"></li>
@@ -529,22 +543,8 @@ footer p span{display:block}
       <li><img src="img/logos/mapfre.png" alt="Mapfre Consórcios" loading="lazy" style="width:4.71rem"></li>
       <li><img src="img/logos/embracon.png" alt="Embracon" loading="lazy" style="width:7.39rem"></li>
       <li><img src="img/logos/rodobens.png" alt="Rodobens" loading="lazy" style="width:7.75rem"></li>
-      <li><img src="img/logos/brconsorcios.png" alt="BR Consórcios" loading="lazy" style="width:3.71rem"></li>
+      <li><img src="img/logos/brconsorcios.png" alt="BR Consórcios" loading="lazy" style="width:4.01rem"></li>
     </ul>
-  </div>
-</section>
-
-<!-- NÚMEROS -->
-<section class="band" id="cenario">
-  <div class="wrap">
-    <span class="lab">O cenário</span>
-    <h2>O maior risco é não ter um planejamento.</h2>
-    <div class="nums">
-      <div><b>4,12 mi</b><p>afastamentos temporários concedidos pelo INSS em 2025, cerca de 17% a mais que em 2024</p><small>Fonte: INSS, 2025</small></div>
-      <div><b>R$ 8.475,55</b><p>teto dos benefícios do INSS em 2026, mesmo para quem ganha muito mais</p><small>Fonte: INSS, 2026</small></div>
-      <div><b>76,6 anos</b><p>expectativa de vida ao nascer no Brasil, com o tempo de aposentadoria cada vez mais longo</p><small>Fonte: IBGE, 2024</small></div>
-      <div><b>12% a 25%</b><p>do patrimônio pode ser consumido por impostos e custos de inventário</p><small>Estimativa com ITCMD, honorários e custas</small></div>
-    </div>
   </div>
 </section>
 
@@ -755,8 +755,8 @@ passo(0);
 
 /* FAQ */
 const FQ=[['O que é Arquitetura Patrimonial?','É o planejamento integrado de proteção, crescimento e continuidade do patrimônio. Em vez de produtos isolados, uma estrutura coerente com a sua renda, a sua família, a sua empresa e o seu momento de vida.'],
-['A ATHOS One vende produtos?','O foco não é vender produtos. Seguros, previdência, consórcios, planos de saúde e odontológicos são instrumentos, indicados a partir da anamnese e do estudo da sua realidade. A ATHOS One atua como corretora registrada na SUSEP e representa você, o cliente.'],
-['Posso contratar um instrumento diretamente?','Pode. Se você já sabe o que quer, como um plano de saúde ou um seguro de vida, fazemos a contratação. O mais comum, porém, é o instrumento sair do planejamento, para que o valor e a cobertura façam sentido no conjunto.'],
+['A ATHOS One vende produtos?','Sim, a ATHOS One é uma corretora registrada na SUSEP e contrata os instrumentos para você. Mas não trabalhamos para empurrar produto: primeiro estudamos a sua realidade, e só depois indicamos o que faz sentido. Não é sobre vender, é sobre atender. Representamos você, cliente, junto às seguradoras, operadoras e administradoras.'],
+['Posso contratar um instrumento diretamente?','Sim, pode. Se você já sabe o que quer, como um plano de saúde, um seguro de vida ou um consórcio, fazemos a contratação. O mais comum, porém, é o instrumento sair do planejamento, para que o valor e a cobertura façam sentido no conjunto.'],
 ['O diagnóstico tem custo?','O diagnóstico inicial é gratuito e sem compromisso de contratação.'],
 ['Vocês atendem empresas?','Sim. Atendemos clínicas, escritórios e empresas, com foco em continuidade do negócio, proteção dos sócios e benefícios para a equipe, integrados ao patrimônio pessoal dos sócios.'],
 ['O atendimento é presencial ou online?','Os dois. Atendemos presencialmente em João Pessoa-PB e online para qualquer cidade.'],
