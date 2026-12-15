@@ -602,12 +602,12 @@ $('pLib').onclick=()=>perfil('lib');$('pEmp').onclick=()=>perfil('emp');
 perfil('lib');
 
 /* SIMULADORES: abas */
-const SIMS=[['s-renda','Renda em risco'],['s-apos','Aposentadoria'],['s-suc','Sucessão'],['s-ir','Imposto de renda']];
+const SIMS=[['s-renda','Renda em risco'],['s-ir','Imposto de renda'],['s-apos','Aposentadoria'],['s-suc','Sucessão']];
 const abasS=$('abasSim');
 abasS.innerHTML=SIMS.map((s,k)=>`<button class="aba" role="tab" aria-selected="${k==0}" data-k="${k}">${s[1]}</button>`).join('');
 abasS.addEventListener('click',e=>{const b=e.target.closest('.aba');if(!b)return;const k=+b.dataset.k;
   abasS.querySelectorAll('.aba').forEach(x=>x.setAttribute('aria-selected',x===b));
-  SIMS.forEach((s,i)=>$(s[0]).hidden=i!==k);if(k==1)apos();});
+  SIMS.forEach((s,i)=>$(s[0]).hidden=i!==k);if(SIMS[k][0]=='s-apos')apos();});
 
 const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
 const bar=(lab,val,w,cls='')=>`<div class="barra ${cls}"><span>${lab}<b>${val}</b></span><i><em style="width:${Math.max(0,Math.min(100,w))}%"></em></i></div>`;
