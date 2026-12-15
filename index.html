@@ -31,6 +31,8 @@ p{margin:0}
 .light{background:var(--claro)}
 .lab{display:block;font:600 15px var(--txt);color:var(--vivo);margin-bottom:14px}
 .dark .lab,.navy .lab,.hero .lab{color:var(--ciano)}
+.hero .lab{font-size:18.5px}
+@media(max-width:640px){.hero .lab{font-size:clamp(14.5px,4.4vw,17px);line-height:1.4}.hero .lab2{display:block}}
 .lead{font-size:18.5px;color:var(--cinza);max-width:640px;margin-top:18px}
 .dark .lead,.navy .lead,.hero .lead,.fim .lead{color:rgba(255,255,255,.72)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 15.5px var(--tit);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
@@ -285,7 +287,7 @@ footer p span{display:block}
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <span class="lab">Arquitetura Patrimonial para profissionais liberais e empresas</span>
+      <span class="lab">Arquitetura Patrimonial <span class="lab2">para profissionais liberais e empresas</span></span>
       <h1>Quem constrói com o próprio trabalho <span class="ser">precisa de uma estrutura.</span></h1>
       <p class="lead">Planejamento financeiro, previdenciário e sucessório, com gestão de riscos e proteção de renda, desenhado a partir de um estudo da sua realidade. Primeiro o diagnóstico, depois os instrumentos.</p>
       <div class="acoes">
@@ -355,7 +357,7 @@ footer p span{display:block}
     <div class="topo">
       <div>
         <span class="lab">Para quem</span>
-        <h2>Quem vive do próprio trabalho precisa de estrutura.</h2>
+        <h2>Quem vive do próprio trabalho precisa de um planejamento estruturado.</h2>
       </div>
       <div class="troca" role="group" aria-label="Escolha o perfil">
         <button type="button" id="pLib" aria-pressed="true">Profissional liberal</button>
