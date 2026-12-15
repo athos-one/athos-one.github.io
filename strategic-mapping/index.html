@@ -366,7 +366,7 @@ function campo(q){
 }
 function render(){
  var S=secs();if(i>=S.length)i=S.length-1;
- if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">Tempo estimado: '+(FORMA==='pj'?'10 a 12':'20 a 25')+' minutos. As perguntas que não se aplicam a você não aparecem.</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
+ if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">O preenchimento leva em média 20 minutos.</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
  var s=S[i];$('#bv').style.visibility='visible';$('#ba').textContent=i===S.length-1?'Enviar':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
  app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+s.q.filter(vis).map(campo).join('')+'</div>';
 }
