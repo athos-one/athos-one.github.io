@@ -1,22 +1,431 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-forma="pf">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATHOS Strategic Mapping · ATHOS One</title>
-<meta name="description" content="ATHOS Strategic Mapping: questionário da ATHOS One para entender a sua realidade e montar o seu planejamento.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
-<style>html,body{margin:0;height:100%;background:#F3F6FB}iframe{border:0;width:100%;height:100%;display:block}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001F62;--az:#0456C6;--cy:#38B6FF;--mu:#6B7280;--li:#A6A6A6;--bg:#F4F7FC;--er:#C62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1B2333;font:16px/1.5 'Open Sans',system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 18px 26px}
+.hd{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.hd img{width:52px;height:52px}
+.hd h1{margin:0;font:700 22px/1.2 Montserrat,sans-serif;letter-spacing:.01em}
+.hd p{margin:2px 0 0;color:var(--cy);font:600 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.bar{max-width:760px;margin:16px auto 0;height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cy);transition:width .3s}
+.pg{max-width:760px;margin:0 auto;padding:18px 14px 16px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,31,98,.08);padding:22px 20px;margin-bottom:14px}
+.sec-n{color:var(--az);font:600 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+h2{margin:4px 0 6px;font:700 21px/1.25 Montserrat,sans-serif;color:var(--navy)}
+.sec-d{color:var(--mu);margin:0 0 4px}
+.q{margin-top:22px}
+.q>label,.q>.lb{display:block;font-weight:600;color:var(--navy);margin-bottom:4px}
+.q .r{color:var(--az)}
+.q .d{color:var(--mu);font-size:14px;margin:0 0 8px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #D5DCE8;border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--az);box-shadow:0 0 0 3px rgba(4,86,198,.12)}
+.money{position:relative}.money span{position:absolute;left:12px;top:11px;color:var(--mu)}.money input{padding-left:40px}
+.ops{display:grid;gap:8px}
+.op{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #D5DCE8;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.op input{margin:4px 0 0;accent-color:var(--az);width:18px;height:18px;flex:none}
+.op.on{border-color:var(--az);background:#EEF4FD}
+.esc{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.esc button{font:600 15px 'Open Sans';padding:10px 0;border:1.5px solid #D5DCE8;border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.esc button.on{background:var(--az);border-color:var(--az);color:#fff}
+.esc-l{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;margin-top:4px}
+.info{background:#EEF4FD;border-left:4px solid var(--cy);padding:10px 12px;border-radius:8px;color:var(--navy)}
+.rep{border:1.5px dashed #C9D3E3;border-radius:10px;padding:12px;margin-bottom:8px;display:grid;gap:8px;grid-template-columns:2fr 1fr 1.4fr auto;align-items:end}
+.rep.s4{grid-template-columns:2fr .8fr .8fr 1.3fr auto}
+.rep small{display:block;color:var(--mu);font-size:12px}
+.rep .x,.fl .x{border:0;background:none;color:var(--er);font-size:22px;cursor:pointer;line-height:1;padding:6px}
+.add{border:1.5px solid var(--az);color:var(--az);background:#fff;border-radius:10px;padding:9px 14px;font:600 14px 'Open Sans';cursor:pointer}
+.fl{display:flex;justify-content:space-between;align-items:center;background:#F4F7FC;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px}
+.up{display:inline-block;border:1.5px solid var(--az);color:var(--az);border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.up input{display:none}
+.err{color:var(--er);font-size:14px;margin-top:6px}
+.q.bad input,.q.bad textarea,.q.bad .op{border-color:var(--er)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 10px rgba(0,31,98,.08);padding:12px 14px}
+.nav div{max-width:760px;margin:0 auto;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.btn{font:700 15px Montserrat,sans-serif;border-radius:10px;padding:13px 22px;border:0;cursor:pointer}
+.btn.p{background:var(--az);color:#fff}.btn.p:disabled{opacity:.5;cursor:wait}
+.btn.s{background:#fff;color:var(--navy);border:1.5px solid #D5DCE8}
+.cont{color:var(--mu);font-size:13px}
+.ok{text-align:center;padding:36px 20px}
+.ok h2{font-size:24px}
+.ok .pr{display:inline-block;background:#EEF4FD;color:var(--navy);font:700 16px Montserrat;padding:8px 14px;border-radius:8px;margin:10px 0}
+footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-width:760px;margin:0 auto;padding:4px 14px 110px}footer.rod a{color:var(--mu)}footer.rod span{white-space:nowrap}
+@media(max-width:560px){.rep,.rep.s4{grid-template-columns:1fr 1fr}.rep .nm{grid-column:1/-1}.esc button{font-size:13px;padding:9px 0}.hd h1{font-size:19px}}
+</style>
 </head>
 <body>
-<iframe id="sm" title="ATHOS Strategic Mapping" allow="clipboard-write"></iframe>
+<header><div class="hd"><img src="data:image/webp;base64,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" alt="ATHOS One"><div><h1 id="tt">ATHOS Strategic Mapping</h1><p id="st"></p></div></div><div class="bar"><i id="pb"></i></div></header>
+<main class="pg" id="app"></main>
+<footer class="rod"><span>ATHOS One | Arquitetura Patrimonial</span> · <span>Proteção • Crescimento • Continuidade</span><br><span>Athos Corretora LTDA</span> · <span>CNPJ 63.097.856/0001-47</span> · <span>Registro SUSEP nº 252174052</span><br><span><a href="mailto:atendimento@athosone.com.br">atendimento@athosone.com.br</a></span> · <span><a href="https://wa.me/5583991443695" target="_blank" rel="noopener">WhatsApp (83) 99144-3695</a></span> · <span><a href="https://instagram.com/athos.one" target="_blank" rel="noopener">Instagram @athos.one</a></span></footer>
+<div class="nav" id="nav"><div><button class="btn s" id="bv">Voltar</button><span class="cont" id="cn"></span><button class="btn p" id="ba">Continuar</button></div></div>
 <script>
-(function(){var BASE='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
-var q=new URLSearchParams(location.search),o=new URLSearchParams();
-var pj=document.documentElement.dataset.forma==='pj'||q.get('f')==='pj';if(pj){o.set('f','pj');document.title='ATHOS Strategic Mapping · Empresas · ATHOS One'}
-var c=(q.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(c)o.set('cod',c);
-var s=o.toString();document.getElementById('sm').src=BASE+(s?'?'+s:'');})();
+var FORMA=document.documentElement.getAttribute('data-forma')==='pj'?'pj':'pf',CODIGO=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20),URL_BASE='https://athosone.com.br/strategic-mapping/',EXEC='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
+</script>
+<script>
+/* ATHOS Strategic Mapping · Pessoas e famílias. Cada campo tem chave fixa (k). */
+var SIM_NAO=['Sim','Não'];
+var UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+var temConj=function(A){return /Casad|Amasiad|União/.test(A.civil||'')};
+var NAO_TENHO=function(v){return v&&!/^(Não|Nenhum|Não possuo|Não tenho)/.test(v)};
+var algumMarcado=function(v){return Array.isArray(v)&&v.some(function(x){return !/^(Não|Nenhum)/.test(x)})};
+var FORM_PF={
+ titulo:'ATHOS Strategic Mapping',
+ sub:'Pessoas e famílias',
+ intro:'Este mapeamento nos ajuda a entender a sua realidade e a construir um planejamento completo de proteção, crescimento e continuidade. Responda com calma: você pode parar e continuar depois neste mesmo aparelho. Valores aproximados bastam.',
+ secoes:[
+ {t:'Antes de começar',q:[
+  {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento, inclusive dados de saúde, exclusivamente para análise e elaboração do meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo'],r:1}
+ ]},
+ {t:'Você e sua família',d:'Conhecer você e quem está ao seu redor é o ponto de partida do planejamento.',q:[
+  {k:'nome',t:'txt',l:'Nome e sobrenome',r:1},
+  {k:'nasc',t:'date',l:'Data de nascimento',r:1},
+  {k:'sexo',t:'one',l:'Sexo',d:'Usado no cálculo de expectativa de vida e nas regras do INSS.',o:['Feminino','Masculino'],r:1},
+  {k:'escol',t:'one',l:'Escolaridade',o:['Ensino Médio','Ensino Técnico/Profissionalizante','Ensino Superior (Graduação)','Pós-graduação (Especialização e MBA)','Mestrado, Doutorado ou Pós-doutorado']},
+  {k:'cidade',t:'txt',l:'Cidade'},
+  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS,d:'O imposto sobre herança (ITCMD) muda de estado para estado.'},
+  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1},
+  {k:'email',t:'email',l:'E-mail',r:1},
+  {k:'civil',t:'one',l:'Estado civil',o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']},
+  {k:'regime',t:'one',l:'Regime de bens',s:temConj,o:['Comunhão parcial de bens','Comunhão universal de bens','Separação total de bens','Participação final nos aquestos','União estável sem contrato','Não sei']},
+  {k:'conjIdade',t:'int',l:'Idade do(a) cônjuge ou companheiro(a)',s:temConj},
+  {k:'conjSexo',t:'one',l:'Sexo do(a) cônjuge ou companheiro(a)',s:temConj,o:['Feminino','Masculino']},
+  {k:'conjRenda',t:'money',l:'Renda mensal do(a) cônjuge ou companheiro(a)',s:temConj,d:'Deixe em branco se não tiver renda.'},
+  {k:'dependem',t:'multi',l:'Além dos filhos, alguém mais depende de você financeiramente?',o:['Ninguém','Cônjuge','Pais','Sogros','Outros parentes']},
+  {k:'temFilhos',t:'one',l:'Tem filhos?',o:SIM_NAO},
+  {k:'filhos',t:'filhos',l:'Seus filhos',d:'Para cada filho: nome, idade e quanto custa por mês com educação (mensalidade, cursos, transporte e material).',s:function(A){return A.temFilhos==='Sim'}},
+  {k:'estudos',t:'one',l:'Gostaria de garantir os estudos dos seus filhos mesmo diante de um imprevisto?',s:function(A){return A.temFilhos==='Sim'},o:['Sim','Não','Nunca pensei sobre isso','Não estão mais estudando']}
+ ]},
+ {t:'Seus objetivos',d:'Antes dos números, queremos entender o que é importante para você.',q:[
+  {k:'conquistar',t:'multi',l:'O que você deseja conquistar?',o:['Segurança financeira','Independência financeira','Aposentadoria tranquila','Proteção da família','Construção de patrimônio','Organização financeira','Economia tributária','Planejamento sucessório','Qualidade de vida']},
+  {k:'preocupacao',t:'long',l:'Qual é sua maior preocupação financeira hoje?',d:'Se pudesse resolver apenas UM problema financeiro nos próximos cinco anos, qual seria?'},
+  {k:'importante',t:'one',l:'O que é mais importante para você hoje?',o:['Garantir renda mesmo em imprevistos','Proteger minha família caso algo aconteça comigo','Construir patrimônio para o futuro','Organizar a sucessão sem burocracia','Aposentadoria tranquila','Reduzir riscos e incertezas','Estar preparado para emergências médicas']},
+  {k:'espera',t:'long',l:'O que você espera deste planejamento?'},
+  {k:'momento',t:'one',l:'Em que momento da vida você se identifica hoje?',o:['Começando a vida profissional e a família','Carreira definida, ainda crescendo em renda e organizando a família','Carreira e família estáveis; foco em construir patrimônio e aproveitar a vida','Quero reduzir riscos e proteger o que já conquistei','Preparando a aposentadoria','Já vivo do que acumulei, sem depender do trabalho']}
+ ]},
+ {t:'Profissão e renda',d:'Sua capacidade de gerar renda é o seu maior patrimônio.',q:[
+  {k:'profissao',t:'txt',l:'Profissão',d:'Exemplo: médico, advogado, engenheiro, dentista, contador.'},
+  {k:'ocupacao',t:'txt',l:'Ocupação principal hoje',d:'Exemplo: médico autônomo, empresário, servidor público, sócio de clínica.'},
+  {k:'regimeProf',t:'one',l:'Regime profissional',o:['CLT','Profissional liberal (com conselho de classe)','Servidor público (regime próprio)','Autônomo (sem conselho de classe)','MEI','Empresário(a) ou sócio(a)','Múltiplos vínculos','Produtor rural','Aposentado(a)']},
+  {k:'tempo',t:'one',l:'Há quanto tempo atua profissionalmente?',o:['0 a 2 anos','3 a 7 anos','8 a 20 anos','Mais de 20 anos','Em transição para a aposentadoria','Aposentado(a)']},
+  {k:'saudeAtua',t:'one',l:'Se você é profissional da saúde, como atua?',o:['Cirurgia ou especialidade cirúrgica','Procedimentos invasivos ou UTI','Ambulatório e consultório','Gestão, docência ou pesquisa','Não sou profissional da saúde']},
+  {k:'marque',t:'multi',l:'Marque o que se aplica à sua atuação',o:['Consultório ou clínica própria','Tenho sócios','Tenho funcionários','Plantões noturnos frequentes','Nenhuma das opções']},
+  {k:'dependeTrab',t:'one',l:'Sua renda depende diretamente do seu trabalho?',o:['Totalmente','Parcialmente','Não depende']},
+  {k:'rendaTrib',t:'money',l:'Renda mensal tributável (bruta)',d:'Salário, pró-labore, honorários, aluguéis e aposentadoria, antes dos descontos.'},
+  {k:'rendaIsenta',t:'money',l:'Renda mensal isenta',d:'Lucros e dividendos distribuídos pela empresa, por exemplo.'},
+  {k:'rendaOutras',t:'money',l:'Outras rendas mensais',d:'Deixe em branco se não tiver.'},
+  {k:'estab',t:'one',l:'Como é a estabilidade da sua renda?',o:['Muito estável','Sofre pequenas variações','Oscila bastante']},
+  {k:'composicao',t:'multi',l:'Como sua renda é composta?',o:['Salário CLT','Pró-labore','Distribuição de lucros','Honorários','Aluguéis','Dividendos','Aposentadoria','Outros']},
+  {k:'qtdDep',t:'one',l:'Quantas pessoas dependem da sua renda?',o:['Nenhuma','1','2','3','4','5 ou mais']},
+  {k:'manterPadrao',t:'one',l:'Se você parasse de trabalhar hoje, por quanto tempo sua família manteria o padrão de vida só com os recursos disponíveis?',o:['Menos de 1 mês','1 a 3 meses','3 a 6 meses','6 a 12 meses','Mais de 1 ano','Não sei']},
+  {k:'evolucao',t:'one',l:'Nos últimos cinco anos, sua renda:',o:['Aumentou muito','Aumentou um pouco','Permaneceu igual','Diminuiu','Oscila bastante']},
+  {k:'aumentar',t:'one',l:'Acredita que sua renda pode aumentar significativamente nos próximos anos?',o:['Sim','Talvez','Não','Nunca pensei nisso']},
+  {k:'substituir',t:'multi',l:'Se ficasse seis meses sem poder trabalhar, como sua renda seria substituída?',o:['Reserva financeira','Venda de patrimônio','Empréstimos','Ajuda da família','Seguro','INSS','Nunca pensei nisso','Não teria nenhuma fonte']}
+ ]},
+ {t:'Saúde',d:'Estas respostas influenciam a aceitação e o custo de seguros. Ficam em sigilo e são usadas só no seu planejamento.',q:[
+  {k:'peso',t:'int',l:'Peso (kg)'},
+  {k:'altura',t:'int',l:'Altura (cm)'},
+  {k:'tratamento',t:'one',l:'Está fazendo algum tratamento de saúde (médico, psicológico ou terapêutico)?',o:SIM_NAO,x:'Qual?'},
+  {k:'cirurgia',t:'one',l:'Fez alguma cirurgia ou internação nos últimos cinco anos?',o:SIM_NAO,x:'Qual?'},
+  {k:'condicoes',t:'multi',l:'Você tem ou já teve alguma destas condições?',o:['Diabetes','Pressão alta','Doença cardiovascular (infarto, AVC, arritmia)','Câncer','Nenhuma']},
+  {k:'alcool',t:'one',l:'Consumo de bebida alcoólica',o:['Não bebo','Socialmente (até 2 vezes por semana)','Frequentemente (3 ou mais vezes por semana)']},
+  {k:'tabaco',t:'one',l:'Uso de tabaco (inclui cigarro eletrônico, vape e narguilé)',o:['Nunca fumei','Sou fumante','Fumo ocasionalmente','Ex-fumante, parei há menos de 5 anos','Ex-fumante, parei há mais de 5 anos']},
+  {k:'histFam',t:'multi',l:'Histórico de doenças graves na família (pais, irmãos, avós)',o:['Não','Alzheimer','Câncer','Diabetes','Doenças cardiovasculares','Parkinson','Outra']},
+  {k:'risco',t:'multi',l:'Pratica alguma atividade de risco (nos últimos 12 meses)?',o:['Não','Esportes aéreos','Esportes aquáticos ou mergulho','Motocross, rally ou montanhismo','Lutas em nível competitivo','Outra']},
+  {k:'ativFis',t:'multi',l:'Atividade física',o:['Não pratico','Musculação (3 ou mais vezes por semana)','Caminhada ou corrida (3 ou mais vezes por semana)','Ciclismo (3 ou mais vezes por semana)','Esportes recreativos (2 ou mais vezes por semana)','Pratico só de vez em quando']},
+  {k:'plano',t:'one',l:'Tem plano de saúde?',o:['Não tenho','Sim, individual','Sim, familiar','Sim, empresarial (PJ)','Sim, por entidade de classe (OAB, CRM, CRO e outras)']},
+  {k:'operadora',t:'txt',l:'Operadora do plano',s:function(A){return NAO_TENHO(A.plano)}},
+  {k:'custoPlano',t:'money',l:'Custo mensal do plano',s:function(A){return NAO_TENHO(A.plano)}},
+  {k:'carteirinha',t:'file',l:'Foto da carteirinha (frente e verso)',d:'Para avaliarmos redução de custo ou melhora de cobertura. Nada muda sem a sua autorização.',s:function(A){return NAO_TENHO(A.plano)}}
+ ]},
+ {t:'Organização financeira',d:'Como o dinheiro entra, sai e fica guardado.',q:[
+  {k:'custoMensal',t:'money',l:'Custo mensal aproximado da família',d:'Moradia, alimentação, contas, transporte, saúde, educação, lazer e demais gastos.',r:1},
+  {k:'controle',t:'one',l:'Você faz controle financeiro?',o:['Sim, organizado e atualizado','Sim, básico e sem regularidade','Já tentei, mas não mantive','Nunca fiz']},
+  {k:'aporte',t:'money',l:'Em média, quanto consegue investir por mês?'},
+  {k:'aumentarCap',t:'one',l:'Nos próximos 12 meses, sua capacidade de investir deve:',o:['Aumentar bastante','Aumentar um pouco','Ficar igual','Diminuir']},
+  {k:'reservaMeses',t:'one',l:'Reserva de emergência',o:['Não tenho','Até 1 mês de despesas','2 a 3 meses','4 a 5 meses','Cerca de 6 meses','Mais de 6 meses']},
+  {k:'reservaValor',t:'money',l:'Valor aproximado da reserva',s:function(A){return NAO_TENHO(A.reservaMeses)}},
+  {k:'reservaOnde',t:'multi',l:'Onde a reserva está aplicada?',s:function(A){return NAO_TENHO(A.reservaMeses)},o:['Conta corrente','Poupança','Investimento com liquidez diária (CDB, caixinhas)','Tesouro Selic','Dinheiro em espécie','Outro']},
+  {k:'financ',t:'multi',l:'Tem financiamento?',o:['Não','Imobiliário','Veículo','Estudantil','Outro']},
+  {k:'parcela',t:'money',l:'Valor mensal das parcelas',s:function(A){return algumMarcado(A.financ)}},
+  {k:'saldoDev',t:'money',l:'Saldo devedor aproximado',s:function(A){return algumMarcado(A.financ)}},
+  {k:'emprest',t:'multi',l:'Tem empréstimo?',o:['Não','Pessoal','Consignado','Cheque especial','Outro']},
+  {k:'dividas',t:'multi',l:'Tem alguma dívida?',o:['Não','Cartão de crédito','Cheque especial','Impostos','Dívida renegociada','Com familiares ou amigos','Outra']},
+  {k:'endivid',t:'one',l:'Como você considera esse endividamento?',s:function(A){return algumMarcado(A.emprest)||algumMarcado(A.dividas)||algumMarcado(A.financ)},o:['Muito confortável','Administrável','Preocupante','Muito preocupante']},
+  {k:'alternativa',t:'one',l:'Diante de um imprevisto financeiro grande, qual seria sua primeira alternativa?',o:['Usar a reserva','Vender investimentos','Vender patrimônio','Pedir empréstimo','Ajuda da família','Não sei']},
+  {k:'preocupaMais',t:'multi',l:'O que mais preocupa você hoje? (até 3)',max:3,o:['Família desamparada','Ficar sem renda se adoecer','Processo por erro profissional','Custo de uma doença grave','Estudos dos filhos','Perder bens','Aposentadoria','Ajudar meus pais','Endividamento','Impostos altos','Custos com inventário']},
+  {k:'sente',t:'one',l:'Como você se sente ao olhar para os números do seu orçamento?',o:['Tranquilo(a), gosto de acompanhar','Um pouco desconfortável, mas acompanho','Evito olhar, me incomoda','Prefiro que outra pessoa cuide disso']},
+  {k:'confia',t:'one',l:'Quanto você confia na sua reserva financeira?',o:['Cobre vários meses e me sinto seguro(a)','Cobre vários meses, mas tenho dúvida sobre onde está ou como acessar','Cobre poucos meses','Ainda não tenho reserva']}
+ ]},
+ {t:'Patrimônio e perfil de investidor',q:[
+  {k:'imoveisQtd',t:'one',l:'Imóveis em seu nome',o:['Nenhum','1','2','3','4','5 ou mais']},
+  {k:'imoveisValor',t:'money',l:'Valor aproximado de mercado dos imóveis',s:function(A){return NAO_TENHO(A.imoveisQtd)}},
+  {k:'imovelOutro',t:'one',l:'Você usa algum imóvel como seu que está no nome de outra pessoa (pais, avós, terceiros)?',o:['Não','1 imóvel','2 imóveis','3 ou mais']},
+  {k:'veicQtd',t:'one',l:'Veículos em seu nome',o:['Nenhum','1','2','3','4','5 ou mais']},
+  {k:'veicValor',t:'money',l:'Valor aproximado dos veículos',s:function(A){return NAO_TENHO(A.veicQtd)}},
+  {k:'perfil',t:'one',l:'Qual perfil melhor representa sua tolerância a risco?',o:['Conservador','Moderado','Arrojado','Não sei responder']},
+  {k:'caissem',t:'one',l:'Se seus investimentos caíssem 20% em um ano, sua vida financeira seguiria sem ajustes?',o:['Sim, sem nenhum ajuste','Com pequenos ajustes','Teria que mudar planos importantes','Ficaria em dificuldade']},
+  {k:'retorno',t:'one',l:'Para chegar aos seus objetivos, o retorno que você precisa é:',o:['Baixo (basta acompanhar a inflação)','Moderado','Alto (bem acima da inflação)','Ainda não sei']},
+  {k:'queda',t:'one',l:'Diante de uma queda forte e temporária dos investimentos, você:',o:['Vende tudo','Vende uma parte','Mantém e acompanha','Aproveita para investir mais']},
+  {k:'temInvest',t:'one',l:'Tem investimentos financeiros?',o:SIM_NAO}
+ ]},
+ {t:'Seus investimentos',s:function(A){return A.temInvest==='Sim'},q:[
+  {k:'objInvest',t:'multi',l:'Para que são seus investimentos?',o:['Reserva de emergência','Compra de imóvel','Compra de veículo','Educação dos filhos','Geração de renda','Independência financeira','Preservação do patrimônio','Aposentadoria']},
+  {k:'aportesPer',t:'one',l:'Faz aportes periódicos?',o:['Sim, todo mês','Sim, sem frequência definida','Não faço aportes hoje']},
+  {k:'modalidades',t:'multi',l:'Em quais modalidades você investe?',o:['Conta remunerada','Poupança','CDB / RDB','LCI / LCA','Tesouro Direto','Debêntures','Fundos de investimento','Fundos imobiliários (FIIs)','Ações','ETFs','Previdência privada','Investimentos internacionais','Criptoativos']},
+  {k:'vRF',t:'money',l:'Quanto está em renda fixa?',d:'CDB, LCI/LCA, Tesouro, poupança, debêntures e fundos de renda fixa.'},
+  {k:'vRV',t:'money',l:'Quanto está em renda variável?',d:'Ações, FIIs, ETFs e fundos de ações ou multimercado.'},
+  {k:'vInt',t:'money',l:'Quanto está no exterior?'},
+  {k:'vCripto',t:'money',l:'Quanto está em criptoativos?'},
+  {k:'instituicoes',t:'txt',l:'Em quais instituições você investe?',d:'Exemplo: Itaú, XP, BTG, Nubank, Sicredi.'}
+ ]},
+ {t:'Empresa',q:[
+  {k:'temEmpresa',t:'one',l:'Tem empresa ou participação em sociedade?',o:SIM_NAO},
+  {k:'empNome',t:'txt',l:'Nome da empresa',s:function(A){return A.temEmpresa==='Sim'}},
+  {k:'empCnpj',t:'txt',l:'CNPJ',s:function(A){return A.temEmpresa==='Sim'}},
+  {k:'empPct',t:'int',l:'Seu percentual na sociedade (%)',s:function(A){return A.temEmpresa==='Sim'}},
+  {k:'empValor',t:'money',l:'Quanto você estima que vale a sua participação?',s:function(A){return A.temEmpresa==='Sim'}},
+  {k:'empAcordo',t:'one',l:'Existe acordo de sócios que defina o que acontece com as cotas se um sócio falecer ou ficar inválido?',s:function(A){return A.temEmpresa==='Sim'},o:['Sim','Não','Não sei','Sou o único sócio']},
+  {k:'empContinua',t:'one',l:'Se você deixasse de trabalhar por doença, invalidez ou falecimento, a empresa:',s:function(A){return A.temEmpresa==='Sim'},o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']},
+  {k:'empInfo',t:'info',l:'Ao final, você vai receber o link do Strategic Mapping da empresa, com as perguntas sobre números, sócios e benefícios.',s:function(A){return A.temEmpresa==='Sim'}}
+ ]},
+ {t:'Próximos projetos',q:[
+  {k:'bens',t:'multi',l:'Pretende comprar ou trocar algo nos próximos anos?',o:['Não tenho intenção','Veículo','Imóvel','Construção ou reforma','Procedimento médico ou estético','Evento familiar (15 anos, casamento, formatura)','Outro']},
+  {k:'prazo',t:'one',l:'Em quanto tempo?',s:function(A){return algumMarcado(A.bens)},o:['Até 1 ano','1 a 2 anos','2 a 3 anos','3 a 5 anos','Mais de 5 anos']},
+  {k:'estrategia',t:'multi',l:'Como pretende realizar?',s:function(A){return algumMarcado(A.bens)},o:['Ainda não tenho estratégia','Reserva separada','Venda ou troca de um bem','Financiamento','Consórcio']}
+ ]},
+ {t:'Proteção que você já tem',d:'Se algo acontecer, o que já está garantido?',q:[
+  {k:'imp90',t:'one',l:'Se precisasse ficar 90 dias sem trabalhar, o impacto nas suas finanças seria:',o:['Muito grande, não tenho como cobrir','Moderado','Pequeno, tenho como cobrir','Nenhum']},
+  {k:'invalidez',t:'one',l:'Se ficasse permanentemente sem poder trabalhar, por quanto tempo manteria o padrão de vida da família?',o:['Não conseguiria','Menos de 3 meses','3 a 6 meses','6 a 12 meses','1 a 2 anos','Por tempo indeterminado','Não faço ideia']},
+  {k:'escPreparo',t:'scale',l:'De 0 a 10, quanto você se sente preparado(a) para imprevistos que afetem sua renda ou patrimônio?'},
+  {k:'segInfo',t:'info',l:'Seguros que você já tem. Deixe em branco o que não tiver.'},
+  {k:'segVida',t:'money',l:'Seguro de vida: capital em caso de morte'},
+  {k:'segInval',t:'money',l:'Seguro de invalidez: capital'},
+  {k:'segDIT',t:'money',l:'Seguro de renda por incapacidade temporária (DIT): valor por mês'},
+  {k:'segDG',t:'money',l:'Seguro de doenças graves: capital'},
+  {k:'segRC',t:'one',l:'Tem seguro de responsabilidade civil profissional (RC)?',o:['Sim','Não','Não se aplica']},
+  {k:'apolices',t:'file',l:'Apólices dos seguros atuais',d:'Opcional, mas importante: com as apólices conferimos coberturas e capitais e evitamos sobreposição.'}
+ ]},
+ {t:'Aposentadoria e INSS',q:[
+  {k:'idadeApos',t:'int',l:'Com que idade você gostaria de se aposentar?'},
+  {k:'rendaApos',t:'money',l:'Quanto gostaria de receber por mês na aposentadoria (em valores de hoje)?'},
+  {k:'padrao',t:'one',l:'Como imagina seu padrão de vida na aposentadoria?',o:['Bem melhor do que o atual','Um pouco melhor','Parecido com o atual','Mais simples do que o atual','Bem mais simples, se for preciso']},
+  {k:'patrFut',t:'one',l:'E o seu patrimônio (casa, carro, investimentos) no futuro?',o:['Manter parecido com o de hoje','Melhorar (casa ou carro melhores)','Posso reduzir ou vender parte','Ainda não pensei nisso']},
+  {k:'valorConf',t:'money',l:'Quanto seria confortável investir por mês, hoje, para construir essa aposentadoria?'},
+  {k:'contribui',t:'one',l:'Contribui hoje para o INSS?',o:['Sim','Não','Contribuo para regime próprio (servidor público)']},
+  {k:'salCLT',t:'money',l:'Se tem carteira assinada: salário bruto registrado',s:function(A){return /CLT|Múltiplos/.test(A.regimeProf||'')}},
+  {k:'modalAut',t:'one',l:'Se contribui como autônomo, MEI ou facultativo, em qual modalidade?',s:function(A){return A.contribui==='Sim'},o:['Não se aplica','Plano simplificado (11%)','MEI ou facultativo de baixa renda (5%)','Plano normal (20%)','Não sei']},
+  {k:'contribAut',t:'money',l:'Valor da contribuição mensal ao INSS (se paga por conta própria)',s:function(A){return A.contribui==='Sim'}},
+  {k:'fontesInss',t:'one',l:'Quantas fontes descontam INSS de você por mês?',d:'Conte cada empregador, plantão, hospital, cooperativa ou empresa que desconta INSS, e o seu carnê, se pagar. Não conte regime próprio de servidor.',s:function(A){return A.contribui==='Sim'},o:['1','2','3','4 ou mais','Não sei']},
+  {k:'declTeto',t:'one',l:'Já entregou às fontes a declaração de que atingiu o teto do INSS?',d:'Quem soma vários vínculos só precisa contribuir até o teto. Com essa declaração, cada fonte ajusta o desconto.',s:function(A){return A.contribui==='Sim'&&/^[2-4]/.test(A.fontesInss||'')},o:['Sim','Não','Não sabia que existia','Não sei']},
+  {k:'especiais',t:'multi',l:'Já trabalhou em alguma destas situações?',d:'Elas mudam as regras e o valor da aposentadoria.',o:['Nenhuma','Atividade especial (insalubre ou perigosa)','Professor(a)','Pessoa com deficiência','Trabalho rural','Regime próprio (servidor público)']},
+  {k:'especiaisAnos',t:'txt',l:'Quantos anos em cada uma?',s:function(A){return algumMarcado(A.especiais)},d:'Exemplo: 8 anos como professor, 5 anos em hospital.'},
+  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',d:'Opcional, mas importante: com ele calculamos quanto o INSS deve pagar e quando. Como baixar: entre no app ou site Meu INSS com a conta gov.br, toque em "Extrato de Contribuição (CNIS)" e depois em "Baixar PDF".',s:function(A){return A.contribui!=='Não'||algumMarcado(A.especiais)}},
+  {k:'ir',t:'one',l:'Declaração do Imposto de Renda',o:['Faço no modelo completo','Faço no modelo simplificado','Não sou obrigado(a) a declarar','Sou obrigado(a), mas estou pendente','Não sei']},
+  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',d:'Opcional, mas importante: mostra quanto você pode economizar de imposto com a previdência. Pode ser o PDF completo ou o print do resumo.',s:function(A){return /^Faço/.test(A.ir||'')}},
+  {k:'prev',t:'one',l:'Tem previdência privada?',o:['Não','Sim, VGBL','Sim, PGBL','Sim, os dois','Sim, plano da empresa']},
+  {k:'prevAporte',t:'money',l:'Quanto investe por mês na previdência?',s:function(A){return NAO_TENHO(A.prev)}},
+  {k:'prevSaldo',t:'money',l:'Saldo atual aproximado da previdência',s:function(A){return NAO_TENHO(A.prev)}},
+  {k:'prev12',t:'one',l:'Você usa a dedução de até 12% da renda no IR com PGBL?',s:function(A){return NAO_TENHO(A.prev)},o:['Sim','Não','Não sei','Não se aplica']},
+  {k:'prevExtrato',t:'file',l:'Extrato atualizado da previdência',d:'Para avaliarmos portabilidade com menor custo e melhor rentabilidade.',s:function(A){return NAO_TENHO(A.prev)}},
+  {k:'caminho',t:'one',l:'Hoje, você acredita estar no caminho certo para a aposentadoria que deseja?',o:['Sim, estou no caminho certo','Sim, acredito que estou','Estou fazendo algo, mas não sei se basta','Não estou no caminho certo','Nunca parei para pensar']}
+ ]},
+ {t:'Sucessão',d:'Organizar a sucessão é um cuidado com quem fica.',q:[
+  {k:'impactado',t:'long',l:'Se você faltasse hoje, quem seria impactado financeiramente?'},
+  {k:'garantido',t:'long',l:'O que gostaria que estivesse garantido para sua família?'},
+  {k:'prioridade',t:'long',l:'Qual é sua principal prioridade no planejamento sucessório?'},
+  {k:'instrumentos',t:'multi',l:'Quais destes instrumentos você já tem?',o:['Nenhum','Testamento','Testamento vital','Procuração','Doação em vida (com ou sem usufruto)','Seguro de vida voltado à sucessão','Previdência privada com beneficiários','Holding familiar ou patrimonial','Acordo de sócios','Estrutura no exterior']},
+  {k:'doar',t:'one',l:'Pretende doar bens em vida aos herdeiros?',o:['Sim','Não','Talvez, quero entender melhor']},
+  {k:'docsSuc',t:'file',l:'Documentos para análise',d:'Testamento, escrituras, contrato social, certidão de casamento ou outros que ajudem na análise.'}
+ ]},
+ {t:'Para finalizar',q:[
+  {k:'escTranq',t:'scale',l:'De 0 a 10, qual é o seu nível de tranquilidade com o futuro financeiro?'},
+  {k:'extra',t:'long',l:'Algo importante que não perguntamos?'}
+ ]}
+ ]
+};
+/* ATHOS Strategic Mapping PJ · Empresas */
+var SAUDE_PJ=function(A){return /saúde/.test(A.segmento||'')};
+var FORM_PJ={
+ titulo:'ATHOS Strategic Mapping',
+ sub:'Empresas',
+ intro:'Este mapeamento nos ajuda a entender a empresa, os sócios e as proteções que ela já tem, para estimar o valor das cotas e montar um plano de continuidade. Valores aproximados bastam, e você pode parar e continuar depois neste mesmo aparelho.',
+ secoes:[
+ {t:'Antes de começar',q:[
+  {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento exclusivamente para análise e elaboração do planejamento da empresa e dos sócios, com sigilo e segurança.',o:['Li e autorizo'],r:1}
+ ]},
+ {t:'A empresa',q:[
+  {k:'empresa',t:'txt',l:'Razão social',r:1},
+  {k:'fantasia',t:'txt',l:'Nome fantasia'},
+  {k:'cnpj',t:'txt',l:'CNPJ',r:1},
+  {k:'cidade',t:'txt',l:'Cidade'},
+  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS},
+  {k:'respNome',t:'txt',l:'Quem está preenchendo (nome)',r:1},
+  {k:'respCargo',t:'txt',l:'Cargo ou função'},
+  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1},
+  {k:'email',t:'email',l:'E-mail',r:1},
+  {k:'segmento',t:'one',l:'Segmento',o:['Serviços · área da saúde (consultório, clínica, laboratório, hospital)','Serviços · escritório (advocacia, contabilidade, arquitetura, engenharia)','Serviços · outros (consultoria, tecnologia, marketing, manutenção)','Comércio','Indústria','Outro']},
+  {k:'ativ',t:'txt',l:'Atividade principal, com suas palavras'},
+  {k:'abertura',t:'date',l:'Data de abertura'},
+  {k:'regime',t:'one',l:'Regime tributário',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']},
+  {k:'capital',t:'money',l:'Capital social (do contrato social)'}
+ ]},
+ {t:'Números da empresa',d:'Valores aproximados bastam. Com eles estimamos quanto a empresa vale hoje e em 5 e 10 anos.',q:[
+  {k:'fat',t:'money',l:'Faturamento médio mensal',r:1},
+  {k:'lucro',t:'money',l:'Lucro médio mensal, antes da distribuição aos sócios',r:1},
+  {k:'pl',t:'money',l:'Patrimônio líquido no último balanço',d:'Se não souber, deixe em branco. O balanço anexado responde.'},
+  {k:'evolFat',t:'one',l:'Nos últimos 3 anos, o faturamento:',o:['Cresceu mais de 15% ao ano','Cresceu entre 5% e 15% ao ano','Cresceu menos de 5% ao ano','Ficou estável','Caiu']},
+  {k:'func',t:'int',l:'Número de funcionários (CLT)'},
+  {k:'caixa',t:'one',l:'A empresa tem reserva de caixa?',o:['Não','Até 1 mês de custo fixo','1 a 3 meses','3 a 6 meses','Mais de 6 meses']},
+  {k:'temDivida',t:'one',l:'A empresa tem empréstimos ou financiamentos?',o:SIM_NAO},
+  {k:'parcela',t:'money',l:'Parcela mensal',s:function(A){return A.temDivida==='Sim'}},
+  {k:'saldoDev',t:'money',l:'Saldo devedor',s:function(A){return A.temDivida==='Sim'}}
+ ]},
+ {t:'Sócios',q:[
+  {k:'socios',t:'socios',l:'Sócios',d:'Para cada sócio: nome, idade, percentual de participação e pró-labore mensal. Inclua você.',r:1},
+  {k:'chave',t:'long',l:'Algum sócio ou colaborador é peça-chave? Quem e por quê?'},
+  {k:'semSocio',t:'one',l:'Se um sócio faltasse, a empresa:',o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']}
+ ]},
+ {t:'Sucessão entre os sócios',q:[
+  {k:'acordo',t:'one',l:'Existe acordo de sócios formalizado?',o:['Sim','Não','Não sei']},
+  {k:'contrato',t:'one',l:'O contrato social define o que acontece se um sócio falecer ou ficar inválido?',o:['Sim','Não','Não sei']},
+  {k:'liquidez',t:'one',l:'A empresa ou os sócios teriam dinheiro para comprar as cotas dos herdeiros de um sócio?',o:['Sim','Parcialmente','Não','Não sei']},
+  {k:'holding',t:'one',l:'Há holding ou planejamento sucessório para as cotas?',o:['Sim','Em andamento','Não','Não sei']}
+ ]},
+ {t:'Benefícios e proteções atuais',d:'Marque o que a empresa já tem.',q:[
+  {k:'ben',t:'multi',l:'A empresa já tem:',o:['Plano de saúde','Plano odontológico','Seguro de vida em grupo ou dos sócios','Previdência empresarial','Seguro de responsabilidade civil (RC)','Seguro do imóvel, equipamentos ou estoque','Consórcio em andamento','Nenhum']},
+  {k:'benSaude',t:'txt',l:'Plano de saúde: operadora, número de vidas e custo mensal',s:function(A){return (A.ben||[]).indexOf('Plano de saúde')>=0}},
+  {k:'benOdonto',t:'txt',l:'Plano odontológico: operadora e número de vidas',s:function(A){return (A.ben||[]).indexOf('Plano odontológico')>=0}},
+  {k:'benVida',t:'txt',l:'Seguro de vida: seguradora e capital por pessoa',s:function(A){return (A.ben||[]).indexOf('Seguro de vida em grupo ou dos sócios')>=0}},
+  {k:'benOutros',t:'txt',l:'Outros: seguradora ou administradora e valores',s:function(A){return (A.ben||[]).some(function(x){return /Previdência|responsabilidade|imóvel|Consórcio/.test(x)})}}
+ ]},
+ {t:'Empresas da saúde',s:SAUDE_PJ,q:[
+  {k:'saudeTipo',t:'one',l:'Tipo',o:['Consultório','Clínica','Laboratório','Hospital','Outro']},
+  {k:'leitos',t:'one',l:'Tem leitos ou faz procedimentos com internação?',o:SIM_NAO},
+  {k:'profs',t:'txt',l:'Quantos profissionais de saúde atuam, por categoria?',d:'Exemplo: 4 médicos, 2 dentistas, 3 enfermeiros.'},
+  {k:'processos',t:'one',l:'Há histórico de processos ou reclamações de pacientes?',o:SIM_NAO},
+  {k:'soFatura',t:'one',l:'A empresa serve só para faturamento dos sócios?',o:SIM_NAO}
+ ]},
+ {t:'Objetivos',q:[
+  {k:'objetivos',t:'multi',l:'O que a empresa quer resolver nos próximos 2 anos?',o:['Proteger a empresa se um sócio faltar','Reter e atrair talentos com benefícios','Reduzir custo de benefícios','Reduzir impostos','Organizar a sucessão das cotas','Proteger contra processos','Crescer com segurança']},
+  {k:'preocupacao',t:'long',l:'Qual é a maior preocupação hoje?'},
+  {k:'escProt',t:'scale',l:'De 0 a 10, quão protegida a empresa está contra imprevistos?'},
+  {k:'extra',t:'long',l:'Algo importante que não perguntamos?'}
+ ]},
+ {t:'Documentos',d:'Opcionais, mas fazem muita diferença: sem eles, o valor da empresa e o cálculo das proteções ficam baseados só em estimativas.',q:[
+  {k:'balanco',t:'file',l:'Último balanço e DRE'},
+  {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',d:'Mostra quantas cotas cada sócio tem.'},
+  {k:'acordoDoc',t:'file',l:'Acordo de sócios'},
+  {k:'benDocs',t:'file',l:'Apólices ou contratos de benefícios atuais'}
+ ]}
+ ]
+};
+</script>
+
+<script>
+(function(){
+var F=FORMA==='pj'?FORM_PJ:FORM_PF,KEY='athosSM.'+FORMA,A={},ARQ={},i=-1,enviando=false;
+var $=function(s){return document.querySelector(s)},app=$('#app');
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.A){A=sv.A;i=sv.i||-1}}catch(e){}
+$('#st').textContent=F.sub;document.title=F.titulo+' · '+F.sub;
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify({A:A,i:i,em:Date.now()}))}catch(e){}}
+function vis(x){return !x.s||x.s(A)}
+function secs(){return F.secoes.filter(vis)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function moeda(v){var n=String(v||'').replace(/\D/g,'');if(!n)return'';n=(parseInt(n,10)/100).toFixed(2);var p=n.split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1]}
+function idv(k){return 'f_'+k}
+function campo(q){
+ var v=A[q.k],h='',req=q.r?' <span class="r">*</span>':'';
+ var lab='<label for="'+idv(q.k)+'">'+esc(q.l)+req+'</label>'+(q.d?'<p class="d">'+esc(q.d)+'</p>':'');
+ var lb='<div class="lb">'+esc(q.l)+req+'</div>'+(q.d?'<p class="d">'+esc(q.d)+'</p>':'');
+ switch(q.t){
+ case'info':return '<div class="q"><div class="info">'+esc(q.l)+'</div></div>';
+ case'txt':case'tel':case'email':h=lab+'<input id="'+idv(q.k)+'" data-k="'+q.k+'" type="'+(q.t==='txt'?'text':q.t)+'" value="'+esc(v)+'"'+(q.t==='tel'?' inputmode="tel" placeholder="(83) 99999-9999"':'')+'>';break;
+ case'int':h=lab+'<input id="'+idv(q.k)+'" data-k="'+q.k+'" type="text" inputmode="numeric" value="'+esc(v)+'">';break;
+ case'date':h=lab+'<input id="'+idv(q.k)+'" data-k="'+q.k+'" type="date" value="'+esc(v)+'">';break;
+ case'money':h=lab+'<div class="money"><span>R$</span><input id="'+idv(q.k)+'" data-k="'+q.k+'" data-m="1" type="text" inputmode="numeric" placeholder="0,00" value="'+esc(v)+'"></div>';break;
+ case'long':h=lab+'<textarea id="'+idv(q.k)+'" data-k="'+q.k+'">'+esc(v)+'</textarea>';break;
+ case'sel':h=lab+'<select id="'+idv(q.k)+'" data-k="'+q.k+'"><option value="">Selecione</option>'+q.o.map(function(o){return'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';break;
+ case'one':h=lb+'<div class="ops">'+q.o.map(function(o){var on=o===v;return'<label class="op'+(on?' on':'')+'"><input type="radio" name="'+q.k+'" data-k="'+q.k+'" value="'+esc(o)+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+'</div>'+(q.x&&v==='Sim'?'<input style="margin-top:8px" type="text" data-k="'+q.k+'Qual" placeholder="'+esc(q.x)+'" value="'+esc(A[q.k+'Qual'])+'">':'');break;
+ case'multi':var arr=Array.isArray(v)?v:[];h=lb+(q.max?'<p class="d">Escolha até '+q.max+'.</p>':'')+'<div class="ops">'+q.o.map(function(o){var on=arr.indexOf(o)>=0;return'<label class="op'+(on?' on':'')+'"><input type="checkbox" data-mk="'+q.k+'" value="'+esc(o)+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+'</div>';break;
+ case'scale':h=lb+'<div class="esc">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return'<button type="button" data-sk="'+q.k+'" data-v="'+n+'" class="'+(String(v)===String(n)?'on':'')+'">'+n+'</button>'}).join('')+'</div><div class="esc-l"><span>Nada</span><span>Totalmente</span></div>';break;
+ case'file':var fs=ARQ[q.k]||[];h=lb+'<label class="up">📎 Anexar arquivo<input type="file" data-fk="'+q.k+'" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*"></label><p class="d" style="margin-top:6px">PDF, JPG ou PNG, até 10 MB cada.</p>'+fs.map(function(f,j){return'<div class="fl"><span>'+esc(f.name)+'</span><button class="x" data-fx="'+q.k+'" data-j="'+j+'" aria-label="Remover">×</button></div>'}).join('')+(A['_arq_'+q.k]&&!fs.length?'<p class="d">Você tinha anexado '+esc(A['_arq_'+q.k])+'. Ao continuar depois, os anexos precisam ser incluídos de novo.</p>':'');break;
+ case'filhos':case'socios':var L=Array.isArray(v)&&v.length?v:[{}],so=q.t==='socios';
+  h=lb+L.map(function(r,j){return'<div class="rep'+(so?' s4':'')+'"><div class="nm"><small>Nome</small><input type="text" data-rk="'+q.k+'" data-j="'+j+'" data-f="nome" value="'+esc(r.nome)+'"></div><div><small>Idade</small><input type="text" inputmode="numeric" data-rk="'+q.k+'" data-j="'+j+'" data-f="idade" value="'+esc(r.idade)+'"></div>'+(so?'<div><small>% cotas</small><input type="text" inputmode="decimal" data-rk="'+q.k+'" data-j="'+j+'" data-f="pct" value="'+esc(r.pct)+'"></div><div><small>Pró-labore (R$)</small><input type="text" inputmode="numeric" data-m="1" data-rk="'+q.k+'" data-j="'+j+'" data-f="prolabore" value="'+esc(r.prolabore)+'"></div>':'<div><small>Educação por mês (R$)</small><input type="text" inputmode="numeric" data-m="1" data-rk="'+q.k+'" data-j="'+j+'" data-f="mens" value="'+esc(r.mens)+'"></div>')+'<button class="x" data-rx="'+q.k+'" data-j="'+j+'" aria-label="Remover">×</button></div>'}).join('')+'<button class="add" data-ra="'+q.k+'">+ Incluir '+(so?'sócio':'filho')+'</button>';break;
+ }
+ return '<div class="q" id="q_'+q.k+'">'+h+'<div class="err" id="e_'+q.k+'"></div></div>';
+}
+function render(){
+ var S=secs();if(i>=S.length)i=S.length-1;
+ if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">Tempo estimado: '+(FORMA==='pj'?'10 a 12':'20 a 25')+' minutos. As perguntas que não se aplicam a você não aparecem.</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
+ var s=S[i];$('#bv').style.visibility='visible';$('#ba').textContent=i===S.length-1?'Enviar':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
+ app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+s.q.filter(vis).map(campo).join('')+'</div>';
+}
+function rerenderKeep(){var a=document.activeElement,k=a&&(a.dataset.k||a.dataset.rk),f=a&&a.dataset.f,j=a&&a.dataset.j,p=a&&a.selectionStart;var y=window.scrollY;render();window.scrollTo(0,y);if(k){var sel=a.dataset.rk?'[data-rk="'+k+'"][data-j="'+j+'"][data-f="'+f+'"]':'[data-k="'+k+'"]';var m=document.querySelector(sel);if(m&&m.type!=='radio'){m.focus();try{m.setSelectionRange(p,p)}catch(e){}}}}
+app.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.m){t.value=moeda(t.value)}
+ if(d.k&&t.type!=='radio'){A[d.k]=t.value;salvar();return}
+ if(d.rk){var L=Array.isArray(A[d.rk])?A[d.rk]:[{}];L[+d.j]=L[+d.j]||{};L[+d.j][d.f]=t.value;A[d.rk]=L;salvar()}
+});
+app.addEventListener('change',function(e){var t=e.target,d=t.dataset,S=secs(),antes=S.length;
+ if(d.k&&t.type==='radio'){A[d.k]=t.value;salvar();rerenderKeep();return}
+ if(d.k&&t.tagName==='SELECT'){A[d.k]=t.value;salvar();return}
+ if(d.mk){var q=achar(d.mk),arr=Array.isArray(A[d.mk])?A[d.mk].slice():[],v=t.value,excl=/^(Não|Nenhum|Ninguém)/;
+  if(t.checked){if(excl.test(v))arr=[v];else{arr=arr.filter(function(x){return!excl.test(x)});if(q&&q.max&&arr.length>=q.max){t.checked=false;mostraErro(d.mk,'Escolha no máximo '+q.max+'.');return}arr.push(v)}}else arr=arr.filter(function(x){return x!==v});
+  A[d.mk]=arr;salvar();rerenderKeep();return}
+ if(d.fk){var fs=ARQ[d.fk]||[];Array.prototype.forEach.call(t.files,function(f){if(f.size>10*1024*1024){mostraErro(d.fk,f.name+' passa de 10 MB.');return}if(!/pdf|image\//.test(f.type)&&!/\.(pdf|jpe?g|png)$/i.test(f.name)){mostraErro(d.fk,f.name+' não é PDF, JPG ou PNG.');return}fs.push(f)});ARQ[d.fk]=fs;A['_arq_'+d.fk]=fs.map(function(f){return f.name}).join(', ');salvar();rerenderKeep();return}
+});
+app.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+ if(d.sk){A[d.sk]=+d.v;salvar();rerenderKeep();return}
+ if(d.fx){ARQ[d.fx].splice(+d.j,1);A['_arq_'+d.fx]=ARQ[d.fx].map(function(f){return f.name}).join(', ');salvar();rerenderKeep();return}
+ if(d.ra){var L=Array.isArray(A[d.ra])&&A[d.ra].length?A[d.ra]:[{}];L.push({});A[d.ra]=L;salvar();rerenderKeep();return}
+ if(d.rx){var L2=Array.isArray(A[d.rx])?A[d.rx]:[];L2.splice(+d.j,1);A[d.rx]=L2;salvar();rerenderKeep();return}
+});
+function achar(k){for(var a=0;a<F.secoes.length;a++)for(var b=0;b<F.secoes[a].q.length;b++)if(F.secoes[a].q[b].k===k)return F.secoes[a].q[b]}
+function mostraErro(k,m){var e=$('#e_'+k),q=$('#q_'+k);if(e)e.textContent=m;if(q)q.classList.toggle('bad',!!m)}
+function vazio(q){var v=A[q.k];if(q.t==='filhos'||q.t==='socios')return!(Array.isArray(v)&&v.some(function(r){return r&&r.nome}));if(q.t==='multi')return!(Array.isArray(v)&&v.length);return v===undefined||v===null||String(v).trim()===''}
+function validar(){var s=secs()[i],ok=true,pri=null;s.q.filter(vis).forEach(function(q){var m='';
+ if(q.r&&vazio(q))m='Campo obrigatório.';
+ else if(q.t==='email'&&A[q.k]&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A[q.k]))m='Confira o e-mail.';
+ else if(q.t==='tel'&&A[q.k]&&String(A[q.k]).replace(/\D/g,'').length<10)m='Informe o número com DDD.';
+ else if(q.k==='cnpj'&&A.cnpj&&String(A.cnpj).replace(/\D/g,'').length!==14)m='O CNPJ tem 14 números.';
+ else if(q.k==='socios'&&!vazio(q)){var t=A.socios.reduce(function(s,r){return s+(parseFloat(String(r.pct||'').replace(',','.'))||0)},0);if(t>100.5)m='A soma dos percentuais passa de 100%.'}
+ mostraErro(q.k,m);if(m){ok=false;pri=pri||q.k}});
+ if(pri){var el=$('#q_'+pri);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}return ok}
+function limpo(){var out={},S=secs();S.forEach(function(s){s.q.filter(vis).forEach(function(q){if(q.t==='info'||q.t==='file')return;var v=A[q.k];if(v===undefined||v===''||(Array.isArray(v)&&!v.length))return;if(q.t==='filhos'||q.t==='socios')v=v.filter(function(r){return r&&r.nome});out[q.k]=v;if(q.x&&A[q.k+'Qual'])out[q.k+'Qual']=A[q.k+'Qual']})});return out}
+function fmtV(q,v){if(Array.isArray(v)){if(v.length&&typeof v[0]==='object')return v.map(function(r){return Object.keys(r).map(function(k){return r[k]}).filter(Boolean).join(' · ')}).join('\n');return v.join(', ')}
+ if(q.t==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v)){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+ if(q.t==='money')return 'R$ '+v;return String(v)}
+function resumo(){var out=[];secs().forEach(function(s){var L=[];s.q.filter(vis).forEach(function(q){if(q.t==='info')return;var v;if(q.t==='file'){v=(ARQ[q.k]||[]).map(function(f){return f.name}).join(', ');if(v)v='Arquivo enviado: '+v}else{v=A[q.k];if(v===undefined||v===''||(Array.isArray(v)&&!v.length))return;if(q.t==='filhos'||q.t==='socios')v=v.filter(function(r){return r&&r.nome});v=fmtV(q,v);if(q.x&&A[q.k+'Qual'])v+=' ('+A[q.k+'Qual']+')'}if(v)L.push([q.l,v])});if(L.length)out.push({t:s.t,l:L})});return out}
+var FALTA_NOME={carteirinha:'Carteirinha do plano de saúde',docsSuc:'Documentos da sucessão'};
+function faltam(){var out=[];secs().forEach(function(s){s.q.filter(vis).forEach(function(q){if(q.t==='file'&&!(ARQ[q.k]||[]).length)out.push(FALTA_NOME[q.k]||q.l)})});return out}
+function baixarPdf(b64s,prot){var b=atob(b64s),u=new Uint8Array(b.length);for(var j=0;j<b.length;j++)u[j]=b.charCodeAt(j);var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));var a=document.createElement('a');a.href=url;a.download='ATHOS-Strategic-Mapping-'+prot+'.pdf';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function b64(f){return new Promise(function(ok,er){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1])};r.onerror=er;r.readAsDataURL(f)})}
+async function gs(fn,args){var x=await fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})});if(!x.ok)throw new Error('HTTP '+x.status);var j=await x.json();if(!j||j.erro)throw new Error((j&&j.erro)||'erro');return j.r}
+async function enviar(){if(enviando)return;enviando=true;var ba=$('#ba');ba.disabled=true;
+ try{var token=Math.random().toString(36).slice(2)+Date.now().toString(36),lista=[];var S=secs();S.forEach(function(s){s.q.filter(vis).forEach(function(q){if(q.t==='file')(ARQ[q.k]||[]).forEach(function(f){lista.push({k:q.k,f:f})})})});
+  for(var n=0;n<lista.length;n++){ba.textContent='Enviando anexo '+(n+1)+' de '+lista.length+'…';var it=lista[n];await gs('anexo',[token,it.k,it.f.name,it.f.type||'application/octet-stream',await b64(it.f)])}
+  ba.textContent='Enviando respostas…';
+  var r=await gs('enviar',[{forma:FORMA,codigo:CODIGO,token:token,respostas:limpo(),resumo:resumo(),faltam:faltam(),anexos:lista.map(function(x){return{k:x.k,nome:x.f.name}})}]);
+  localStorage.removeItem(KEY);
+  var link=FORMA==='pf'&&A.temEmpresa==='Sim'&&URL_BASE?'<p>Você informou que tem empresa. Para completar a análise, responda também o questionário da empresa:</p><p><a class="btn p" style="display:inline-block;text-decoration:none" href="'+esc(URL_BASE+'empresas/')+'">Abrir o Strategic Mapping da empresa</a></p>':'';
+  app.innerHTML='<div class="card ok"><h2>Respostas enviadas</h2><p>Recebemos o seu mapeamento. A equipe da ATHOS One vai analisar tudo e entrar em contato para apresentar o diagnóstico.</p><div class="pr">Protocolo '+esc(r.protocolo)+'</div>'+(r.pdf?'<p>Guarde uma cópia das suas respostas:</p><p><button class="btn p" id="bpdf" type="button">Baixar minhas respostas (PDF)</button></p>':'')+link+'<p class="sec-d">Dúvidas: WhatsApp (83) 99144-3695</p></div>';
+  if(r.pdf){var bp=$('#bpdf');if(bp)bp.onclick=function(){baixarPdf(r.pdf,r.protocolo)}}$('#nav').style.display='none';$('#pb').style.width='100%';window.scrollTo(0,0)
+ }catch(err){ba.disabled=false;ba.textContent='Enviar';enviando=false;alertaErro()}}
+function alertaErro(){var c=document.createElement('div');c.className='card';c.style.borderLeft='4px solid var(--er)';c.textContent='Não conseguimos enviar agora. Suas respostas continuam salvas neste aparelho. Verifique a internet e tente de novo; se persistir, fale conosco no WhatsApp (83) 99144-3695.';app.prepend(c);window.scrollTo(0,0)}
+$('#ba').onclick=function(){var S=secs();if(i<0){i=0;salvar();render();window.scrollTo(0,0);return}if(!validar())return;if(i===S.length-1){enviar();return}i++;salvar();render();window.scrollTo(0,0)};
+$('#bv').onclick=function(){if(i>=0){i--;salvar();render();window.scrollTo(0,0)}};
+render();
+})();
 </script>
 </body>
 </html>
