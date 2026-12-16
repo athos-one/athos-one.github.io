@@ -277,7 +277,8 @@ blockquote{margin:28px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--vi
 .valores{margin-top:clamp(32px,4vw,44px)}
 .valores .tags{justify-content:center;margin-top:12px}
 @media(max-width:700px){.crencas{grid-template-columns:1fr;width:auto;margin-left:0;transform:none}}
-.fim blockquote.fq{max-width:940px;margin:0 auto clamp(28px,4vw,40px);padding:0;border:0;color:rgba(255,255,255,.86);font-size:clamp(17px,1.75vw,21px);line-height:1.45}
+.fim blockquote.fq{max-width:none;margin:0 auto clamp(28px,4vw,40px);padding:0;border:0;color:rgba(255,255,255,.86);font-size:clamp(17px,1.75vw,21px);line-height:1.45}
+@media(min-width:1000px){.fim blockquote.fq{font-size:min(21px,1.62vw)}.fim blockquote.fq span{display:block;white-space:nowrap}}
 @media(max-width:860px){.and .wrap{grid-template-columns:1fr}.and .foto{max-width:400px}}
 
 /* dúvidas */
@@ -569,7 +570,7 @@ footer p span{display:block}
 <section class="band inst-logos" id="instituicoes">
   <div class="wrap">
     <h2>Instituições com as quais atuamos</h2>
-    <p class="lead inst-intro">Atuamos com diversas seguradoras, operadoras, administradoras e instituições financeiras, ampliando as possibilidades de análise e acesso a soluções para cada necessidade.</p>
+    <p class="lead inst-intro">Contamos com diversas seguradoras, operadoras, administradoras e instituições financeiras, ampliando as possibilidades de análise e acesso a soluções para cada necessidade.</p>
     <ul class="logos">
       <li><img src="img/logos/mag.png" alt="MAG Seguros" loading="lazy" style="width:3.86rem;position:relative;top:4px"></li>
       <li><img src="img/logos/azos.png" alt="Azos" loading="lazy" style="width:6.22rem"></li>
@@ -642,7 +643,7 @@ footer p span{display:block}
 <section class="band fim" id="contato">
   <div class="wrap">
     <img class="s" src="img/logo-branco.png" alt="" loading="lazy">
-    <blockquote class="fq">“Família é o nosso principal ativo, o patrimônio mais valioso da vida. É por eles que o planejamento financeiro deixa de ser sobre números e passa a ser sobre amor!”</blockquote>
+    <blockquote class="fq"><span>“Família é o nosso principal ativo, o patrimônio mais valioso da vida.</span> <span>É por eles que o planejamento financeiro deixa de ser sobre números e passa a ser sobre amor!”</span></blockquote>
     <h2>Comece pelo <span style="color:var(--ciano)">diagnóstico.</span></h2>
     <p class="lead">Se não for agora, quando você vai cuidar do seu planejamento financeiro?</p>
     <div class="acoes">
