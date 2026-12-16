@@ -41,6 +41,8 @@ p{margin:0}
 .hero .lab{font-size:16px}
 @media(max-width:640px){.hero .lab{font-size:clamp(14.5px,4.4vw,17px);line-height:1.4}.hero .lab2{display:block}}
 .lead{font-size:18.5px;color:var(--cinza);max-width:640px;margin-top:18px}
+#atuacao .lead,#cenario .lead,#riscos .lead,#simuladores .lead{max-width:none}
+br.dk{display:none}@media(min-width:1000px){br.dk{display:inline}#metodo h2,#para-quem h2{text-wrap:wrap}#metodo h2{font-size:min(39px,3.5vw)}#para-quem h2{font-size:min(37px,3.3vw)}}
 .dark .lead,.navy .lead,.hero .lead,.fim .lead{color:rgba(255,255,255,.72)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 15.5px var(--tit);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -410,7 +412,7 @@ footer p span{display:block}
     <div class="topo">
       <div>
         <span class="lab">Para quem</span>
-        <h2>Famílias, profissionais liberais e empresas: cada realidade pede um planejamento estruturado.</h2>
+        <h2>Famílias, profissionais liberais e empresas:<br class="dk"> cada realidade pede um planejamento estruturado.</h2>
       </div>
       <div class="troca" role="group" aria-label="Escolha o perfil">
         <button type="button" id="pFam" aria-pressed="false">Família</button>
