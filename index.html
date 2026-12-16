@@ -41,7 +41,7 @@ p{margin:0}
 .hero .lab{font-size:16px}
 @media(max-width:640px){.hero .lab{font-size:clamp(14.5px,4.4vw,17px);line-height:1.4}.hero .lab2{display:block}}
 .lead{font-size:18.5px;color:var(--cinza);max-width:640px;margin-top:18px}
-#atuacao .lead,#cenario .lead,#riscos .lead,#simuladores .lead{max-width:none}
+#atuacao .lead,#cenario .lead,#riscos .lead,#simuladores .lead{max-width:none}@media(min-width:1000px){#atuacao .lead{white-space:nowrap;font-size:min(18.5px,1.68vw)}}
 br.dk{display:none}@media(min-width:1000px){br.dk{display:inline}#metodo h2,#para-quem h2{text-wrap:wrap}#metodo h2{font-size:min(39px,3.5vw)}#para-quem h2{font-size:min(37px,3.3vw)}}
 .dark .lead,.navy .lead,.hero .lead,.fim .lead{color:rgba(255,255,255,.72)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 15.5px var(--tit);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
@@ -400,7 +400,7 @@ footer p span{display:block}
   <div class="wrap">
     <span class="lab">Áreas de atuação</span>
     <h2>Cinco frentes, uma única arquitetura.</h2>
-    <p class="lead">Dimensões integradas do mesmo trabalho, não departamentos isolados. Toque em uma frente para ver o que analisamos e quais instrumentos podem entrar no seu plano, conforme o diagnóstico.</p>
+    <p class="lead">Toque em uma frente para ver o que analisamos e quais instrumentos podem entrar no seu plano, conforme o diagnóstico.</p>
     <div class="abas" role="tablist" id="abasArea"></div>
     <div class="painel" id="painelArea" role="tabpanel"></div>
   </div>
