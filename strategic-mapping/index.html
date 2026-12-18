@@ -23,7 +23,7 @@ header{background:var(--navy);color:#fff;padding:22px 18px 26px}
 .sec-n{color:var(--az);font:600 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 h2{margin:4px 0 6px;font:700 21px/1.25 Montserrat,sans-serif;color:var(--navy)}
 .sec-d{color:var(--mu);margin:0 0 4px}
-.q{margin-top:22px}
+.qs{display:flex;flex-wrap:wrap;column-gap:14px;align-items:flex-start}.q{margin-top:22px;flex:1 1 100%;min-width:0}.q.m{flex:1 1 calc(50% - 7px)}
 .q>label,.q>.lb{display:block;font-weight:600;color:var(--navy);margin-bottom:4px}
 .q .r{color:var(--az)}
 .q .d{color:var(--mu);font-size:14px;margin:0 0 8px}
@@ -60,7 +60,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--az);box-
 .ok h2{font-size:24px}
 .ok .pr{display:inline-block;background:#EEF4FD;color:var(--navy);font:700 16px Montserrat;padding:8px 14px;border-radius:8px;margin:10px 0}
 footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-width:760px;margin:0 auto;padding:4px 14px 110px}footer.rod a{color:var(--mu)}footer.rod span{white-space:nowrap}
-@media(max-width:560px){.rep,.rep.s4{grid-template-columns:1fr 1fr}.rep .nm{grid-column:1/-1}.esc button{font-size:13px;padding:9px 0}.hd h1{font-size:19px}}
+@media(max-width:560px){.q.m{flex-basis:100%}.rep,.rep.s4{grid-template-columns:1fr 1fr}.rep .nm{grid-column:1/-1}.esc button{font-size:13px;padding:9px 0}.hd h1{font-size:19px}}
 </style>
 </head>
 <body>
@@ -72,184 +72,139 @@ footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-
 var FORMA=document.documentElement.getAttribute('data-forma')==='pj'?'pj':'pf',CODIGO=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20),URL_BASE='https://athosone.com.br/strategic-mapping/',EXEC='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
 </script>
 <script>
-/* ATHOS Strategic Mapping · Pessoas e famílias. Cada campo tem chave fixa (k). */
+/* ATHOS Strategic Mapping · Pessoas e famílias. Cada campo tem chave fixa (k). m:1 = metade da linha (fica ao lado do próximo). Revisão de 18/12/2026. */
 var SIM_NAO=['Sim','Não'];
 var UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 var temConj=function(A){return /Casad|Amasiad|União/.test(A.civil||'')};
 var NAO_TENHO=function(v){return v&&!/^(Não|Nenhum|Não possuo|Não tenho)/.test(v)};
 var algumMarcado=function(v){return Array.isArray(v)&&v.some(function(x){return !/^(Não|Nenhum)/.test(x)})};
+var CONTRIBUI=function(A){return !!A.contribui&&!/^(Não contribuo|Regime próprio)/.test(A.contribui)};
 var FORM_PF={
  titulo:'ATHOS Strategic Mapping',
  sub:'Pessoas e famílias',
  intro:'Este mapeamento nos ajuda a entender a sua realidade e a construir um planejamento completo de proteção, crescimento e continuidade. Responda com calma, no seu ritmo: você pode pausar e continuar depois, no mesmo aparelho e navegador, e o que já respondeu fica salvo. Nos campos de valores, se não souber um número exato, uma estimativa já resolve.',
+ tempo:'O preenchimento leva em média 15 minutos.',
  secoes:[
  {t:'Antes de começar',q:[
   {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento, inclusive dados de saúde, exclusivamente para análise e elaboração do meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo'],r:1}
  ]},
  {t:'Você e sua família',d:'Conhecer você e quem está ao seu redor é o ponto de partida do planejamento.',q:[
   {k:'nome',t:'txt',l:'Nome e sobrenome',r:1},
-  {k:'nasc',t:'date',l:'Data de nascimento',r:1},
-  {k:'sexo',t:'one',l:'Sexo',d:'Usado no cálculo de expectativa de vida e nas regras do INSS.',o:['Feminino','Masculino'],r:1},
-  {k:'escol',t:'one',l:'Escolaridade',o:['Ensino Médio','Ensino Técnico/Profissionalizante','Ensino Superior (Graduação)','Pós-graduação (Especialização e MBA)','Mestrado, Doutorado ou Pós-doutorado']},
-  {k:'cidade',t:'txt',l:'Cidade'},
-  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS,d:'O imposto sobre herança (ITCMD) muda de estado para estado.'},
-  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1},
-  {k:'email',t:'email',l:'E-mail',r:1},
+  {k:'nasc',t:'date',l:'Data de nascimento',r:1,m:1},
+  {k:'sexo',t:'sel',l:'Sexo',o:['Feminino','Masculino'],r:1,m:1},
+  {k:'cidade',t:'txt',l:'Cidade',m:1},
+  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS,m:1},
+  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1,m:1},
+  {k:'email',t:'email',l:'E-mail',r:1,m:1},
   {k:'civil',t:'one',l:'Estado civil',o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']},
-  {k:'regime',t:'one',l:'Regime de bens',s:temConj,o:['Comunhão parcial de bens','Comunhão universal de bens','Separação total de bens','Participação final nos aquestos','União estável sem contrato','Não sei']},
-  {k:'conjIdade',t:'int',l:'Idade do(a) cônjuge ou companheiro(a)',s:temConj},
-  {k:'conjSexo',t:'one',l:'Sexo do(a) cônjuge ou companheiro(a)',s:temConj,o:['Feminino','Masculino']},
+  {k:'regime',t:'one',l:'Regime de bens',d:'Define o que pertence a cada um e o que entra na herança.',s:temConj,o:['Comunhão parcial de bens','Comunhão universal de bens','Separação total de bens','Participação final nos aquestos','União estável sem contrato','Não sei']},
+  {k:'conjIdade',t:'int',l:'Idade do(a) cônjuge ou companheiro(a)',s:temConj,m:1},
+  {k:'conjSexo',t:'sel',l:'Sexo do(a) cônjuge ou companheiro(a)',s:temConj,o:['Feminino','Masculino'],m:1},
   {k:'conjRenda',t:'money',l:'Renda mensal do(a) cônjuge ou companheiro(a)',s:temConj,d:'Deixe em branco se não tiver renda.'},
-  {k:'dependem',t:'multi',l:'Além dos filhos, alguém mais depende de você financeiramente?',o:['Ninguém','Cônjuge','Pais','Sogros','Outros parentes']},
+  {k:'dependem',t:'multi',l:'Quem depende financeiramente de você?',o:['Ninguém','Cônjuge ou companheiro(a)','Filhos','Pais ou sogros','Pessoa com deficiência ou que precisará de cuidado permanente','Outros parentes']},
   {k:'temFilhos',t:'one',l:'Tem filhos?',o:SIM_NAO},
-  {k:'filhos',t:'filhos',l:'Seus filhos',d:'Para cada filho: nome, idade e quanto custa por mês com educação (mensalidade, cursos, transporte e material).',s:function(A){return A.temFilhos==='Sim'}},
-  {k:'estudos',t:'one',l:'Gostaria de garantir os estudos dos seus filhos mesmo diante de um imprevisto?',s:function(A){return A.temFilhos==='Sim'},o:['Sim','Não','Nunca pensei sobre isso','Não estão mais estudando']}
+  {k:'filhos',t:'filhos',l:'Seus filhos',d:'Para cada filho: nome, idade e quanto custa por mês com educação (mensalidade, cursos, transporte e material).',s:function(A){return A.temFilhos==='Sim'}}
  ]},
  {t:'Seus objetivos',d:'Antes dos números, queremos entender o que é importante para você.',q:[
-  {k:'conquistar',t:'multi',l:'O que você deseja conquistar?',o:['Segurança financeira','Independência financeira','Aposentadoria tranquila','Proteção da família','Construção de patrimônio','Organização financeira','Economia tributária','Planejamento sucessório','Qualidade de vida']},
-  {k:'preocupacao',t:'long',l:'Qual é sua maior preocupação financeira hoje?',d:'Se pudesse resolver apenas UM problema financeiro nos próximos cinco anos, qual seria?'},
-  {k:'importante',t:'one',l:'O que é mais importante para você hoje?',o:['Garantir renda mesmo em imprevistos','Proteger minha família caso algo aconteça comigo','Construir patrimônio para o futuro','Organizar a sucessão sem burocracia','Aposentadoria tranquila','Reduzir riscos e incertezas','Estar preparado para emergências médicas']},
-  {k:'espera',t:'long',l:'O que você espera deste planejamento?'},
+  {k:'conquistar',t:'multi',l:'O que você deseja conquistar?',max:3,o:['Segurança financeira','Independência financeira','Aposentadoria tranquila','Proteção da família','Construção de patrimônio','Organização financeira','Economia tributária','Planejamento sucessório','Qualidade de vida']},
+  {k:'preocupaMais',t:'multi',l:'O que mais preocupa você hoje?',max:3,o:['Família desamparada','Ficar sem renda se adoecer','Processo por erro profissional','Custo de uma doença grave','Estudos dos filhos','Perder bens','Aposentadoria','Ajudar meus pais','Impostos altos','Custos com inventário']},
   {k:'momento',t:'one',l:'Em que momento da vida você se identifica hoje?',o:['Começando a vida profissional e a família','Carreira definida, ainda crescendo em renda e organizando a família','Carreira e família estáveis; foco em construir patrimônio e aproveitar a vida','Quero reduzir riscos e proteger o que já conquistei','Preparando a aposentadoria','Já vivo do que acumulei, sem depender do trabalho']}
  ]},
- {t:'Profissão e renda',d:'Sua capacidade de gerar renda é o seu maior patrimônio.',q:[
-  {k:'profissao',t:'txt',l:'Profissão',d:'Exemplo: médico, advogado, engenheiro, dentista, contador.'},
-  {k:'ocupacao',t:'txt',l:'Ocupação principal hoje',d:'Exemplo: médico autônomo, empresário, servidor público, sócio de clínica.'},
+ {t:'Trabalho e renda',d:'Sua capacidade de gerar renda é o seu maior patrimônio.',q:[
+  {k:'profissao',t:'txt',l:'Profissão e como atua hoje',d:'Exemplo: médica, sócia de clínica; advogado autônomo; servidor público.'},
   {k:'regimeProf',t:'one',l:'Regime profissional',o:['CLT','Profissional liberal (com conselho de classe)','Servidor público (regime próprio)','Autônomo (sem conselho de classe)','MEI','Empresário(a) ou sócio(a)','Múltiplos vínculos','Produtor rural','Aposentado(a)']},
-  {k:'tempo',t:'one',l:'Há quanto tempo atua profissionalmente?',o:['0 a 2 anos','3 a 7 anos','8 a 20 anos','Mais de 20 anos','Em transição para a aposentadoria','Aposentado(a)']},
   {k:'saudeAtua',t:'one',l:'Se você é profissional da saúde, como atua?',o:['Cirurgia ou especialidade cirúrgica','Procedimentos invasivos ou UTI','Ambulatório e consultório','Gestão, docência ou pesquisa','Não sou profissional da saúde']},
   {k:'marque',t:'multi',l:'Marque o que se aplica à sua atuação',o:['Consultório ou clínica própria','Tenho sócios','Tenho funcionários','Plantões noturnos frequentes','Nenhuma das opções']},
-  {k:'dependeTrab',t:'one',l:'Sua renda depende diretamente do seu trabalho?',o:['Totalmente','Parcialmente','Não depende']},
   {k:'rendaTrib',t:'money',l:'Renda mensal tributável (bruta)',d:'Salário, pró-labore, honorários, aluguéis e aposentadoria, antes dos descontos.'},
-  {k:'rendaIsenta',t:'money',l:'Renda mensal isenta',d:'Lucros e dividendos distribuídos pela empresa, por exemplo.'},
-  {k:'rendaOutras',t:'money',l:'Outras rendas mensais',d:'Deixe em branco se não tiver.'},
-  {k:'estab',t:'one',l:'Como é a estabilidade da sua renda?',o:['Muito estável','Sofre pequenas variações','Oscila bastante']},
-  {k:'composicao',t:'multi',l:'Como sua renda é composta?',o:['Salário CLT','Pró-labore','Distribuição de lucros','Honorários','Aluguéis','Dividendos','Aposentadoria','Outros']},
-  {k:'qtdDep',t:'one',l:'Quantas pessoas dependem da sua renda?',o:['Nenhuma','1','2','3','4','5 ou mais']},
-  {k:'manterPadrao',t:'one',l:'Se você parasse de trabalhar hoje, por quanto tempo sua família manteria o padrão de vida só com os recursos disponíveis?',o:['Menos de 1 mês','1 a 3 meses','3 a 6 meses','6 a 12 meses','Mais de 1 ano','Não sei']},
-  {k:'evolucao',t:'one',l:'Nos últimos cinco anos, sua renda:',o:['Aumentou muito','Aumentou um pouco','Permaneceu igual','Diminuiu','Oscila bastante']},
-  {k:'aumentar',t:'one',l:'Acredita que sua renda pode aumentar significativamente nos próximos anos?',o:['Sim','Talvez','Não','Nunca pensei nisso']},
-  {k:'substituir',t:'multi',l:'Se ficasse seis meses sem poder trabalhar, como sua renda seria substituída?',o:['Reserva financeira','Venda de patrimônio','Empréstimos','Ajuda da família','Seguro','INSS','Nunca pensei nisso','Não teria nenhuma fonte']}
+  {k:'rendaIsenta',t:'money',l:'Renda mensal isenta',d:'Lucros e dividendos distribuídos pela empresa, por exemplo.',m:1},
+  {k:'rendaOutras',t:'money',l:'Outras rendas mensais',d:'Deixe em branco se não tiver.',m:1},
+  {k:'estab',t:'one',l:'Como é a sua renda ao longo do tempo?',o:['Estável','Varia um pouco','Oscila bastante']},
+  {k:'afast3',t:'one',l:'Se ficasse 3 meses afastado(a) por doença ou acidente, quanto da sua renda continuaria entrando?',o:['Quase nada','Cerca de 1/4','Cerca de metade','A maior parte']},
+  {k:'rendaCont',t:'money',l:'Quanto da sua renda continua mesmo sem você trabalhar?',d:'Aluguéis, dividendos, aposentadoria ou pensão que você já recebe. Deixe em branco se nada continuar.'}
  ]},
- {t:'Saúde',d:'Estas respostas influenciam a aceitação e o custo de seguros. Ficam em sigilo e são usadas só no seu planejamento.',q:[
-  {k:'peso',t:'int',l:'Peso (kg)'},
-  {k:'altura',t:'int',l:'Altura (cm)'},
-  {k:'tratamento',t:'one',l:'Está fazendo algum tratamento de saúde (médico, psicológico ou terapêutico)?',o:SIM_NAO,x:'Qual?'},
-  {k:'cirurgia',t:'one',l:'Fez alguma cirurgia ou internação nos últimos cinco anos?',o:SIM_NAO,x:'Qual?'},
-  {k:'condicoes',t:'multi',l:'Você tem ou já teve alguma destas condições?',o:['Diabetes','Pressão alta','Doença cardiovascular (infarto, AVC, arritmia)','Câncer','Nenhuma']},
-  {k:'alcool',t:'one',l:'Consumo de bebida alcoólica',o:['Não bebo','Socialmente (até 2 vezes por semana)','Frequentemente (3 ou mais vezes por semana)']},
-  {k:'tabaco',t:'one',l:'Uso de tabaco (inclui cigarro eletrônico, vape e narguilé)',o:['Nunca fumei','Sou fumante','Fumo ocasionalmente','Ex-fumante, parei há menos de 5 anos','Ex-fumante, parei há mais de 5 anos']},
-  {k:'histFam',t:'multi',l:'Histórico de doenças graves na família (pais, irmãos, avós)',o:['Não','Alzheimer','Câncer','Diabetes','Doenças cardiovasculares','Parkinson','Outra']},
-  {k:'risco',t:'multi',l:'Pratica alguma atividade de risco (nos últimos 12 meses)?',o:['Não','Esportes aéreos','Esportes aquáticos ou mergulho','Motocross, rally ou montanhismo','Lutas em nível competitivo','Outra']},
-  {k:'ativFis',t:'multi',l:'Atividade física',o:['Não pratico','Musculação (3 ou mais vezes por semana)','Caminhada ou corrida (3 ou mais vezes por semana)','Ciclismo (3 ou mais vezes por semana)','Esportes recreativos (2 ou mais vezes por semana)','Pratico só de vez em quando']},
-  {k:'plano',t:'one',l:'Tem plano de saúde?',o:['Não tenho','Sim, individual','Sim, familiar','Sim, empresarial (PJ)','Sim, por entidade de classe (OAB, CRM, CRO e outras)']},
-  {k:'operadora',t:'txt',l:'Operadora do plano',s:function(A){return NAO_TENHO(A.plano)}},
-  {k:'custoPlano',t:'money',l:'Custo mensal do plano',s:function(A){return NAO_TENHO(A.plano)}},
-  {k:'carteirinha',t:'file',l:'Foto da carteirinha (frente e verso)',d:'Para avaliarmos redução de custo ou melhora de cobertura. Nada muda sem a sua autorização.',s:function(A){return NAO_TENHO(A.plano)}}
- ]},
- {t:'Organização financeira',d:'Como o dinheiro entra, sai e fica guardado.',q:[
+ {t:'Custo de vida, reserva e dívidas',d:'Como o dinheiro entra, sai e fica guardado.',q:[
   {k:'custoMensal',t:'money',l:'Custo mensal aproximado da família',d:'Moradia, alimentação, contas, transporte, saúde, educação, lazer e demais gastos.',r:1},
-  {k:'controle',t:'one',l:'Você faz controle financeiro?',o:['Sim, organizado e atualizado','Sim, básico e sem regularidade','Já tentei, mas não mantive','Nunca fiz']},
-  {k:'aporte',t:'money',l:'Em média, quanto consegue investir por mês?'},
-  {k:'aumentarCap',t:'one',l:'Nos próximos 12 meses, sua capacidade de investir deve:',o:['Aumentar bastante','Aumentar um pouco','Ficar igual','Diminuir']},
-  {k:'reservaMeses',t:'one',l:'Reserva de emergência',o:['Não tenho','Até 1 mês de despesas','2 a 3 meses','4 a 5 meses','Cerca de 6 meses','Mais de 6 meses']},
-  {k:'reservaValor',t:'money',l:'Valor aproximado da reserva',s:function(A){return NAO_TENHO(A.reservaMeses)}},
-  {k:'reservaOnde',t:'multi',l:'Onde a reserva está aplicada?',s:function(A){return NAO_TENHO(A.reservaMeses)},o:['Conta corrente','Poupança','Investimento com liquidez diária (CDB, caixinhas)','Tesouro Selic','Dinheiro em espécie','Outro']},
-  {k:'financ',t:'multi',l:'Tem financiamento?',o:['Não','Imobiliário','Veículo','Estudantil','Outro']},
-  {k:'parcela',t:'money',l:'Valor mensal das parcelas',s:function(A){return algumMarcado(A.financ)}},
-  {k:'saldoDev',t:'money',l:'Saldo devedor aproximado',s:function(A){return algumMarcado(A.financ)}},
-  {k:'emprest',t:'multi',l:'Tem empréstimo?',o:['Não','Pessoal','Consignado','Cheque especial','Outro']},
-  {k:'dividas',t:'multi',l:'Tem alguma dívida?',o:['Não','Cartão de crédito','Cheque especial','Impostos','Dívida renegociada','Com familiares ou amigos','Outra']},
-  {k:'endivid',t:'one',l:'Como você considera esse endividamento?',s:function(A){return algumMarcado(A.emprest)||algumMarcado(A.dividas)||algumMarcado(A.financ)},o:['Muito confortável','Administrável','Preocupante','Muito preocupante']},
-  {k:'alternativa',t:'one',l:'Diante de um imprevisto financeiro grande, qual seria sua primeira alternativa?',o:['Usar a reserva','Vender investimentos','Vender patrimônio','Pedir empréstimo','Ajuda da família','Não sei']},
-  {k:'preocupaMais',t:'multi',l:'O que mais preocupa você hoje? (até 3)',max:3,o:['Família desamparada','Ficar sem renda se adoecer','Processo por erro profissional','Custo de uma doença grave','Estudos dos filhos','Perder bens','Aposentadoria','Ajudar meus pais','Endividamento','Impostos altos','Custos com inventário']},
-  {k:'sente',t:'one',l:'Como você se sente ao olhar para os números do seu orçamento?',o:['Tranquilo(a), gosto de acompanhar','Um pouco desconfortável, mas acompanho','Evito olhar, me incomoda','Prefiro que outra pessoa cuide disso']},
-  {k:'confia',t:'one',l:'Quanto você confia na sua reserva financeira?',o:['Cobre vários meses e me sinto seguro(a)','Cobre vários meses, mas tenho dúvida sobre onde está ou como acessar','Cobre poucos meses','Ainda não tenho reserva']}
+  {k:'aporte',t:'money',l:'Quanto consegue investir por mês?',m:1},
+  {k:'aporteAno',t:'money',l:'E por ano, de 13º ou bônus?',d:'Deixe em branco se não tiver.',m:1},
+  {k:'reservaValor',t:'money',l:'Quanto tem guardado para emergências?',d:'Dinheiro que você consegue usar em poucos dias. Deixe em branco se não tiver.'},
+  {k:'financ',t:'multi',l:'Tem financiamentos, empréstimos ou dívidas?',o:['Não','Financiamento imobiliário','Financiamento de veículo','Empréstimo pessoal ou consignado','Cartão de crédito ou cheque especial','Impostos em atraso','Outro']},
+  {k:'parcela',t:'money',l:'Total das parcelas por mês',s:function(A){return algumMarcado(A.financ)},m:1},
+  {k:'saldoDev',t:'money',l:'Saldo devedor aproximado',s:function(A){return algumMarcado(A.financ)},m:1}
  ]},
- {t:'Patrimônio e perfil de investidor',q:[
-  {k:'imoveisQtd',t:'one',l:'Imóveis em seu nome',o:['Nenhum','1','2','3','4','5 ou mais']},
-  {k:'imoveisValor',t:'money',l:'Valor aproximado de mercado dos imóveis',s:function(A){return NAO_TENHO(A.imoveisQtd)}},
-  {k:'imovelOutro',t:'one',l:'Você usa algum imóvel como seu que está no nome de outra pessoa (pais, avós, terceiros)?',o:['Não','1 imóvel','2 imóveis','3 ou mais']},
-  {k:'veicQtd',t:'one',l:'Veículos em seu nome',o:['Nenhum','1','2','3','4','5 ou mais']},
-  {k:'veicValor',t:'money',l:'Valor aproximado dos veículos',s:function(A){return NAO_TENHO(A.veicQtd)}},
-  {k:'perfil',t:'one',l:'Qual perfil melhor representa sua tolerância a risco?',o:['Conservador','Moderado','Arrojado','Não sei responder']},
+ {t:'Patrimônio e investimentos',q:[
+  {k:'imoveisValor',t:'money',l:'Valor dos imóveis em seu nome',d:'Valor de mercado, somando todos. Em branco se não tiver.',m:1},
+  {k:'veicValor',t:'money',l:'Valor dos veículos em seu nome',d:'Somando todos. Em branco se não tiver.',m:1},
+  {k:'bens',t:'multi',l:'Pretende comprar ou trocar algo nos próximos anos?',o:['Não tenho intenção','Veículo','Imóvel','Construção ou reforma','Procedimento médico ou estético','Evento familiar (15 anos, casamento, formatura)','Outro']},
+  {k:'prazo',t:'one',l:'Em quanto tempo?',s:function(A){return algumMarcado(A.bens)},o:['Até 1 ano','1 a 2 anos','2 a 3 anos','3 a 5 anos','Mais de 5 anos']},
   {k:'caissem',t:'one',l:'Se seus investimentos caíssem 20% em um ano, sua vida financeira seguiria sem ajustes?',o:['Sim, sem nenhum ajuste','Com pequenos ajustes','Teria que mudar planos importantes','Ficaria em dificuldade']},
-  {k:'retorno',t:'one',l:'Para chegar aos seus objetivos, o retorno que você precisa é:',o:['Baixo (basta acompanhar a inflação)','Moderado','Alto (bem acima da inflação)','Ainda não sei']},
   {k:'queda',t:'one',l:'Diante de uma queda forte e temporária dos investimentos, você:',o:['Vende tudo','Vende uma parte','Mantém e acompanha','Aproveita para investir mais']},
-  {k:'temInvest',t:'one',l:'Tem investimentos financeiros?',o:SIM_NAO}
- ]},
- {t:'Seus investimentos',s:function(A){return A.temInvest==='Sim'},q:[
-  {k:'objInvest',t:'multi',l:'Para que são seus investimentos?',o:['Reserva de emergência','Compra de imóvel','Compra de veículo','Educação dos filhos','Geração de renda','Independência financeira','Preservação do patrimônio','Aposentadoria']},
-  {k:'aportesPer',t:'one',l:'Faz aportes periódicos?',o:['Sim, todo mês','Sim, sem frequência definida','Não faço aportes hoje']},
-  {k:'modalidades',t:'multi',l:'Em quais modalidades você investe?',o:['Conta remunerada','Poupança','CDB / RDB','LCI / LCA','Tesouro Direto','Debêntures','Fundos de investimento','Fundos imobiliários (FIIs)','Ações','ETFs','Previdência privada','Investimentos internacionais','Criptoativos']},
-  {k:'vRF',t:'money',l:'Quanto está em renda fixa?',d:'CDB, LCI/LCA, Tesouro, poupança, debêntures e fundos de renda fixa.'},
-  {k:'vRV',t:'money',l:'Quanto está em renda variável?',d:'Ações, FIIs, ETFs e fundos de ações ou multimercado.'},
-  {k:'vInt',t:'money',l:'Quanto está no exterior?'},
-  {k:'vCripto',t:'money',l:'Quanto está em criptoativos?'},
-  {k:'instituicoes',t:'txt',l:'Em quais instituições você investe?',d:'Exemplo: Itaú, XP, BTG, Nubank, Sicredi.'}
+  {k:'retorno',t:'one',l:'Para chegar aos seus objetivos, o retorno que você precisa é:',o:['Baixo (basta acompanhar a inflação)','Moderado','Alto (bem acima da inflação)','Ainda não sei']},
+  {k:'temInvest',t:'one',l:'Tem investimentos financeiros?',o:SIM_NAO},
+  {k:'vRF',t:'money',l:'Quanto está em renda fixa?',d:'CDB, LCI/LCA, Tesouro, poupança, debêntures e fundos de renda fixa.',s:function(A){return A.temInvest==='Sim'},m:1},
+  {k:'vRV',t:'money',l:'Quanto está em renda variável?',d:'Ações, FIIs, ETFs e fundos de ações ou multimercado.',s:function(A){return A.temInvest==='Sim'},m:1},
+  {k:'vInt',t:'money',l:'Quanto está no exterior ou em criptoativos?',s:function(A){return A.temInvest==='Sim'}},
+  {k:'instituicoes',t:'txt',l:'Em quais instituições você investe?',d:'Exemplo: Itaú, XP, BTG, Nubank, Sicredi.',s:function(A){return A.temInvest==='Sim'}}
  ]},
  {t:'Empresa',q:[
   {k:'temEmpresa',t:'one',l:'Tem empresa ou participação em sociedade?',o:SIM_NAO},
-  {k:'empNome',t:'txt',l:'Nome da empresa',s:function(A){return A.temEmpresa==='Sim'}},
-  {k:'empCnpj',t:'txt',l:'CNPJ',s:function(A){return A.temEmpresa==='Sim'}},
-  {k:'empPct',t:'int',l:'Seu percentual na sociedade (%)',s:function(A){return A.temEmpresa==='Sim'}},
-  {k:'empValor',t:'money',l:'Quanto você estima que vale a sua participação?',s:function(A){return A.temEmpresa==='Sim'}},
+  {k:'empNome',t:'txt',l:'Nome da empresa',s:function(A){return A.temEmpresa==='Sim'},m:1},
+  {k:'empCnpj',t:'txt',l:'CNPJ',s:function(A){return A.temEmpresa==='Sim'},m:1},
+  {k:'empPct',t:'int',l:'Seu percentual na sociedade (%)',s:function(A){return A.temEmpresa==='Sim'},m:1},
+  {k:'empValor',t:'money',l:'Quanto vale a sua participação?',d:'Uma estimativa.',s:function(A){return A.temEmpresa==='Sim'},m:1},
   {k:'empAcordo',t:'one',l:'Existe acordo de sócios que defina o que acontece com as cotas se um sócio falecer ou ficar inválido?',s:function(A){return A.temEmpresa==='Sim'},o:['Sim','Não','Não sei','Sou o único sócio']},
-  {k:'empContinua',t:'one',l:'Se você deixasse de trabalhar por doença, invalidez ou falecimento, a empresa:',s:function(A){return A.temEmpresa==='Sim'},o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']},
   {k:'empInfo',t:'info',l:'Ao final, você vai receber o link do Strategic Mapping da empresa, com as perguntas sobre números, sócios e benefícios.',s:function(A){return A.temEmpresa==='Sim'}}
  ]},
- {t:'Próximos projetos',q:[
-  {k:'bens',t:'multi',l:'Pretende comprar ou trocar algo nos próximos anos?',o:['Não tenho intenção','Veículo','Imóvel','Construção ou reforma','Procedimento médico ou estético','Evento familiar (15 anos, casamento, formatura)','Outro']},
-  {k:'prazo',t:'one',l:'Em quanto tempo?',s:function(A){return algumMarcado(A.bens)},o:['Até 1 ano','1 a 2 anos','2 a 3 anos','3 a 5 anos','Mais de 5 anos']},
-  {k:'estrategia',t:'multi',l:'Como pretende realizar?',s:function(A){return algumMarcado(A.bens)},o:['Ainda não tenho estratégia','Reserva separada','Venda ou troca de um bem','Financiamento','Consórcio']}
- ]},
- {t:'Proteção que você já tem',d:'Se algo acontecer, o que já está garantido?',q:[
-  {k:'imp90',t:'one',l:'Se precisasse ficar 90 dias sem trabalhar, o impacto nas suas finanças seria:',o:['Muito grande, não tenho como cobrir','Moderado','Pequeno, tenho como cobrir','Nenhum']},
-  {k:'invalidez',t:'one',l:'Se ficasse permanentemente sem poder trabalhar, por quanto tempo manteria o padrão de vida da família?',o:['Não conseguiria','Menos de 3 meses','3 a 6 meses','6 a 12 meses','1 a 2 anos','Por tempo indeterminado','Não faço ideia']},
-  {k:'escPreparo',t:'scale',l:'De 0 a 10, quanto você se sente preparado(a) para imprevistos que afetem sua renda ou patrimônio?'},
-  {k:'segInfo',t:'info',l:'Seguros que você já tem. Deixe em branco o que não tiver.'},
+ {t:'Proteção que você já tem',d:'Se algo acontecer, o que já está garantido? Deixe em branco o que não tiver.',q:[
+  {k:'plano',t:'one',l:'Tem plano de saúde?',o:['Não tenho','Sim, individual','Sim, familiar','Sim, empresarial (PJ)','Sim, por entidade de classe (OAB, CRM, CRO e outras)']},
+  {k:'operadora',t:'txt',l:'Operadora do plano',s:function(A){return NAO_TENHO(A.plano)},m:1},
+  {k:'custoPlano',t:'money',l:'Custo mensal do plano',s:function(A){return NAO_TENHO(A.plano)},m:1},
+  {k:'carteirinha',t:'file',l:'Foto da carteirinha (frente e verso)',d:'Para avaliarmos redução de custo ou melhora de cobertura. Nada muda sem a sua autorização.',s:function(A){return NAO_TENHO(A.plano)}},
   {k:'segVida',t:'money',l:'Seguro de vida: capital em caso de morte'},
-  {k:'segInval',t:'money',l:'Seguro de invalidez: capital'},
-  {k:'segDIT',t:'money',l:'Seguro de renda por incapacidade temporária (DIT): valor por mês'},
-  {k:'segDG',t:'money',l:'Seguro de doenças graves: capital'},
-  {k:'segRC',t:'one',l:'Tem seguro de responsabilidade civil profissional (RC)?',o:['Sim','Não','Não se aplica']},
+  {k:'segInval',t:'money',l:'Seguro de invalidez: capital',m:1},
+  {k:'segInvalRenda',t:'money',l:'ou renda mensal por invalidez',m:1},
+  {k:'segDIT',t:'money',l:'Seguro de renda por incapacidade temporária (DIT): valor por mês',m:1},
+  {k:'segDG',t:'money',l:'Seguro de doenças graves: capital',m:1},
+  {k:'segRC',t:'money',l:'Seguro de responsabilidade civil profissional (RC): limite contratado'},
   {k:'apolices',t:'file',l:'Apólices dos seguros atuais',d:'Opcional, mas importante: com as apólices conferimos coberturas e capitais e evitamos sobreposição.'}
  ]},
- {t:'Aposentadoria e INSS',q:[
-  {k:'idadeApos',t:'int',l:'Com que idade você gostaria de se aposentar?'},
-  {k:'rendaApos',t:'money',l:'Quanto gostaria de receber por mês na aposentadoria (em valores de hoje)?'},
-  {k:'padrao',t:'one',l:'Como imagina seu padrão de vida na aposentadoria?',o:['Bem melhor do que o atual','Um pouco melhor','Parecido com o atual','Mais simples do que o atual','Bem mais simples, se for preciso']},
-  {k:'patrFut',t:'one',l:'E o seu patrimônio (casa, carro, investimentos) no futuro?',o:['Manter parecido com o de hoje','Melhorar (casa ou carro melhores)','Posso reduzir ou vender parte','Ainda não pensei nisso']},
-  {k:'valorConf',t:'money',l:'Quanto seria confortável investir por mês, hoje, para construir essa aposentadoria?'},
-  {k:'contribui',t:'one',l:'Contribui hoje para o INSS?',o:['Sim','Não','Contribuo para regime próprio (servidor público)']},
-  {k:'salCLT',t:'money',l:'Se tem carteira assinada: salário bruto registrado',s:function(A){return /CLT|Múltiplos/.test(A.regimeProf||'')}},
-  {k:'modalAut',t:'one',l:'Se contribui como autônomo, MEI ou facultativo, em qual modalidade?',s:function(A){return A.contribui==='Sim'},o:['Não se aplica','Plano simplificado (11%)','MEI ou facultativo de baixa renda (5%)','Plano normal (20%)','Não sei']},
-  {k:'contribAut',t:'money',l:'Valor da contribuição mensal ao INSS (se paga por conta própria)',s:function(A){return A.contribui==='Sim'}},
-  {k:'fontesInss',t:'one',l:'Quantas fontes descontam INSS de você por mês?',d:'Conte cada empregador, plantão, hospital, cooperativa ou empresa que desconta INSS, e o seu carnê, se pagar. Não conte regime próprio de servidor.',s:function(A){return A.contribui==='Sim'},o:['1','2','3','4 ou mais','Não sei']},
-  {k:'declTeto',t:'one',l:'Já entregou às fontes a declaração de que atingiu o teto do INSS?',d:'Quem soma vários vínculos só precisa contribuir até o teto. Com essa declaração, cada fonte ajusta o desconto.',s:function(A){return A.contribui==='Sim'&&/^[2-4]/.test(A.fontesInss||'')},o:['Sim','Não','Não sabia que existia','Não sei']},
+ {t:'Aposentadoria, INSS e Imposto de Renda',q:[
+  {k:'idadeApos',t:'int',l:'Com que idade gostaria de se aposentar?',m:1},
+  {k:'rendaApos',t:'money',l:'Renda mensal desejada na aposentadoria',d:'Em valores de hoje.',m:1},
+  {k:'patrFut',t:'one',l:'Na aposentadoria, como prefere usar o que acumulou?',o:['Viver só dos rendimentos e preservar o capital','Usar os rendimentos e também parte do capital','Ainda não pensei nisso']},
+  {k:'contribui',t:'one',l:'Como você contribui para o INSS?',o:['Carteira assinada (CLT)','Autônomo ou contribuinte individual (20%)','Plano simplificado (11%)','MEI ou facultativo de baixa renda (5%)','Mais de uma forma','Regime próprio (servidor público)','Não contribuo','Não sei']},
+  {k:'contribAut',t:'money',l:'Valor que você paga por conta própria ao INSS, por mês',s:function(A){return /Autônomo|simplificado|MEI|Mais de uma/.test(A.contribui||'')}},
+  {k:'fontesInss',t:'one',l:'Quantas fontes descontam INSS de você por mês?',d:'Conte cada empregador, plantão, hospital, cooperativa ou empresa que desconta INSS, e o seu carnê, se pagar. Não conte regime próprio de servidor.',s:CONTRIBUI,o:['1','2','3','4 ou mais','Não sei']},
+  {k:'declTeto',t:'one',l:'Já entregou às fontes a declaração de que atingiu o teto do INSS?',d:'Quem soma vários vínculos só precisa contribuir até o teto. Com essa declaração, cada fonte ajusta o desconto.',s:function(A){return CONTRIBUI(A)&&/^[2-4]/.test(A.fontesInss||'')},o:['Sim','Não','Não sabia que existia','Não sei']},
   {k:'especiais',t:'multi',l:'Já trabalhou em alguma destas situações?',d:'Elas mudam as regras e o valor da aposentadoria.',o:['Nenhuma','Atividade especial (insalubre ou perigosa)','Professor(a)','Pessoa com deficiência','Trabalho rural','Regime próprio (servidor público)']},
   {k:'especiaisAnos',t:'txt',l:'Quantos anos em cada uma?',s:function(A){return algumMarcado(A.especiais)},d:'Exemplo: 8 anos como professor, 5 anos em hospital.'},
-  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',d:'Opcional, mas importante: com ele calculamos quanto o INSS deve pagar e quando. Como baixar: entre no app ou site Meu INSS com a conta gov.br, toque em "Extrato de Contribuição (CNIS)" e depois em "Baixar PDF".',s:function(A){return A.contribui!=='Não'||algumMarcado(A.especiais)}},
+  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',d:'Opcional, mas importante: com ele calculamos quanto o INSS deve pagar e quando. Como baixar: entre no app ou site Meu INSS com a conta gov.br, toque em "Extrato de Contribuição (CNIS)" e depois em "Baixar PDF".',s:function(A){return CONTRIBUI(A)||algumMarcado(A.especiais)}},
   {k:'ir',t:'one',l:'Declaração do Imposto de Renda',o:['Faço no modelo completo','Faço no modelo simplificado','Não sou obrigado(a) a declarar','Sou obrigado(a), mas estou pendente','Não sei']},
   {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',d:'Opcional, mas importante: mostra quanto você pode economizar de imposto com a previdência. Pode ser o PDF completo ou o print do resumo.',s:function(A){return /^Faço/.test(A.ir||'')}},
   {k:'prev',t:'one',l:'Tem previdência privada?',o:['Não','Sim, VGBL','Sim, PGBL','Sim, os dois','Sim, plano da empresa']},
-  {k:'prevAporte',t:'money',l:'Quanto investe por mês na previdência?',s:function(A){return NAO_TENHO(A.prev)}},
-  {k:'prevSaldo',t:'money',l:'Saldo atual aproximado da previdência',s:function(A){return NAO_TENHO(A.prev)}},
-  {k:'prev12',t:'one',l:'Você usa a dedução de até 12% da renda no IR com PGBL?',s:function(A){return NAO_TENHO(A.prev)},o:['Sim','Não','Não sei','Não se aplica']},
-  {k:'prevExtrato',t:'file',l:'Extrato atualizado da previdência',d:'Para avaliarmos portabilidade com menor custo e melhor rentabilidade.',s:function(A){return NAO_TENHO(A.prev)}},
-  {k:'caminho',t:'one',l:'Hoje, você acredita estar no caminho certo para a aposentadoria que deseja?',o:['Sim, estou no caminho certo','Sim, acredito que estou','Estou fazendo algo, mas não sei se basta','Não estou no caminho certo','Nunca parei para pensar']}
+  {k:'prevAporte',t:'money',l:'Quanto investe por mês na previdência?',s:function(A){return NAO_TENHO(A.prev)},m:1},
+  {k:'prevSaldo',t:'money',l:'Saldo atual aproximado',s:function(A){return NAO_TENHO(A.prev)},m:1},
+  {k:'prevExtrato',t:'file',l:'Extrato atualizado da previdência',d:'Para avaliarmos portabilidade com menor custo e melhor rentabilidade.',s:function(A){return NAO_TENHO(A.prev)}}
  ]},
  {t:'Sucessão',d:'Organizar a sucessão é um cuidado com quem fica.',q:[
-  {k:'impactado',t:'long',l:'Se você faltasse hoje, quem seria impactado financeiramente?'},
-  {k:'garantido',t:'long',l:'O que gostaria que estivesse garantido para sua família?'},
-  {k:'prioridade',t:'long',l:'Qual é sua principal prioridade no planejamento sucessório?'},
-  {k:'instrumentos',t:'multi',l:'Quais destes instrumentos você já tem?',o:['Nenhum','Testamento','Testamento vital','Procuração','Doação em vida (com ou sem usufruto)','Seguro de vida voltado à sucessão','Previdência privada com beneficiários','Holding familiar ou patrimonial','Acordo de sócios','Estrutura no exterior']},
+  {k:'instrumentos',t:'multi',l:'Quais destes instrumentos você já tem?',o:['Nenhum','Testamento','Testamento vital (diretivas antecipadas)','Procuração com poderes de gestão','Doação em vida com usufruto','Seguro de vida com beneficiários','Previdência privada com beneficiários','Holding familiar ou patrimonial','Protocolo familiar','Estrutura no exterior']},
   {k:'doar',t:'one',l:'Pretende doar bens em vida aos herdeiros?',o:['Sim','Não','Talvez, quero entender melhor']},
+  {k:'prioridade',t:'long',l:'O que é mais importante garantir na sua sucessão?',d:'Opcional. Exemplo: que a família não precise vender bens; que a empresa continue.'},
   {k:'docsSuc',t:'file',l:'Documentos para análise',d:'Testamento, escrituras, contrato social, certidão de casamento ou outros que ajudem na análise.'}
+ ]},
+ {t:'Saúde',d:'Estas respostas influenciam a aceitação e o custo de seguros. Ficam em sigilo e são usadas só no seu planejamento.',q:[
+  {k:'peso',t:'int',l:'Peso (kg)',m:1},
+  {k:'altura',t:'int',l:'Altura (cm)',m:1},
+  {k:'tratamento',t:'one',l:'Faz algum tratamento de saúde ou fez cirurgia ou internação nos últimos 5 anos?',o:SIM_NAO,x:'Qual?'},
+  {k:'condicoes',t:'multi',l:'Você tem ou já teve alguma destas condições?',o:['Nenhuma','Diabetes controlada','Diabetes sem controle','Pressão alta controlada','Pressão alta sem controle','Doença cardiovascular (infarto, AVC, arritmia)','Câncer (atual ou no passado)']},
+  {k:'tabaco',t:'one',l:'Uso de tabaco (inclui cigarro eletrônico, vape e narguilé)',o:['Nunca fumei','Sou fumante','Fumo ocasionalmente','Ex-fumante, parei há menos de 5 anos','Ex-fumante, parei há mais de 5 anos']},
+  {k:'alcool',t:'one',l:'Consumo de bebida alcoólica',o:['Não bebo','Socialmente (até 2 vezes por semana)','Frequentemente (3 ou mais vezes por semana)']},
+  {k:'ativFis',t:'one',l:'Atividade física',o:['Não pratico','De vez em quando','1 a 2 vezes por semana','3 vezes ou mais por semana']},
+  {k:'risco',t:'multi',l:'Pratica alguma atividade de risco (nos últimos 12 meses)?',o:['Não','Esportes aéreos','Esportes aquáticos ou mergulho','Motocross, rally ou montanhismo','Lutas em nível competitivo','Outra']},
+  {k:'histFam',t:'multi',l:'Na sua família (pais, irmãos, avós), há:',o:['Nenhum destes casos','Câncer','Doenças cardiovasculares','Diabetes','Alzheimer ou Parkinson','Mortes antes dos 65 anos','Pais ou avós que passaram dos 85 anos']}
  ]},
  {t:'Para finalizar',q:[
   {k:'escTranq',t:'scale',l:'De 0 a 10, qual é o seu nível de tranquilidade com o futuro financeiro?'},
-  {k:'extra',t:'long',l:'Algo importante que não perguntamos?'}
+  {k:'extra',t:'long',l:'Algo importante que não perguntamos?',d:'Conte o que espera deste planejamento ou uma preocupação que não apareceu aqui.'}
  ]}
  ]
 };
@@ -259,36 +214,39 @@ var FORM_PJ={
  titulo:'ATHOS Strategic Mapping',
  sub:'Empresas',
  intro:'Este mapeamento nos ajuda a entender a realidade da sua empresa e a construir um planejamento completo de proteção, crescimento e continuidade. Responda com calma, no seu ritmo: você pode pausar e continuar depois, no mesmo aparelho e navegador, e o que já respondeu fica salvo. Nos campos de valores, se não souber um número exato, uma estimativa já resolve.',
+ tempo:'O preenchimento leva em média 10 minutos.',
  secoes:[
  {t:'Antes de começar',q:[
   {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento exclusivamente para análise e elaboração do planejamento da empresa e dos sócios, com sigilo e segurança.',o:['Li e autorizo'],r:1}
  ]},
  {t:'A empresa',q:[
   {k:'empresa',t:'txt',l:'Razão social',r:1},
-  {k:'fantasia',t:'txt',l:'Nome fantasia'},
-  {k:'cnpj',t:'txt',l:'CNPJ',r:1},
-  {k:'cidade',t:'txt',l:'Cidade'},
-  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS},
-  {k:'respNome',t:'txt',l:'Quem está preenchendo (nome)',r:1},
-  {k:'respCargo',t:'txt',l:'Cargo ou função'},
-  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1},
-  {k:'email',t:'email',l:'E-mail',r:1},
+  {k:'fantasia',t:'txt',l:'Nome fantasia',m:1},
+  {k:'cnpj',t:'txt',l:'CNPJ',r:1,m:1},
+  {k:'cidade',t:'txt',l:'Cidade',m:1},
+  {k:'uf',t:'sel',l:'Estado (UF)',o:UFS,m:1},
+  {k:'respNome',t:'txt',l:'Quem está preenchendo (nome)',r:1,m:1},
+  {k:'respCargo',t:'txt',l:'Cargo ou função',m:1},
+  {k:'whats',t:'tel',l:'WhatsApp com DDD',r:1,m:1},
+  {k:'email',t:'email',l:'E-mail',r:1,m:1},
   {k:'segmento',t:'one',l:'Segmento',o:['Serviços · área da saúde (consultório, clínica, laboratório, hospital)','Serviços · escritório (advocacia, contabilidade, arquitetura, engenharia)','Serviços · outros (consultoria, tecnologia, marketing, manutenção)','Comércio','Indústria','Outro']},
   {k:'ativ',t:'txt',l:'Atividade principal, com suas palavras'},
-  {k:'abertura',t:'date',l:'Data de abertura'},
-  {k:'regime',t:'one',l:'Regime tributário',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']},
-  {k:'capital',t:'money',l:'Capital social (do contrato social)'}
+  {k:'regime',t:'one',l:'Regime tributário',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']}
+ ]},
+ {t:'Objetivos',q:[
+  {k:'objetivos',t:'multi',l:'O que a empresa quer resolver nos próximos 2 anos?',o:['Proteger a empresa se um sócio faltar','Reter e atrair talentos com benefícios','Reduzir custo de benefícios','Reduzir impostos','Organizar a sucessão das cotas','Proteger contra processos','Crescer com segurança']},
+  {k:'preocupacao',t:'long',l:'Qual é a maior preocupação hoje?'}
  ]},
  {t:'Números da empresa',d:'Valores aproximados bastam. Com eles estimamos quanto a empresa vale hoje e em 5 e 10 anos.',q:[
-  {k:'fat',t:'money',l:'Faturamento médio mensal',r:1},
-  {k:'lucro',t:'money',l:'Lucro médio mensal, antes da distribuição aos sócios',r:1},
+  {k:'fat',t:'money',l:'Faturamento médio mensal',r:1,m:1},
+  {k:'lucro',t:'money',l:'Lucro médio mensal, antes da distribuição aos sócios',r:1,m:1},
   {k:'pl',t:'money',l:'Patrimônio líquido no último balanço',d:'Se não souber, deixe em branco. O balanço anexado responde.'},
   {k:'evolFat',t:'one',l:'Nos últimos 3 anos, o faturamento:',o:['Cresceu mais de 15% ao ano','Cresceu entre 5% e 15% ao ano','Cresceu menos de 5% ao ano','Ficou estável','Caiu']},
-  {k:'func',t:'int',l:'Número de funcionários (CLT)'},
+  {k:'func',t:'int',l:'Número de funcionários (CLT)',m:1},
+  {k:'folha',t:'money',l:'Folha de pagamento mensal aproximada',m:1},
   {k:'caixa',t:'one',l:'A empresa tem reserva de caixa?',o:['Não','Até 1 mês de custo fixo','1 a 3 meses','3 a 6 meses','Mais de 6 meses']},
-  {k:'temDivida',t:'one',l:'A empresa tem empréstimos ou financiamentos?',o:SIM_NAO},
-  {k:'parcela',t:'money',l:'Parcela mensal',s:function(A){return A.temDivida==='Sim'}},
-  {k:'saldoDev',t:'money',l:'Saldo devedor',s:function(A){return A.temDivida==='Sim'}}
+  {k:'saldoDev',t:'money',l:'Saldo devedor de empréstimos e financiamentos',d:'Deixe em branco se não tiver.'},
+  {k:'revImp',t:'one',l:'A empresa já revisou se pagou impostos a mais nos últimos 5 anos?',o:['Sim','Não','Não sei']}
  ]},
  {t:'Sócios',q:[
   {k:'socios',t:'socios',l:'Sócios',d:'Para cada sócio: nome, idade, percentual de participação e pró-labore mensal. Inclua você.',r:1},
@@ -296,34 +254,28 @@ var FORM_PJ={
   {k:'semSocio',t:'one',l:'Se um sócio faltasse, a empresa:',o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']}
  ]},
  {t:'Sucessão entre os sócios',q:[
-  {k:'acordo',t:'one',l:'Existe acordo de sócios formalizado?',o:['Sim','Não','Não sei']},
-  {k:'contrato',t:'one',l:'O contrato social define o que acontece se um sócio falecer ou ficar inválido?',o:['Sim','Não','Não sei']},
+  {k:'acordo',t:'one',l:'Está definido o que acontece com as cotas se um sócio falecer ou ficar inválido?',o:['Sim, no acordo de sócios','Sim, no contrato social','Não','Não sei']},
   {k:'liquidez',t:'one',l:'A empresa ou os sócios teriam dinheiro para comprar as cotas dos herdeiros de um sócio?',o:['Sim','Parcialmente','Não','Não sei']},
   {k:'holding',t:'one',l:'Há holding ou planejamento sucessório para as cotas?',o:['Sim','Em andamento','Não','Não sei']}
  ]},
  {t:'Benefícios e proteções atuais',d:'Marque o que a empresa já tem.',q:[
   {k:'ben',t:'multi',l:'A empresa já tem:',o:['Plano de saúde','Plano odontológico','Seguro de vida em grupo ou dos sócios','Previdência empresarial','Seguro de responsabilidade civil (RC)','Seguro do imóvel, equipamentos ou estoque','Consórcio em andamento','Nenhum']},
   {k:'benSaude',t:'txt',l:'Plano de saúde: operadora, número de vidas e custo mensal',s:function(A){return (A.ben||[]).indexOf('Plano de saúde')>=0}},
-  {k:'benOdonto',t:'txt',l:'Plano odontológico: operadora e número de vidas',s:function(A){return (A.ben||[]).indexOf('Plano odontológico')>=0}},
-  {k:'benVida',t:'txt',l:'Seguro de vida: seguradora e capital por pessoa',s:function(A){return (A.ben||[]).indexOf('Seguro de vida em grupo ou dos sócios')>=0}},
-  {k:'benOutros',t:'txt',l:'Outros: seguradora ou administradora e valores',s:function(A){return (A.ben||[]).some(function(x){return /Previdência|responsabilidade|imóvel|Consórcio/.test(x)})}}
+  {k:'benOutros',t:'txt',l:'Demais benefícios: operadora ou seguradora, vidas e valores',s:function(A){return (A.ben||[]).some(function(x){return x!=='Plano de saúde'&&x!=='Nenhum'})}}
  ]},
  {t:'Empresas da saúde',s:SAUDE_PJ,q:[
-  {k:'saudeTipo',t:'one',l:'Tipo',o:['Consultório','Clínica','Laboratório','Hospital','Outro']},
   {k:'leitos',t:'one',l:'Tem leitos ou faz procedimentos com internação?',o:SIM_NAO},
   {k:'profs',t:'txt',l:'Quantos profissionais de saúde atuam, por categoria?',d:'Exemplo: 4 médicos, 2 dentistas, 3 enfermeiros.'},
   {k:'processos',t:'one',l:'Há histórico de processos ou reclamações de pacientes?',o:SIM_NAO},
   {k:'soFatura',t:'one',l:'A empresa serve só para faturamento dos sócios?',o:SIM_NAO}
  ]},
- {t:'Objetivos',q:[
-  {k:'objetivos',t:'multi',l:'O que a empresa quer resolver nos próximos 2 anos?',o:['Proteger a empresa se um sócio faltar','Reter e atrair talentos com benefícios','Reduzir custo de benefícios','Reduzir impostos','Organizar a sucessão das cotas','Proteger contra processos','Crescer com segurança']},
-  {k:'preocupacao',t:'long',l:'Qual é a maior preocupação hoje?'},
+ {t:'Para finalizar',q:[
   {k:'escProt',t:'scale',l:'De 0 a 10, quão protegida a empresa está contra imprevistos?'},
   {k:'extra',t:'long',l:'Algo importante que não perguntamos?'}
  ]},
  {t:'Documentos',d:'Opcionais, mas fazem muita diferença: sem eles, o valor da empresa e o cálculo das proteções ficam baseados só em estimativas.',q:[
   {k:'balanco',t:'file',l:'Último balanço e DRE'},
-  {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',d:'Mostra quantas cotas cada sócio tem.'},
+  {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',d:'Mostra quantas cotas cada sócio tem e a data de abertura.'},
   {k:'acordoDoc',t:'file',l:'Acordo de sócios'},
   {k:'benDocs',t:'file',l:'Apólices ou contratos de benefícios atuais'}
  ]}
@@ -362,13 +314,13 @@ function campo(q){
  case'filhos':case'socios':var L=Array.isArray(v)&&v.length?v:[{}],so=q.t==='socios';
   h=lb+L.map(function(r,j){return'<div class="rep'+(so?' s4':'')+'"><div class="nm"><small>Nome</small><input type="text" data-rk="'+q.k+'" data-j="'+j+'" data-f="nome" value="'+esc(r.nome)+'"></div><div><small>Idade</small><input type="text" inputmode="numeric" data-rk="'+q.k+'" data-j="'+j+'" data-f="idade" value="'+esc(r.idade)+'"></div>'+(so?'<div><small>% cotas</small><input type="text" inputmode="decimal" data-rk="'+q.k+'" data-j="'+j+'" data-f="pct" value="'+esc(r.pct)+'"></div><div><small>Pró-labore (R$)</small><input type="text" inputmode="numeric" data-m="1" data-rk="'+q.k+'" data-j="'+j+'" data-f="prolabore" value="'+esc(r.prolabore)+'"></div>':'<div><small>Educação por mês (R$)</small><input type="text" inputmode="numeric" data-m="1" data-rk="'+q.k+'" data-j="'+j+'" data-f="mens" value="'+esc(r.mens)+'"></div>')+'<button class="x" data-rx="'+q.k+'" data-j="'+j+'" aria-label="Remover">×</button></div>'}).join('')+'<button class="add" data-ra="'+q.k+'">+ Incluir '+(so?'sócio':'filho')+'</button>';break;
  }
- return '<div class="q" id="q_'+q.k+'">'+h+'<div class="err" id="e_'+q.k+'"></div></div>';
+ return '<div class="q'+(q.m?' m':'')+'" id="q_'+q.k+'">'+h+'<div class="err" id="e_'+q.k+'"></div></div>';
 }
 function render(){
  var S=secs();if(i>=S.length)i=S.length-1;
- if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">O preenchimento leva em média 20 minutos.</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
+ if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">'+esc(F.tempo||'O preenchimento leva em média 15 minutos.')+'</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
  var s=S[i];$('#bv').style.visibility='visible';$('#ba').textContent=i===S.length-1?'Enviar':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
- app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+s.q.filter(vis).map(campo).join('')+'</div>';
+ app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+'<div class="qs">'+s.q.filter(vis).map(campo).join('')+'</div></div>';
 }
 function rerenderKeep(){var a=document.activeElement,k=a&&(a.dataset.k||a.dataset.rk),f=a&&a.dataset.f,j=a&&a.dataset.j,p=a&&a.selectionStart;var y=window.scrollY;render();window.scrollTo(0,y);if(k){var sel=a.dataset.rk?'[data-rk="'+k+'"][data-j="'+j+'"][data-f="'+f+'"]':'[data-k="'+k+'"]';var m=document.querySelector(sel);if(m&&m.type!=='radio'){m.focus();try{m.setSelectionRange(p,p)}catch(e){}}}}
 app.addEventListener('input',function(e){var t=e.target,d=t.dataset;
