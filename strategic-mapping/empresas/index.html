@@ -82,8 +82,10 @@ var CONTRIBUI=function(A){return A.inssSN==='Sim'&&!/^Regime próprio/.test(A.co
 var FORM_PF={
  titulo:'ATHOS Strategic Mapping',
  sub:'Pessoas e famílias',
- intro:'Este mapeamento nos ajuda a entender a sua realidade e a construir um planejamento completo de proteção, crescimento e continuidade. Responda com calma, no seu ritmo: você pode pausar e continuar depois, no mesmo aparelho e navegador, e o que já respondeu fica salvo. Nos campos de valores, se não souber um número exato, uma estimativa já resolve.',
- tempo:'O preenchimento leva em média 15 minutos.',
+ boas:'Seja bem-vindo(a) ao seu Strategic Mapping',
+ intro:'Você está dando um passo importante pela sua proteção e pela da sua família, e queremos fazer isso do jeito certo. Responda com calma, no seu ritmo. Se não souber um número exato, uma estimativa já ajuda.',
+ tempo:'Leva em média 15 minutos, e o que você responder fica salvo neste aparelho: pode pausar e continuar depois.',
+ cta:'Vamos lá? Clique em Começar.',
  secoes:[
  {t:'Antes de começar',q:[
   {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento, inclusive dados de saúde, exclusivamente para análise e elaboração do meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo'],r:1}
@@ -219,8 +221,10 @@ var SAUDE_PJ=function(A){return /saúde/.test(A.segmento||'')};
 var FORM_PJ={
  titulo:'ATHOS Strategic Mapping',
  sub:'Empresas',
- intro:'Este mapeamento nos ajuda a entender a realidade da sua empresa e a construir um planejamento completo de proteção, crescimento e continuidade. Responda com calma, no seu ritmo: você pode pausar e continuar depois, no mesmo aparelho e navegador, e o que já respondeu fica salvo. Nos campos de valores, se não souber um número exato, uma estimativa já resolve.',
- tempo:'O preenchimento leva em média 10 minutos.',
+ boas:'Seja bem-vindo(a) ao Strategic Mapping da sua empresa',
+ intro:'Você está dando um passo importante pela proteção da empresa, dos sócios e de quem depende deles, e queremos fazer isso do jeito certo. Responda com calma, no seu ritmo. Se não souber um número exato, uma estimativa já ajuda.',
+ tempo:'Leva em média 10 minutos, e o que você responder fica salvo neste aparelho: pode pausar e continuar depois.',
+ cta:'Vamos lá? Clique em Começar.',
  secoes:[
  {t:'Antes de começar',q:[
   {k:'lgpd',t:'one',l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados informados neste mapeamento exclusivamente para análise e elaboração do planejamento da empresa e dos sócios, com sigilo e segurança.',o:['Li e autorizo'],r:1}
@@ -324,7 +328,7 @@ function campo(q){
 }
 function render(){
  var S=secs();if(i>=S.length)i=S.length-1;
- if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">'+esc(F.tempo||'O preenchimento leva em média 15 minutos.')+'</p></div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
+ if(i<0){app.innerHTML='<div class="card"><h2>'+esc(F.boas||F.titulo)+'</h2><p>'+esc(F.intro)+'</p><p class="sec-d">'+esc(F.tempo||'O preenchimento leva em média 15 minutos.')+'</p>'+(F.cta?'<p style="margin:14px 0 0;font-weight:600;color:var(--navy)">'+esc(F.cta)+'</p>':'')+'</div>';$('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#cn').textContent='';$('#pb').style.width='0';return}
  var s=S[i];$('#bv').style.visibility='visible';$('#ba').textContent=i===S.length-1?'Enviar':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
  app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+'<div class="qs">'+s.q.filter(vis).map(campo).join('')+'</div></div>';
 }
@@ -376,7 +380,7 @@ async function enviar(){if(enviando)return;enviando=true;var ba=$('#ba');ba.disa
   var r=await gs('enviar',[{forma:FORMA,codigo:CODIGO,token:token,respostas:limpo(),resumo:resumo(),faltam:faltam(),anexos:lista.map(function(x){return{k:x.k,nome:x.f.name}})}]);
   localStorage.removeItem(KEY);
   var link=FORMA==='pf'&&A.temEmpresa==='Sim'&&URL_BASE?'<p>Você informou que tem empresa. Para completar a análise, responda também o questionário da empresa:</p><p><a class="btn p" style="display:inline-block;text-decoration:none" href="'+esc(URL_BASE+'empresas/')+'">Abrir o Strategic Mapping da empresa</a></p>':'';
-  app.innerHTML='<div class="card ok"><h2>Respostas enviadas</h2><p><b>Parabéns pela atitude!</b> '+(FORMA==='pj'?'Planejar é proteger a empresa e quem depende dela.':'Cuidar do seu planejamento é cuidar de você e da sua família.')+'</p><p>Nossa equipe vai analisar as suas informações e preparar o seu diagnóstico em até 5 dias úteis. Depois, entramos em contato para agendar a segunda reunião e apresentar o resultado.</p><div class="pr">Protocolo '+esc(r.protocolo)+'</div>'+(r.pdf?'<p>Guarde uma cópia das suas respostas:</p><p><button class="btn p" id="bpdf" type="button">Baixar minhas respostas (PDF)</button></p>':'')+link+'<p class="sec-d">Dúvidas: WhatsApp (83) 99144-3695</p></div>';
+  app.innerHTML='<div class="card ok"><h2>Pronto, recebemos as suas respostas!</h2><p><b>Parabéns pela atitude!</b> '+(FORMA==='pj'?'Planejar é proteger a empresa e quem depende dela.':'Cuidar do seu planejamento é cuidar de você e da sua família.')+'</p><p>Nossa equipe vai analisar as suas informações e preparar o seu diagnóstico em até 5 dias úteis. Depois, entramos em contato para agendar a segunda reunião e apresentar o resultado.</p><div class="pr">Protocolo '+esc(r.protocolo)+'</div>'+(r.pdf?'<p>Guarde uma cópia das suas respostas:</p><p><button class="btn p" id="bpdf" type="button">Baixar minhas respostas (PDF)</button></p>':'')+link+'<p class="sec-d">Dúvidas: WhatsApp (83) 99144-3695</p></div>';
   if(r.pdf){var bp=$('#bpdf');if(bp)bp.onclick=function(){baixarPdf(r.pdf,r.protocolo)}}$('#nav').style.display='none';$('#pb').style.width='100%';window.scrollTo(0,0)
  }catch(err){ba.disabled=false;ba.textContent='Enviar';enviando=false;alertaErro()}}
 function alertaErro(){var c=document.createElement('div');c.className='card';c.style.borderLeft='4px solid var(--er)';c.textContent='Não conseguimos enviar agora. Suas respostas continuam salvas neste aparelho. Verifique a internet e tente de novo; se persistir, fale conosco no WhatsApp (83) 99144-3695.';app.prepend(c);window.scrollTo(0,0)}
