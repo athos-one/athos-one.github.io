@@ -78,15 +78,54 @@ footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-
 <script>
 /* ATHOS Strategic Focus · catálogo de assuntos e perguntas.
    É a fonte única: a página do cliente (athosone.com.br/strategic-focus) e a Central usam este mesmo arquivo.
+   Regra do André (28/12/2026): o assunto é a situação ou o planejamento, nunca o produto. As perguntas só registram o que a pessoa já tem.
    Assunto novo = um item em "temas". Campos da pergunta: k chave, l pergunta, d ajuda, t tipo, o opções, r obrigatória,
-   fx fixa (não dá para desmarcar na Central), s condição, x complemento quando a resposta é "Sim", m meia largura, doc nome curto do documento.
-   {ANO} vira o ano-base do link. A mesma chave em dois assuntos é perguntada uma vez só. */
+   fx fixa (não dá para desmarcar na Central), s condição, x complemento quando a resposta é "Sim", m meia largura, doc nome curto do documento,
+   nf assuntos que já trazem essa informação em outra pergunta (quando um deles está no link, esta não aparece).
+   {ANO} vira o ano-base do link. A mesma chave em dois assuntos é perguntada uma vez só.
+   Links antigos (ir, vida, suc) continuam valendo: FOCO.norm troca pelos assuntos atuais. */
 (function(g){
 var tem=function(k,re){return function(a){return re.test([].concat(a[k]||[]).join(' | '))}};
+var e2=function(f,h){return function(a){return f(a)&&h(a)}};
 var SN=['Sim','Não'],SNS=['Sim','Não','Não sei'];
 var TRAB={k:'trab',t:'multi',l:'Como você trabalha hoje?',d:'Marque todas as opções que valem para você.',o:['Carteira assinada (CLT)','Servidor(a) público(a)','Profissional liberal ou autônomo(a)','Sócio(a) de empresa','MEI','Aposentado(a) ou pensionista','Nenhuma destas'],r:1};
+var VINC={k:'vinc',t:'lista',l:'De onde vem a sua renda de trabalho?',d:'Inclua cada lugar que paga você, com os valores de um mês comum, sem o 13º.',add:'Incluir outro lugar',c:[{k:'nome',l:'Escola, órgão, empresa ou atividade própria',g:1},{k:'reg',l:'Desconta para',t:'sel',o:['INSS','Regime próprio (servidor)','Não desconta','Não sei']},{k:'bruto',l:'Valor bruto por mês',t:'money'},{k:'prev',l:'Desconto de INSS ou previdência',t:'money'},{k:'ir',l:'Desconto de Imposto de Renda',t:'money'}]};
+var RENDAS={t:'Trabalho e renda',d:'Os valores estão no contracheque. Se não tiver o número exato, um valor aproximado já ajuda.',q:[TRAB,VINC,
+  {k:'rendaOutras',t:'money',l:'Outras rendas por mês',d:'Aluguéis, aposentadoria ou pensão, somados. Deixe em branco se não tiver.',m:1},
+  {k:'lucros',t:'money',l:'Lucros ou dividendos recebidos por mês',s:tem('trab',/Sócio/),m:1},
+  {k:'contracheques',t:'file',l:'Contracheques',doc:'Contracheque mais recente de cada lugar',d:'O mais recente de cada lugar onde você trabalha.'}]};
 var TRAT={k:'tratamento',t:'one',l:'Alguém que vai entrar na proteção faz tratamento de saúde, ou fez cirurgia ou internação nos últimos 5 anos?',o:SN,x:'Quem e qual?'};
-var FOCO={v:1,
+var SEXO=function(d){return {k:'sexo',t:'one',l:'Sexo',d:d,o:['Feminino','Masculino'],r:1}};
+var PESO={k:'peso',t:'int',l:'Peso (kg)',r:1,fx:1,m:1},ALTURA={k:'altura',t:'int',l:'Altura (cm)',r:1,fx:1,m:1,ph:'Ex.: 170'};
+var CIVIL={k:'civil',t:'one',l:'Estado civil',o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']};
+var FILHOS={k:'filhos',t:'lista',l:'Filhos',d:'Deixe em branco se não tiver.',add:'Incluir filho(a)',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'}]};
+var DIV={k:'saldoDev',t:'money',l:'Dívidas e financiamentos',d:'O saldo que falta pagar.',m:1};
+var ONDE=['Banco','Corretor de seguros','Empresa onde trabalho','Outro','Não sei'];
+/* o que a pessoa já tem de seguro: tem, onde contratou, o que cobre, valores (se souber) e a apólice. p = começo das chaves */
+var COB=[['Morte','Morte'],['Morte por acidente','MorteAc'],['Invalidez por acidente','InvAc'],['Invalidez por doença','InvDo'],['Doenças graves','DG'],['Diária por afastamento','Diaria']];
+var SEG=function(p,tk,o){var sim=tem(tk,/^Sim/),sabe=e2(sim,tem(p+'Sabe',/^Sim/)),dk=o.doc;
+ return [{k:tk,t:'one',l:o.l,d:o.d,o:SNS},
+  {k:p+'Onde',t:'multi',l:'Onde foi contratado?',s:sim,o:o.onde||ONDE},
+  {k:p+'Seg',t:'txt',l:'Qual é a seguradora ou o nome do seguro?',s:sim},
+  {k:p+'Cob',t:'multi',l:'O que ele cobre?',d:'Marque o que souber. Se não souber, tudo bem: a apólice mostra.',s:sim,o:COB.map(function(c){return c[0]}).concat(['Não sei'])},
+  {k:p+'Sabe',t:'one',l:'Você sabe os valores?',s:sim,o:SN}]
+ .concat(COB.map(function(c){return {k:p+c[1],t:'money',l:c[1]==='Diaria'?'Valor da diária por afastamento':'Valor em caso de '+c[0].toLowerCase(),d:o.por,s:e2(sabe,function(a){return [].concat(a[p+'Cob']||[]).indexOf(c[0])>=0}),m:1}}))
+ .concat([{k:p+'Custo',t:'money',l:'Quanto é pago por mês',s:sabe,m:1},
+  {k:dk,t:'file',l:o.docL,doc:o.docL,d:o.docD,s:tem(tk,/^(Sim|Não sei)/)}])};
+var SEGVIDA={t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('vida','temVida',{l:'Você tem seguro de vida ou de acidentes pessoais?',d:'Conte também o da empresa onde trabalha e o que veio com conta, cartão ou financiamento.',doc:'apolices',docL:'Apólice, proposta ou certificado do seguro',docD:'O que você já tem ou recebeu.'})};
+/* previdência que a pessoa já tem; ir = pede também os totais do ano, que entram na conta do imposto */
+var PREV=function(ir){var sim=tem('temPrev',/^Sim/),sabe=e2(sim,tem('prevSabe',/^Sim/)),pg=tem('prev',/PGBL|dois/),vg=tem('prev',/VGBL|dois/),ri=tem('prevCob',/Pensão|Renda por/);
+ return {t:'Previdência que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
+  {k:'temPrev',t:'one',l:'Você tem previdência privada ou fundo de pensão?',o:SNS},
+  {k:'prevOnde',t:'multi',l:'Onde foi contratada?',s:sim,o:ONDE},
+  {k:'prev',t:'one',l:'Qual é o tipo?',s:sim,o:['PGBL','VGBL','Os dois','Fundo de pensão da empresa ou do órgão','Não sei']},
+  {k:'prevCob',t:'multi',l:'O que ela prevê?',s:sim,o:['Reserva para o futuro','Pensão por morte','Renda por invalidez','Pecúlio por morte ou invalidez','Não sei']},
+  {k:'prevSabe',t:'one',l:'Você sabe os valores?',s:sim,o:SN},
+  {k:'prevSaldo',t:'money',l:'Saldo de hoje',s:sabe,m:1},{k:'prevMes',t:'money',l:'Quanto é pago por mês',s:sabe,m:1}]
+  .concat(ir?[{k:'pgblAno',t:'money',l:'Total aplicado em PGBL em {ANO}',s:e2(sabe,pg),m:1},{k:'vgblAno',t:'money',l:'Total aplicado em VGBL em {ANO}',s:e2(sabe,vg),m:1},{k:'riscoAno',t:'money',l:'Total pago em {ANO} por pensão por morte ou renda por invalidez',s:e2(sabe,ri),m:1}]:[])
+  .concat([{k:'prevExtrato',t:'file',l:'Extrato, proposta ou certificado da previdência',doc:'Extrato, proposta ou certificado da previdência',s:tem('temPrev',/^(Sim|Não sei)/)}])}};
+var temPl=tem('temPlano',/^Sim/),plSabe=e2(temPl,tem('planoSabe',/^Sim/)),temOd=tem('temOdonto',/^Sim/),odSabe=e2(temOd,tem('odontoSabe',/^Sim/));
+var FOCO={v:2,
 ident:{t:'Sobre você',q:[
  {k:'lgpd',t:'one',fx:1,r:1,l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados e documentos enviados aqui, inclusive dados de saúde, exclusivamente para a minha análise e o meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo']},
  {k:'nome',t:'txt',fx:1,r:1,l:'Nome completo'},
@@ -94,19 +133,54 @@ ident:{t:'Sobre você',q:[
  {k:'whats',t:'tel',l:'WhatsApp com DDD',m:1},
  {k:'email',t:'email',l:'E-mail'}]},
 temas:[
-{k:'ir',ic:'🧾',n:'INSS e Imposto de Renda',msg:'a sua análise de INSS e Imposto de Renda',ano:1,secoes:[
- {t:'Trabalho e renda',d:'Os valores estão no contracheque. Se não tiver o número exato, um valor aproximado já ajuda.',q:[
-  TRAB,
-  {k:'vinc',t:'lista',l:'De onde vem a sua renda de trabalho?',d:'Inclua cada lugar que paga você, com os valores de um mês comum, sem o 13º.',add:'Incluir outro lugar',c:[{k:'nome',l:'Escola, órgão ou empresa',g:1},{k:'reg',l:'Desconta para',t:'sel',o:['INSS','Regime próprio (servidor)','Não desconta','Não sei']},{k:'bruto',l:'Salário bruto',t:'money'},{k:'prev',l:'Desconto de INSS ou previdência',t:'money'},{k:'ir',l:'Desconto de Imposto de Renda',t:'money'}]},
-  {k:'declTeto',t:'one',l:'Você já avisou a cada lugar que também contribui para o INSS em outro?',s:function(a){return (a.vinc||[]).filter(function(v){return v&&v.nome}).length>1},o:SNS},
-  {k:'rendaOutras',t:'money',l:'Outras rendas por mês',d:'Aluguéis, aposentadoria ou pensão, somados. Deixe em branco se não tiver.',m:1},
-  {k:'lucros',t:'money',l:'Lucros ou dividendos recebidos por mês',s:tem('trab',/Sócio/),m:1},
-  {k:'contracheques',t:'file',l:'Contracheques',doc:'Contracheque mais recente de cada lugar',d:'O mais recente de cada lugar onde você trabalha.'}]},
- {t:'INSS e tempo de contribuição',q:[
-  {k:'prof',t:'one',l:'Você trabalha ou já trabalhou como professor(a) na educação infantil, no ensino fundamental ou no ensino médio?',o:SN},
-  {k:'profAnos',t:'int',l:'Por quantos anos, mais ou menos?',s:tem('prof',/^Sim/)},
-  {k:'especiais',t:'multi',l:'Alguma destas situações faz parte da sua história de trabalho?',o:['Contato com agentes nocivos à saúde','Trabalho rural','Trabalho como pessoa com deficiência','Nenhuma destas']},
-  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',doc:'Extrato do INSS (CNIS)',d:'No site ou aplicativo Meu INSS: Extrato de Contribuição (CNIS) › Baixar PDF. Nunca envie a sua senha do gov.br: nós não pedimos senhas.'}]},
+{k:'renda',ic:'🛡️',n:'Proteção de renda e da família',secoes:[
+ {t:'Perfil',q:[SEXO('Esta informação entra no cálculo da proteção.'),PESO,ALTURA,
+  {k:'tabaco',t:'one',l:'Usa cigarro, cigarro eletrônico ou outro produto de tabaco?',o:SN},
+  {k:'profissao',t:'txt',l:'Profissão e o que faz no dia a dia'},TRAB,
+  {k:'rendaMes',t:'money',l:'Renda bruta por mês',m:1,nf:['trib','prev']},{k:'custoMensal',t:'money',l:'Custo da família por mês',m:1},
+  {k:'afast3',t:'one',l:'Se ficasse 3 meses sem poder trabalhar, a sua renda:',o:['Continuaria igual','Cairia em parte','Pararia','Não sei']},
+  {k:'folego',t:'one',l:'Sem essa renda, por quanto tempo as reservas manteriam a família?',o:['Menos de 3 meses','De 3 a 6 meses','De 6 meses a 1 ano','Mais de 1 ano','Não sei']}]},
+ {t:'Família e patrimônio',q:[CIVIL,
+  {k:'conjRenda',t:'money',l:'Renda do(a) cônjuge ou companheiro(a) por mês',s:tem('civil',/Casad|União/)},FILHOS,
+  {k:'dependem',t:'multi',l:'Quem depende da sua renda?',o:['Cônjuge ou companheiro(a)','Filhos','Pais','Outras pessoas','Ninguém']},
+  {k:'patr',t:'money',l:'Patrimônio aproximado',d:'Imóveis, veículos e aplicações.',m:1,nf:['fam']},DIV]},
+ {t:'Saúde e atividades',q:[TRAT,
+  {k:'condicoes',t:'multi',l:'Você tem ou já teve alguma destas condições?',o:['Nenhuma','Diabetes','Pressão alta','Doença do coração, AVC ou arritmia','Câncer','Ansiedade ou depressão em tratamento','Problema de coluna ou articulação']},
+  {k:'risco',t:'one',l:'Pratica alguma atividade de risco, como moto no dia a dia, mergulho, luta ou voo?',o:SN,x:'Qual?'}]},
+ {t:'O que preocupa você',q:[
+  {k:'querVida',t:'multi',l:'O que é mais importante proteger agora?',o:['Família','Renda, se eu não puder trabalhar','Doença grave','Dívidas e financiamentos','Herança e inventário']}]},
+ SEGVIDA]},
+{k:'saude',ic:'🩺',n:'Proteção da saúde',secoes:[
+ {t:'Quem vai usar',q:[
+  {k:'planoPara',t:'one',l:'A proteção é para:',o:['Mim','Mim e minha família','A minha empresa'],r:1},
+  {k:'vidas',t:'lista',fx:1,r:1,l:'Pessoas que precisam da proteção',d:'Inclua você, se for o caso. Peso e altura são obrigatórios.',add:'Incluir pessoa',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int',r:1},{k:'peso',l:'Peso (kg)',t:'int',r:1},{k:'altura',l:'Altura (cm)',t:'int',r:1}]},
+  {k:'cidade',t:'txt',l:'Cidade e estado onde vão ser atendidos',r:1},
+  {k:'empCnpj',t:'txt',l:'CNPJ, MEI ou da empresa, se tiver'},TRAT]},
+ {t:'Uso e preferências',q:[
+  {k:'usoSaude',t:'one',l:'Com que frequência usam médicos e exames?',o:['Só consultas de rotina','Algumas vezes por ano','Todo mês','Há tratamento contínuo']},
+  {k:'custoSaude',t:'money',l:'Gastos com saúde por mês, fora o plano',d:'Consultas, exames, terapias e dentista. Deixe em branco se não tiver.'},
+  {k:'rede',t:'txt',l:'Hospitais, clínicas ou médicos que não podem faltar'},
+  {k:'acomod',t:'one',l:'Acomodação em caso de internação',o:['Apartamento','Enfermaria','Tanto faz']},
+  {k:'copart',t:'one',l:'Coparticipação',d:'Com coparticipação, a mensalidade é menor e você paga uma parte quando usa.',o:['Sem coparticipação','Com coparticipação','Tanto faz']}]},
+ {t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
+  {k:'temPlano',t:'one',l:'Tem plano de saúde hoje?',o:SNS},
+  {k:'planoOnde',t:'multi',l:'Onde o plano foi contratado?',s:temPl,o:['Corretor','Direto com a operadora','Empresa onde trabalho','Associação ou entidade de classe','Outro','Não sei']},
+  {k:'operadora',t:'txt',l:'Operadora e nome do plano',s:temPl},
+  {k:'planoAtual',t:'one',l:'Qual é o tipo do plano?',s:temPl,o:['Individual ou familiar','Coletivo por adesão','Empresarial','Não sei']},
+  {k:'planoCob',t:'multi',l:'O que o plano cobre?',s:temPl,o:['Consultas e exames','Internação','Parto','Só alguns procedimentos','Não sei']},
+  {k:'planoTempo',t:'txt',l:'Há quanto tempo está neste plano?',s:temPl},
+  {k:'planoSabe',t:'one',l:'Você sabe o valor da mensalidade?',s:temPl,o:SN},
+  {k:'custoPlano',t:'money',l:'Valor pago por mês, somando todos',s:plSabe},
+  {k:'carteirinha',t:'file',l:'Carteirinha, proposta ou último boleto do plano',doc:'Carteirinha, proposta ou último boleto do plano',s:tem('temPlano',/^(Sim|Não sei)/)},
+  {k:'temOdonto',t:'one',l:'Tem plano odontológico?',o:SNS},
+  {k:'odontoOnde',t:'multi',l:'Onde o odontológico foi contratado?',s:temOd,o:['Banco','Corretor','Direto com a operadora','Empresa onde trabalho','Outro','Não sei']},
+  {k:'odontoOper',t:'txt',l:'Operadora do odontológico',s:temOd},
+  {k:'odontoCob',t:'multi',l:'O que o odontológico cobre?',s:temOd,o:['Consultas e limpeza','Tratamento de canal','Aparelho','Prótese','Não sei']},
+  {k:'odontoSabe',t:'one',l:'Você sabe o valor pago no odontológico?',s:temOd,o:SN},
+  {k:'odontoCusto',t:'money',l:'Valor do odontológico por mês',s:odSabe},
+  {k:'odontoDoc',t:'file',l:'Carteirinha ou proposta do odontológico',doc:'Carteirinha ou proposta do odontológico',s:tem('temOdonto',/^(Sim|Não sei)/)}]}]},
+{k:'trib',ic:'🧾',n:'Planejamento tributário',ano:1,secoes:[
+ RENDAS,
  {t:'Imposto de Renda',d:'Informe os valores de {ANO}, de janeiro a dezembro. Pode ser aproximado.',q:[
   {k:'ir',t:'one',l:'Como você costuma declarar?',o:['Completa (deduções legais)','Simplificada','Não declaro','Não sei']},
   {k:'dep',t:'int',l:'Quantos dependentes você declara?',m:1},
@@ -115,86 +189,90 @@ temas:[
   {k:'saudeAno',t:'money',l:'Gastos com saúde em {ANO}',d:'Plano de saúde, consultas, exames e tratamentos.',m:1},
   {k:'pensaoAlim',t:'money',l:'Pensão alimentícia judicial paga em {ANO}',d:'Deixe em branco se não paga.',m:1},
   {k:'livro',t:'money',l:'Despesas da sua atividade em {ANO} (livro-caixa)',s:tem('trab',/liberal/),m:1},
+  {k:'aporteFim',t:'money',l:'Quanto você conseguiria reservar até o fim de {ANO} para reduzir imposto, se valer a pena?',d:'Opcional.'},
   {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',d:'O PDF completo, não só o recibo.'}]},
- {t:'Previdência privada',q:[
-  {k:'prev',t:'one',l:'Você tem previdência privada?',o:['Não tenho','Sim, PGBL','Sim, VGBL','Sim, os dois','Sim, mas não sei o tipo']},
-  {k:'pgblAno',t:'money',l:'Total aplicado em PGBL em {ANO}',s:tem('prev',/PGBL|dois/),m:1},
-  {k:'vgblAno',t:'money',l:'Total aplicado em VGBL em {ANO}',s:tem('prev',/VGBL|dois/),m:1},
-  {k:'prevExtrato',t:'file',l:'Extrato da previdência',doc:'Extrato da previdência privada',s:tem('prev',/^Sim/)},
-  {k:'aporteFim',t:'money',l:'Quanto você teria disponível para aplicar em previdência em {ANO}, se fizer sentido para você?',d:'Opcional.'}]}]},
-{k:'vida',ic:'🛡️',n:'Seguro de vida e renda',msg:'a sua análise de seguro de vida e proteção da renda',secoes:[
- {t:'Perfil',q:[
-  {k:'sexo',t:'one',l:'Sexo',d:'As seguradoras usam esta informação no cálculo.',o:['Feminino','Masculino'],r:1},
-  {k:'peso',t:'int',l:'Peso (kg)',r:1,fx:1,m:1},{k:'altura',t:'int',l:'Altura (cm)',r:1,fx:1,m:1,ph:'Ex.: 170'},
-  {k:'tabaco',t:'one',l:'Usa cigarro, cigarro eletrônico ou outro produto de tabaco?',o:SN},
-  {k:'profissao',t:'txt',l:'Profissão e o que faz no dia a dia'},TRAB,
-  {k:'rendaMes',t:'money',l:'Renda bruta por mês',m:1},{k:'custoMensal',t:'money',l:'Custo da família por mês',m:1},
-  {k:'afast3',t:'one',l:'Se ficasse 3 meses sem poder trabalhar, a sua renda:',o:['Continuaria igual','Cairia em parte','Pararia','Não sei']}]},
- {t:'Família e patrimônio',q:[
-  {k:'civil',t:'one',l:'Estado civil',o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']},
-  {k:'conjRenda',t:'money',l:'Renda do(a) cônjuge ou companheiro(a) por mês',s:tem('civil',/Casad|União/)},
-  {k:'filhos',t:'lista',l:'Filhos',d:'Deixe em branco se não tiver.',add:'Incluir filho(a)',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'}]},
-  {k:'patr',t:'money',l:'Patrimônio aproximado',d:'Imóveis, veículos e aplicações.',m:1},{k:'saldoDev',t:'money',l:'Dívidas e financiamentos',d:'O saldo que falta pagar.',m:1}]},
- {t:'Saúde e atividades',q:[TRAT,
-  {k:'condicoes',t:'multi',l:'Você tem ou já teve alguma destas condições?',o:['Nenhuma','Diabetes','Pressão alta','Doença do coração, AVC ou arritmia','Câncer','Ansiedade ou depressão em tratamento','Problema de coluna ou articulação']},
-  {k:'risco',t:'one',l:'Pratica alguma atividade de risco, como moto no dia a dia, mergulho, luta ou voo?',o:SN,x:'Qual?'}]},
- {t:'O que você já tem',q:[
-  {k:'segVida',t:'money',l:'Seguro de vida: valor em caso de morte',d:'Inclua o da empresa, se souber. Deixe em branco se não tiver.'},
-  {k:'querVida',t:'multi',l:'O que é mais importante proteger agora?',o:['Família','Renda, se eu não puder trabalhar','Doença grave','Dívidas e financiamentos','Herança e inventário']},
-  {k:'apolices',t:'file',l:'Apólices ou propostas de seguro',doc:'Apólices ou propostas de seguro de vida',d:'As que você já tem ou recebeu de outro corretor.'}]}]},
-{k:'saude',ic:'🩺',n:'Plano de saúde',msg:'a sua cotação de plano de saúde',secoes:[
- {t:'Quem vai usar o plano',q:[
-  {k:'planoPara',t:'one',l:'O plano é para:',o:['Mim','Mim e minha família','A minha empresa'],r:1},
-  {k:'vidas',t:'lista',fx:1,r:1,l:'Pessoas que vão entrar no plano',d:'Inclua você, se for usar. Peso e altura são obrigatórios para cotar.',add:'Incluir pessoa',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int',r:1},{k:'peso',l:'Peso (kg)',t:'int',r:1},{k:'altura',l:'Altura (cm)',t:'int',r:1}]},
-  {k:'cidade',t:'txt',l:'Cidade e estado onde vão usar o plano',r:1},
-  {k:'empCnpj',t:'txt',l:'CNPJ, MEI ou da empresa, se tiver',d:'Com CNPJ, dá para cotar também o plano empresarial.'},TRAT]},
- {t:'Plano atual e preferências',q:[
-  {k:'planoAtual',t:'one',l:'Tem plano de saúde hoje?',o:['Não tenho','Individual ou familiar','Coletivo por adesão','Empresarial','Tenho, mas não sei o tipo']},
-  {k:'operadora',t:'txt',l:'Operadora e nome do plano',s:tem('planoAtual',/^(Ind|Col|Emp|Tenho)/),m:1},
-  {k:'custoPlano',t:'money',l:'Valor pago por mês',s:tem('planoAtual',/^(Ind|Col|Emp|Tenho)/),m:1},
-  {k:'planoTempo',t:'txt',l:'Há quanto tempo está neste plano?',d:'Ajuda a ver se dá para aproveitar as carências já cumpridas.',s:tem('planoAtual',/^(Ind|Col|Emp|Tenho)/)},
-  {k:'rede',t:'txt',l:'Hospitais, clínicas ou médicos que não podem faltar'},
-  {k:'acomod',t:'one',l:'Acomodação em caso de internação',o:['Apartamento','Enfermaria','Tanto faz']},
-  {k:'copart',t:'one',l:'Coparticipação',d:'Com coparticipação, a mensalidade é menor e você paga uma parte quando usa.',o:['Sem coparticipação','Com coparticipação','Tanto faz']},
-  {k:'carteirinha',t:'file',l:'Carteirinha e último boleto do plano atual',doc:'Carteirinha e último boleto do plano atual',s:tem('planoAtual',/^(Ind|Col|Emp|Tenho)/)}]}]},
-{k:'suc',ic:'🏢',n:'Sucessão da empresa',msg:'a análise de sucessão da sua empresa',secoes:[
+ PREV(1)]},
+{k:'prev',ic:'🌅',n:'Planejamento previdenciário',secoes:[
+ RENDAS,
+ {t:'INSS e tempo de contribuição',q:[SEXO('As regras de aposentadoria consideram esta informação.'),
+  {k:'contribAnos',t:'int',l:'Por quantos anos já contribuiu, mais ou menos?',d:'Some INSS e regime próprio. Deixe em branco se não souber.'},
+  {k:'declTeto',t:'one',l:'Você já avisou a cada lugar que também contribui para o INSS em outro?',s:function(a){return (a.vinc||[]).filter(function(v){return v&&v.nome}).length>1},o:SNS},
+  {k:'contribComo',t:'one',l:'Como você contribui por conta própria ou pela empresa?',s:tem('trab',/liberal|Sócio|MEI/),o:['Sobre um salário mínimo','Sobre um valor maior','Não contribuo','Não sei']},
+  {k:'prof',t:'one',l:'Você trabalha ou já trabalhou como professor(a) na educação infantil, no ensino fundamental ou no ensino médio?',o:SN},
+  {k:'profAnos',t:'int',l:'Por quantos anos, mais ou menos?',s:tem('prof',/^Sim/)},
+  {k:'especiais',t:'multi',l:'Alguma destas situações faz parte da sua história de trabalho?',o:['Contato com agentes nocivos à saúde','Trabalho rural','Trabalho como pessoa com deficiência','Nenhuma destas']},
+  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',doc:'Extrato do INSS (CNIS)',d:'No site ou aplicativo Meu INSS: Extrato de Contribuição (CNIS) › Baixar PDF. Nunca envie a sua senha do gov.br: nós não pedimos senhas.'}]},
+ {t:'A aposentadoria que você quer',q:[
+  {k:'idadeApos',t:'int',l:'Com que idade gostaria de se aposentar?',m:1},
+  {k:'rendaApos',t:'money',l:'Quanto gostaria de ter por mês?',d:'Em valores de hoje, somando tudo.',m:1},
+  {k:'reservaApos',t:'money',l:'Quanto já guardou para esse futuro?',d:'Sem contar a previdência privada.',m:1},
+  {k:'guardaMes',t:'money',l:'Quanto consegue guardar por mês?',m:1}]},
+ PREV(0)]},
+{k:'fam',ic:'🌳',n:'Sucessão familiar',secoes:[
+ {t:'A sua família',q:[CIVIL,
+  {k:'regimeBens',t:'one',l:'Regime de bens',s:tem('civil',/Casad|União/),o:['Comunhão parcial','Comunhão universal','Separação total','Separação obrigatória','Outro','Não sei']},FILHOS,
+  {k:'filhosOutro',t:'one',l:'Há filhos de outro relacionamento, seus ou do(a) cônjuge?',o:SN},
+  {k:'herdCuid',t:'one',l:'Algum herdeiro é menor de idade ou precisa de cuidados especiais?',o:SN,x:'Quem?'},
+  {k:'paisVivos',t:'one',l:'Os seus pais são vivos?',s:function(a){return !(a.filhos||[]).some(function(f){return f&&(f.nome||f.idade)})},o:['Sim, os dois','Sim, um deles','Não']},PESO,ALTURA]},
+ {t:'O patrimônio',d:'Valores aproximados de hoje. Deixe em branco o que não tiver.',q:[
+  {k:'imoveis',t:'money',l:'Imóveis',m:1},{k:'veiculos',t:'money',l:'Veículos',m:1},{k:'aplic',t:'money',l:'Contas e aplicações',m:1},{k:'empVal',t:'money',l:'Participação em empresas',m:1},DIV,
+  {k:'ufBens',t:'txt',l:'Em que estado ficam os bens?',m:1},
+  {k:'imovReg',t:'one',l:'Os imóveis têm escritura e registro em nome da família?',o:['Todos','Só alguns','Não','Não tenho imóveis','Não sei']}]},
+ {t:'O que já está organizado',q:[
+  {k:'orgSuc',t:'multi',l:'O que a família já fez para organizar a sucessão?',o:['Testamento','Doação em vida','Empresa para cuidar dos bens (holding)','Conversa com os herdeiros','Nenhuma destas','Não sei']},
+  {k:'liqFam',t:'one',l:'A família teria dinheiro para pagar inventário e impostos sem vender bens?',o:['Sim','Só uma parte','Não','Não sei']},
+  {k:'dispFam',t:'money',l:'Quanto dinheiro ela conseguiria usar logo?',d:'Conte só o que está em nome de outra pessoa da família. Deixe em branco se não souber.'},
+  {k:'objFam',t:'multi',l:'O que é mais importante para você?',o:['Evitar conflitos entre os herdeiros','Reduzir custos e impostos','A família não precisar vender bens','Definir quem fica com cada bem','Proteger o cônjuge','Manter a empresa na família']},
+  {k:'sucDoc',t:'file',l:'Testamento, doação ou contrato, se existir',doc:'Testamento, doação ou contrato, se existir'},
+  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',d:'A parte de bens e direitos ajuda a conferir o patrimônio.'}]},
+ SEGVIDA,PREV(0)]},
+{k:'emp',ic:'🏢',n:'Sucessão empresarial',secoes:[
  {t:'A empresa',q:[
   {k:'empresa',t:'txt',l:'Razão social',r:1},{k:'cnpj',t:'txt',l:'CNPJ',m:1},
   {k:'func',t:'int',l:'Número de funcionários',m:1},
   {k:'ativ',t:'txt',l:'Atividade principal'},
   {k:'regime',t:'one',l:'Regime tributário',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']},
   {k:'fat',t:'money',l:'Faturamento médio por mês',m:1},{k:'lucro',t:'money',l:'Lucro médio por mês',d:'Antes da distribuição aos sócios.',m:1},
-  {k:'saldoDev',t:'money',l:'Dívidas e financiamentos',d:'O saldo que falta pagar.'}]},
+  {k:'empDiv',t:'money',l:'Dívidas e financiamentos da empresa',d:'O saldo que falta pagar.'}]},
  {t:'Os sócios',q:[
-  {k:'socios',t:'lista',l:'Sócios',d:'Inclua você. Peso e altura servem para cotar a proteção de cada um.',r:1,add:'Incluir sócio',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'},{k:'pct',l:'% das cotas',t:'dec'},{k:'prolabore',l:'Pró-labore por mês',t:'money'},{k:'peso',l:'Peso (kg)',t:'int'},{k:'altura',l:'Altura (cm)',t:'int'}]},
+  {k:'socios',t:'lista',l:'Sócios',d:'Inclua você. Peso e altura ajudam na análise de cada um.',r:1,add:'Incluir sócio',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'},{k:'pct',l:'% das cotas',t:'dec'},{k:'prolabore',l:'Pró-labore por mês',t:'money'},{k:'peso',l:'Peso (kg)',t:'int'},{k:'altura',l:'Altura (cm)',t:'int'}]},
   {k:'semSocio',t:'one',l:'Se um sócio faltasse, a empresa:',o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']},
+  {k:'herdSoc',t:'one',l:'Os herdeiros de um sócio poderiam entrar na empresa?',o:['Sim','Não','Os sócios nunca conversaram sobre isso','Não sei']},
   {k:'chave',t:'long',l:'Alguém é peça-chave no negócio? Quem e por quê?'}]},
  {t:'O que já está combinado',q:[
   {k:'acordo',t:'one',l:'Está definido o que acontece com as cotas se um sócio falecer ou ficar inválido?',o:['Sim, no acordo de sócios','Sim, no contrato social','Não','Não sei']},
   {k:'liquidez',t:'one',l:'A empresa ou os sócios teriam dinheiro para comprar as cotas dos herdeiros de um sócio?',o:['Sim','Parcialmente','Não','Não sei']},
   {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',doc:'Contrato social e última alteração'},
   {k:'acordoDoc',t:'file',l:'Acordo de sócios, se existir',doc:'Acordo de sócios, se existir'},
-  {k:'balanco',t:'file',l:'Último balanço e DRE',doc:'Último balanço e DRE',d:'O contador da empresa costuma enviar em PDF.'}]}]}
+  {k:'balanco',t:'file',l:'Último balanço e DRE',doc:'Último balanço e DRE',d:'O contador da empresa costuma enviar em PDF.'}]},
+ {t:'O que a empresa já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('soc','temSoc',{l:'Existe algum seguro que proteja os sócios ou a empresa na falta de um deles?',por:'Por sócio.',onde:['Banco','Corretor de seguros','Direto com a seguradora','Outro','Não sei'],doc:'socDoc',docL:'Apólice, proposta ou certificado do seguro dos sócios',docD:'O que a empresa já tem ou recebeu.'})}]}
 ],
 fim:{t:'Para terminar',q:[{k:'extra',t:'long',l:'Tem algo que não perguntamos e que devemos saber?'}]}};
+FOCO.COB=COB;
+/* assuntos de links e respostas antigos → assuntos atuais, na ordem do catálogo */
+var ANT={ir:['trib','prev'],vida:['renda'],suc:['emp']};
+FOCO.norm=function(ks){var q={};[].concat(ks||[]).forEach(function(k){(Object.prototype.hasOwnProperty.call(ANT,k)?ANT[k]:[k]).forEach(function(z){q[z]=1})});return FOCO.temas.map(function(t){return t.k}).filter(function(k){return q[k]===1})};
 /* monta as etapas de um link: temas escolhidos, sem as perguntas desmarcadas e sem repetir chaves */
-FOCO.montar=function(ks,fora,ano){var vistos={},out=[];fora=fora||[];ano=String(ano||new Date().getFullYear());
+FOCO.montar=function(ks,fora,ano){var vistos={},out=[];ks=FOCO.norm(ks);fora=fora||[];ano=String(ano||new Date().getFullYear());
  var tx=function(t){return t?String(t).split('{ANO}').join(ano):t};
- var sec=function(s,tema){var q=s.q.filter(function(x){if(vistos[x.k]||(!x.fx&&fora.indexOf(x.k)>=0))return false;vistos[x.k]=1;return true}).map(function(x){var y={};for(var i in x)y[i]=x[i];y.l=tx(x.l);y.d=tx(x.d);return y});
+ var sec=function(s,tema){var q=s.q.filter(function(x){if(vistos[x.k]||(!x.fx&&fora.indexOf(x.k)>=0)||(x.nf&&x.nf.some(function(n){return ks.indexOf(n)>=0})))return false;vistos[x.k]=1;return true}).map(function(x){var y={};for(var i in x)y[i]=x[i];y.l=tx(x.l);y.d=tx(x.d);return y});
   if(q.length)out.push({t:s.t,d:tx(s.d),tema:tema,q:q})};
  sec(FOCO.ident,'');FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){sec(s,t.k)})});sec(FOCO.fim,'');return out};
 FOCO.tema=function(k){return FOCO.temas.filter(function(t){return t.k===k})[0]};
-FOCO.nomes=function(ks){var n=FOCO.temas.filter(function(t){return ks.indexOf(t.k)>=0}).map(function(t){return t.n});return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+' e '+n[n.length-1]};
+FOCO.junta=function(n){return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+' e '+n[n.length-1]};
+FOCO.nomes=function(ks){ks=FOCO.norm(ks);return FOCO.junta(FOCO.temas.filter(function(t){return ks.indexOf(t.k)>=0}).map(function(t){return t.n}))};
+/* "a sua análise de ..." para a mensagem, a página e o diagnóstico */
+FOCO.msg=function(ks){var n=FOCO.norm(ks).map(function(k){return FOCO.tema(k).n.toLowerCase()});return n.length<2?'a sua análise de '+n[0]:'a sua análise de '+(n.length>2?FOCO.junta(n):n.join(' e de '))};
 g.FOCO=FOCO;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>
 (function(){
-var P=new URLSearchParams(location.search),ks=(P.get('a')||'').split(/[,.]/).filter(function(k){return FOCO.tema(k)}),fora=(P.get('x')||'').split(/[,.]/).filter(Boolean),
+var P=new URLSearchParams(location.search),ks=FOCO.norm((P.get('a')||'').split(/[,.]/)),fora=(P.get('x')||'').split(/[,.]/).filter(Boolean),
  COD=(P.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20),anoP=(P.get('ano')||'').match(/^20\d\d$/),ANO=anoP?anoP[0]:String(new Date().getFullYear()),livre=!ks.length;
 var EXEC='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
 var $=function(s){return document.querySelector(s)},app=$('#app'),KEY='athosFoco.'+(COD||ks.join('-')||'geral'),A={},ARQ={},i=-1,enviando=false,token='',feitos={};
-try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.A){A=sv.A;i=typeof sv.i==='number'?sv.i:-1;if(livre&&sv.ks)ks=sv.ks}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.A){A=sv.A;i=typeof sv.i==='number'?sv.i:-1;if(livre&&sv.ks)ks=FOCO.norm(sv.ks)}}catch(e){}
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify({A:A,i:i,ks:ks}))}catch(e){}}
 function vis(x){return !x.s||x.s(A)}
 function secs(){return FOCO.montar(ks,fora,ANO).map(function(s){s.q=s.q.filter(vis);return s}).filter(function(s){return s.q.length})}
@@ -221,7 +299,7 @@ function campo(q){
  return '<div class="q'+(q.m?' m':'')+'" id="q_'+q.k+'">'+h+'<div class="err" id="e_'+q.k+'" role="alert"></div></div>'}
 function docs(){var o=[];secs().forEach(function(s){s.q.forEach(function(q){if(q.t==='file')o.push(q)})});return o}
 function render(){var S=secs();sub();if(i>=S.length)i=S.length-1;if(livre&&!ks.length)i=-1;
- if(i<0){var D=docs(),h='<div class="card"><h2>Seja bem-vindo(a)!</h2><p>'+(livre?'Escolha sobre o que quer conversar com a ATHOS One. As perguntas aparecem conforme a sua escolha.':'Estas informações vão nos ajudar a preparar <b>'+esc(FOCO.temas.filter(function(t){return ks.indexOf(t.k)>=0}).map(function(t){return t.msg}).join(' e '))+'</b>. São poucas perguntas, só sobre o que interessa agora.')+'</p>';
+ if(i<0){var D=docs(),h='<div class="card"><h2>Seja bem-vindo(a)!</h2><p>'+(livre?'Escolha sobre o que quer conversar com a ATHOS One. As perguntas aparecem conforme a sua escolha.':'Estas informações vão nos ajudar a preparar <b>'+esc(FOCO.msg(ks))+'</b>. As perguntas são só sobre o que interessa agora.')+'</p>';
   if(livre)h+='<div class="ops" role="group" aria-label="Assuntos">'+FOCO.temas.map(function(t){var on=ks.indexOf(t.k)>=0;return'<label class="op'+(on?' on':'')+'"><input type="checkbox" data-tema="'+t.k+'"'+(on?' checked':'')+'><span>'+t.ic+' '+esc(t.n)+'</span></label>'}).join('')+'</div>';
   if(ks.length&&D.length)h+='<div class="info" style="margin-top:14px"><b>Se puder, deixe à mão</b><ul style="margin:6px 0 0;padding-left:20px">'+D.map(function(q){return'<li>'+esc(q.doc||q.l)+'</li>'}).join('')+'</ul></div>';
   h+='<p class="sec-d" style="margin-top:14px">Um valor aproximado já ajuda, e o que você digitar fica salvo neste aparelho até o envio. Nunca pedimos senhas.</p></div>';app.innerHTML=h;
@@ -237,7 +315,7 @@ app.addEventListener('input',function(e){var t=e.target,d=t.dataset;if(t.type===
 app.addEventListener('change',function(e){var t=e.target,d=t.dataset;
  if(d.tema){ks=FOCO.temas.map(function(x){return x.k}).filter(function(k){return k===d.tema?t.checked:ks.indexOf(k)>=0});salvar();manter();return}
  if(d.k&&t.type==='radio'){A[d.k]=t.value;salvar();manter();return}
- if(d.mk){var arr=Array.isArray(A[d.mk])?A[d.mk].slice():[],v=t.value,ex=/^(Não|Nenhum)/;if(t.checked){arr=ex.test(v)?[v]:arr.filter(function(x){return!ex.test(x)}).concat([v])}else arr=arr.filter(function(x){return x!==v});A[d.mk]=arr;salvar();manter();return}
+ if(d.mk){var arr=Array.isArray(A[d.mk])?A[d.mk].slice():[],v=t.value,ex=/^(Não|Nenhum|Ninguém)/;if(t.checked){arr=ex.test(v)?[v]:arr.filter(function(x){return!ex.test(x)}).concat([v])}else arr=arr.filter(function(x){return x!==v});A[d.mk]=arr;salvar();manter();return}
  if(d.rk){setTimeout(function(){if(i>=0&&secs()[i]&&secs()[i].q.length!==app.querySelectorAll('.q').length)manter()},0);return}
  if(d.fk){var fs=ARQ[d.fk]||[],er='';[].forEach.call(t.files,function(f){if(f.size>10*1024*1024){er=f.name+' passa de 10 MB.';return}if(!/\.(pdf|jpe?g|png)$/i.test(f.name)&&!/^(application\/pdf|image\/(jpeg|png|heic|webp))$/.test(f.type)){er=f.name+' não é PDF, JPG ou PNG.';return}fs.push(f)});ARQ[d.fk]=fs;arqTxt(d.fk);manter();if(er)erro(d.fk,er)}});
 function arqTxt(k){A['_arq_'+k]=(ARQ[k]||[]).map(function(f){return f.name}).join(', ');salvar()}
