@@ -280,9 +280,13 @@ FOCO.montar=function(ks,fora,ano){var vistos={},out=[];ks=FOCO.norm(ks);fora=for
  FOCO.ident.forEach(function(s){sec(s,'')});FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){sec(s,t.k)})});sec(FOCO.fim,'');return out};
 FOCO.tema=function(k){return FOCO.temas.filter(function(t){return t.k===k})[0]};
 FOCO.junta=function(n){return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+' e '+n[n.length-1]};
-FOCO.nomes=function(ks){ks=FOCO.norm(ks);return FOCO.junta(FOCO.temas.filter(function(t){return ks.indexOf(t.k)>=0}).map(function(t){return t.n}))};
+/* nomes na ordem do catálogo, sem repetir a primeira palavra: "Planejamento tributário e previdenciário", "Sucessão familiar e empresarial" */
+var grupos=function(ks){var out=[];FOCO.norm(ks).forEach(function(k){var n=FOCO.tema(k).n,p=n.split(' ')[0],u=out[out.length-1];if(u&&u.p===p&&/^(Planejamento|Sucessão)$/.test(p))u.n+=' e '+n.slice(p.length+1);else out.push({p:p,n:n})});return out.map(function(x){return x.n})};
+/* com "e" dentro de um nome, a vírgula antes do último evita confusão */
+var une=function(n){var k=n.length;return k>1&&/ e /.test(n[k-2]+n[k-1])?n.slice(0,-1).join(', ')+', e '+n[k-1]:FOCO.junta(n)};
+FOCO.nomes=function(ks){return une(grupos(ks))};
 /* "a sua análise de ..." para a mensagem, a página e o diagnóstico */
-FOCO.msg=function(ks){var n=FOCO.norm(ks).map(function(k){return FOCO.tema(k).n.toLowerCase()});return n.length<2?'a sua análise de '+n[0]:'a sua análise de '+(n.length>2?FOCO.junta(n):n.join(' e de '))};
+FOCO.msg=function(ks){var n=grupos(ks).map(function(x){return x.toLowerCase()});return 'a sua análise de '+(n.length>2?une(n):n.join(' e de '))};
 g.FOCO=FOCO;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
