@@ -68,6 +68,11 @@ footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-
 .li .rm{grid-column:1/-1;justify-self:end;border:0;background:none;color:var(--er);font:600 14px 'Open Sans',sans-serif;cursor:pointer;padding:6px}
 .q.bad select{border-color:var(--er)}.up:focus-within,.op:focus-within{box-shadow:0 0 0 3px rgba(4,86,198,.25)}.up input{display:inline-block;position:absolute;opacity:0;width:1px;height:1px}
 .btn.p:disabled{cursor:default}
+.rv{margin-top:12px}.rvt{display:flex;gap:10px;align-items:center;justify-content:space-between}.rvt h3{margin:0;font:700 17px/1.3 Montserrat,sans-serif;color:var(--navy)}.rvt .add{flex:none;margin:0}
+.rv dl{margin:10px 0 0}.rv dt{color:var(--mu);font-size:14px;margin-top:10px}.rv dd{margin:1px 0 0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}.rv .vz{color:var(--mu);font-weight:400}
+.como{background:#fff;border:1px solid #C9D3E3;border-radius:8px;margin:0 0 8px;color:var(--navy)}.como summary{cursor:pointer;padding:11px 12px;font-weight:600;color:var(--az)}
+.como summary:focus-visible{outline:3px solid rgba(4,86,198,.35);border-radius:8px}.como>:not(summary){margin:0 12px 10px;font-size:15px;line-height:1.5}.como>b{display:block}.como ol{padding-left:22px}.como li{margin-bottom:5px}
+.como a{display:inline-block;color:var(--az);font-weight:600}.como .ob{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -82,20 +87,33 @@ footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-
    Assunto novo = um item em "temas". Campos da pergunta: k chave, l pergunta, d ajuda, t tipo, o opções, r obrigatória,
    fx fixa (não dá para desmarcar na Central), s condição, x complemento quando a resposta é "Sim", m meia largura, doc nome curto do documento,
    nf assuntos que já trazem essa informação em outra pergunta (quando um deles está no link, esta não aparece).
+   como: ajuda do documento {o: o que é, p: passos, n: observação, u: [[nome do site, endereço]]}; aparece na página inicial e junto do anexo.
    {ANO} vira o ano-base do link. A mesma chave em dois assuntos é perguntada uma vez só.
    Links antigos (ir, vida, suc) continuam valendo: FOCO.norm troca pelos assuntos atuais. */
 (function(g){
 var tem=function(k,re){return function(a){return re.test([].concat(a[k]||[]).join(' | '))}};
 var e2=function(f,h){return function(a){return f(a)&&h(a)}};
+/* como conseguir cada documento. CNIS e Imposto de Renda conferidos em gov.br em 28/12/2026 */
+var COMO={
+cnis:{o:'É o histórico dos seus empregos, salários e contribuições para o INSS.',p:['Abra o site ou o aplicativo Meu INSS.','Entre com o seu CPF e a sua senha do gov.br.','Toque em "Extrato de Contribuição (CNIS)". Se não aparecer, escreva CNIS no campo "Do que você precisa?".','No fim da página, toque em "Baixar PDF".','Escolha "Relações previdenciárias e remunerações" e continue. O arquivo fica salvo no seu aparelho.'],n:'Os nomes dos botões podem mudar um pouco. Se o sistema estiver fora do ar, ligue para o INSS no 135, de segunda a sábado, das 7h às 22h. A senha é só sua: nunca pedimos.',u:[['Abrir o Meu INSS','https://meu.inss.gov.br']]},
+contra:{o:'É o comprovante mensal do seu salário, também chamado de holerite, com os descontos de INSS e Imposto de Renda.',p:['Veja no aplicativo ou site de cada empresa, ou no portal do servidor, se trabalha em órgão público.','Se não encontrar, peça ao setor de recursos humanos (RH).','Se tem mais de um emprego, envie um de cada.'],n:'Trabalha só por conta própria? Pode seguir sem este documento.'},
+ir:{o:'É a declaração completa que foi entregue à Receita Federal, com rendas, gastos e bens.',p:['Se um contador faz a sua declaração, peça a ele o PDF da declaração completa.','Se você mesmo faz, abra o site ou o aplicativo Meu Imposto de Renda e entre com a conta gov.br, nível prata ou ouro.','Escolha a declaração mais recente e procure por "Documentos e Arquivos" ou "Cópia da Declaração" para baixar.'],n:'O recibo é só o comprovante de entrega. Precisamos da declaração completa.',u:[['Abrir o Meu Imposto de Renda','https://mir.receita.fazenda.gov.br']]},
+seg:{o:'É o documento que mostra o que o seguro cobre, os valores e quem recebe.',p:['Procure no seu e-mail ou no aplicativo da seguradora ou do banco, na parte de seguros.','Se o seguro é da empresa onde trabalha, peça o certificado individual ao RH.','Se contratou com um corretor, peça a ele.'],n:'Uma foto legível de todas as páginas também serve.'},
+soc:{o:'É o documento que mostra o que o seguro cobre, os valores e quem recebe.',p:['Procure no e-mail da empresa ou no aplicativo da seguradora ou do banco, na parte de seguros.','Se não encontrar, peça ao corretor ou ao banco que fez a contratação.']},
+prev:{o:'Mostra o tipo do plano, o saldo e quanto você já contribuiu.',p:['Abra o aplicativo do banco ou da seguradora e procure por Previdência.','Baixe o extrato mais recente em PDF.','Se é um plano da empresa ou do órgão, peça ao RH ou ao fundo de pensão.']},
+plano:{o:'Mostram a operadora, o tipo do plano e o valor pago.',p:['A carteirinha e o boleto costumam estar no aplicativo da operadora.','Se o plano é da empresa, o RH pode ajudar.']},
+contrato:{o:'É o documento de criação da empresa, com os sócios e as cotas de cada um. A última alteração é a versão mais recente.',p:['Peça ao contador da empresa.','Se preferir, solicite uma cópia na Junta Comercial do seu estado.']},
+acordo:{o:'É um contrato à parte, assinado entre os sócios, com regras de entrada, saída e venda de cotas. Nem toda empresa tem.',p:['Procure com o contador, o advogado ou os outros sócios.']},
+bal:{o:'O balanço mostra o que a empresa tem e deve. A DRE mostra receitas, despesas e lucro.',p:['Peça ao contador da empresa os do último ano, em PDF.']},
+suc:{o:'São os documentos que já definem para quem vão os bens.',p:['Procure com o cartório, o advogado ou o contador que fez o documento.'],n:'Se não existir nenhum, pode seguir.'}};
 var SN=['Sim','Não'],SNS=['Sim','Não','Não sei'];
 var TRAB={k:'trab',t:'multi',l:'Como você trabalha hoje?',d:'Marque todas as opções que valem para você.',o:['Carteira assinada (CLT)','Servidor(a) público(a)','Profissional liberal ou autônomo(a)','Sócio(a) de empresa','MEI','Aposentado(a) ou pensionista','Nenhuma destas'],r:1};
-var VINC={k:'vinc',t:'lista',l:'De onde vem a sua renda de trabalho?',d:'Inclua cada lugar que paga você, com os valores de um mês comum, sem o 13º.',add:'Incluir outro lugar',c:[{k:'nome',l:'Escola, órgão, empresa ou atividade própria',g:1},{k:'reg',l:'Desconta para',t:'sel',o:['INSS','Regime próprio (servidor)','Não desconta','Não sei']},{k:'bruto',l:'Valor bruto por mês',t:'money'},{k:'prev',l:'Desconto de INSS ou previdência',t:'money'},{k:'ir',l:'Desconto de Imposto de Renda',t:'money'}]};
+var VINC={k:'vinc',t:'lista',l:'De onde vem a sua renda de trabalho?',d:'Inclua cada empresa, escola ou órgão que paga você, com os valores de um mês comum, sem o 13º.',add:'Incluir outro trabalho',c:[{k:'nome',l:'Escola, órgão, empresa ou atividade própria',g:1},{k:'reg',l:'Desconta para',t:'sel',o:['INSS','Regime próprio (servidor)','Não desconta','Não sei']},{k:'bruto',l:'Valor bruto por mês',t:'money'},{k:'prev',l:'Desconto de INSS ou previdência',t:'money'},{k:'ir',l:'Desconto de Imposto de Renda',t:'money'}]};
 var RENDAS={t:'Trabalho e renda',d:'Os valores estão no contracheque. Se não tiver o número exato, um valor aproximado já ajuda.',q:[TRAB,VINC,
   {k:'rendaOutras',t:'money',l:'Outras rendas por mês',d:'Aluguéis, aposentadoria ou pensão, somados. Deixe em branco se não tiver.',m:1},
   {k:'lucros',t:'money',l:'Lucros ou dividendos recebidos por mês',s:tem('trab',/Sócio/),m:1},
-  {k:'contracheques',t:'file',l:'Contracheques',doc:'Contracheque mais recente de cada lugar',d:'O mais recente de cada lugar onde você trabalha.'}]};
+  {k:'contracheques',t:'file',l:'Contracheques',doc:'Contracheque mais recente de cada emprego',d:'O mais recente. Se trabalha em mais de uma empresa, escola ou órgão, envie um de cada.',como:COMO.contra}]};
 var TRAT={k:'tratamento',t:'one',l:'Alguém que vai entrar na proteção faz tratamento de saúde, ou fez cirurgia ou internação nos últimos 5 anos?',o:SN,x:'Quem e qual?'};
-var SEXO=function(d){return {k:'sexo',t:'one',l:'Sexo',d:d,o:['Feminino','Masculino'],r:1}};
 var PESO={k:'peso',t:'int',l:'Peso (kg)',r:1,fx:1,m:1},ALTURA={k:'altura',t:'int',l:'Altura (cm)',r:1,fx:1,m:1,ph:'Ex.: 170'};
 var CIVIL={k:'civil',t:'one',l:'Estado civil',o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']};
 var FILHOS={k:'filhos',t:'lista',l:'Filhos',d:'Deixe em branco se não tiver.',add:'Incluir filho(a)',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'}]};
@@ -107,34 +125,36 @@ var SEG=function(p,tk,o){var sim=tem(tk,/^Sim/),sabe=e2(sim,tem(p+'Sabe',/^Sim/)
  return [{k:tk,t:'one',l:o.l,d:o.d,o:SNS},
   {k:p+'Onde',t:'multi',l:'Onde foi contratado?',s:sim,o:o.onde||ONDE},
   {k:p+'Seg',t:'txt',l:'Qual é a seguradora ou o nome do seguro?',s:sim},
-  {k:p+'Cob',t:'multi',l:'O que ele cobre?',d:'Marque o que souber. Se não souber, tudo bem: a apólice mostra.',s:sim,o:COB.map(function(c){return c[0]}).concat(['Não sei'])},
+  {k:p+'Cob',t:'multi',l:'O que ele cobre?',d:'Marque o que souber. Diária por afastamento é o valor pago por dia sem poder trabalhar. Se não souber, a apólice mostra.',s:sim,o:COB.map(function(c){return c[0]}).concat(['Não sei'])},
   {k:p+'Sabe',t:'one',l:'Você sabe os valores?',s:sim,o:SN}]
  .concat(COB.map(function(c){return {k:p+c[1],t:'money',l:c[1]==='Diaria'?'Valor da diária por afastamento':'Valor em caso de '+c[0].toLowerCase(),d:o.por,s:e2(sabe,function(a){return [].concat(a[p+'Cob']||[]).indexOf(c[0])>=0}),m:1}}))
  .concat([{k:p+'Custo',t:'money',l:'Quanto é pago por mês',s:sabe,m:1},
-  {k:dk,t:'file',l:o.docL,doc:o.docL,d:o.docD,s:tem(tk,/^(Sim|Não sei)/)}])};
-var SEGVIDA={t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('vida','temVida',{l:'Você tem seguro de vida ou de acidentes pessoais?',d:'Conte também o da empresa onde trabalha e o que veio com conta, cartão ou financiamento.',doc:'apolices',docL:'Apólice, proposta ou certificado do seguro',docD:'O que você já tem ou recebeu.'})};
+  {k:dk,t:'file',l:o.docL,doc:o.docL,d:o.docD,como:o.como,s:tem(tk,/^(Sim|Não sei)/)}])};
+var SEGVIDA={t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('vida','temVida',{l:'Você tem seguro de vida ou de acidentes pessoais?',d:'Conte também o da empresa onde trabalha e o que veio com conta, cartão ou financiamento.',doc:'apolices',docL:'Apólice, proposta ou certificado do seguro',docD:'O que você já tem ou recebeu.',como:COMO.seg})};
 /* previdência que a pessoa já tem; ir = pede também os totais do ano, que entram na conta do imposto */
 var PREV=function(ir){var sim=tem('temPrev',/^Sim/),sabe=e2(sim,tem('prevSabe',/^Sim/)),pg=tem('prev',/PGBL|dois/),vg=tem('prev',/VGBL|dois/),ri=tem('prevCob',/Pensão|Renda por/);
  return {t:'Previdência que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
   {k:'temPrev',t:'one',l:'Você tem previdência privada ou fundo de pensão?',o:SNS},
   {k:'prevOnde',t:'multi',l:'Onde foi contratada?',s:sim,o:ONDE},
-  {k:'prev',t:'one',l:'Qual é o tipo?',s:sim,o:['PGBL','VGBL','Os dois','Fundo de pensão da empresa ou do órgão','Não sei']},
-  {k:'prevCob',t:'multi',l:'O que ela prevê?',s:sim,o:['Reserva para o futuro','Pensão por morte','Renda por invalidez','Pecúlio por morte ou invalidez','Não sei']},
+  {k:'prev',t:'one',l:'Qual é o tipo?',d:'Aparece no extrato e no aplicativo. Se não souber, marque "Não sei".',s:sim,o:['PGBL','VGBL','Os dois','Fundo de pensão da empresa ou do órgão','Não sei']},
+  {k:'prevCob',t:'multi',l:'O que ela prevê?',d:'Pecúlio é um valor pago de uma vez.',s:sim,o:['Reserva para o futuro','Pensão por morte','Renda por invalidez','Pecúlio por morte ou invalidez','Não sei']},
   {k:'prevSabe',t:'one',l:'Você sabe os valores?',s:sim,o:SN},
   {k:'prevSaldo',t:'money',l:'Saldo de hoje',s:sabe,m:1},{k:'prevMes',t:'money',l:'Quanto é pago por mês',s:sabe,m:1}]
   .concat(ir?[{k:'pgblAno',t:'money',l:'Total aplicado em PGBL em {ANO}',s:e2(sabe,pg),m:1},{k:'vgblAno',t:'money',l:'Total aplicado em VGBL em {ANO}',s:e2(sabe,vg),m:1},{k:'riscoAno',t:'money',l:'Total pago em {ANO} por pensão por morte ou renda por invalidez',s:e2(sabe,ri),m:1}]:[])
-  .concat([{k:'prevExtrato',t:'file',l:'Extrato, proposta ou certificado da previdência',doc:'Extrato, proposta ou certificado da previdência',s:tem('temPrev',/^(Sim|Não sei)/)}])}};
+  .concat([{k:'prevExtrato',t:'file',l:'Extrato, proposta ou certificado da previdência',doc:'Extrato, proposta ou certificado da previdência',como:COMO.prev,s:tem('temPrev',/^(Sim|Não sei)/)}])}};
 var temPl=tem('temPlano',/^Sim/),plSabe=e2(temPl,tem('planoSabe',/^Sim/)),temOd=tem('temOdonto',/^Sim/),odSabe=e2(temOd,tem('odontoSabe',/^Sim/));
 var FOCO={v:2,
-ident:{t:'Sobre você',q:[
- {k:'lgpd',t:'one',fx:1,r:1,l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados e documentos enviados aqui, inclusive dados de saúde, exclusivamente para a minha análise e o meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo']},
+ident:[{t:'A sua privacidade',d:'Antes de começar, leia e autorize o uso das informações que você vai enviar.',q:[
+ {k:'lgpd',t:'one',fx:1,r:1,l:'Termo de consentimento (LGPD)',d:'Autorizo a ATHOS One | Arquitetura Patrimonial (Athos Corretora LTDA) a coletar e tratar os dados e documentos enviados aqui, inclusive dados de saúde, exclusivamente para a minha análise e o meu planejamento, com sigilo e segurança. Posso pedir a exclusão a qualquer momento.',o:['Li e autorizo']}]},
+ {t:'Sobre você',q:[
  {k:'nome',t:'txt',fx:1,r:1,l:'Nome completo'},
+ {k:'sexo',t:'one',l:'Sexo',d:'Entra nos cálculos e nas regras de aposentadoria.',o:['Feminino','Masculino'],r:1},
  {k:'nasc',t:'date',l:'Data de nascimento',m:1},
  {k:'whats',t:'tel',l:'WhatsApp com DDD',m:1},
- {k:'email',t:'email',l:'E-mail'}]},
+ {k:'email',t:'email',l:'E-mail'}]}],
 temas:[
 {k:'renda',ic:'🛡️',n:'Proteção de renda e da família',secoes:[
- {t:'Perfil',q:[SEXO('Esta informação entra no cálculo da proteção.'),PESO,ALTURA,
+ {t:'Perfil',q:[PESO,ALTURA,
   {k:'tabaco',t:'one',l:'Usa cigarro, cigarro eletrônico ou outro produto de tabaco?',o:SN},
   {k:'profissao',t:'txt',l:'Profissão e o que faz no dia a dia'},TRAB,
   {k:'rendaMes',t:'money',l:'Renda bruta por mês',m:1,nf:['trib','prev']},{k:'custoMensal',t:'money',l:'Custo da família por mês',m:1},
@@ -166,19 +186,19 @@ temas:[
   {k:'temPlano',t:'one',l:'Tem plano de saúde hoje?',o:SNS},
   {k:'planoOnde',t:'multi',l:'Onde o plano foi contratado?',s:temPl,o:['Corretor','Direto com a operadora','Empresa onde trabalho','Associação ou entidade de classe','Outro','Não sei']},
   {k:'operadora',t:'txt',l:'Operadora e nome do plano',s:temPl},
-  {k:'planoAtual',t:'one',l:'Qual é o tipo do plano?',s:temPl,o:['Individual ou familiar','Coletivo por adesão','Empresarial','Não sei']},
+  {k:'planoAtual',t:'one',l:'Qual é o tipo do plano?',d:'Por adesão é o contratado por meio de associação ou entidade de classe. Empresarial é o contratado por um CNPJ.',s:temPl,o:['Individual ou familiar','Coletivo por adesão','Empresarial','Não sei']},
   {k:'planoCob',t:'multi',l:'O que o plano cobre?',s:temPl,o:['Consultas e exames','Internação','Parto','Só alguns procedimentos','Não sei']},
   {k:'planoTempo',t:'txt',l:'Há quanto tempo está neste plano?',s:temPl},
   {k:'planoSabe',t:'one',l:'Você sabe o valor da mensalidade?',s:temPl,o:SN},
   {k:'custoPlano',t:'money',l:'Valor pago por mês, somando todos',s:plSabe},
-  {k:'carteirinha',t:'file',l:'Carteirinha, proposta ou último boleto do plano',doc:'Carteirinha, proposta ou último boleto do plano',s:tem('temPlano',/^(Sim|Não sei)/)},
+  {k:'carteirinha',t:'file',l:'Carteirinha, proposta ou último boleto do plano',doc:'Carteirinha, proposta ou último boleto do plano',como:COMO.plano,s:tem('temPlano',/^(Sim|Não sei)/)},
   {k:'temOdonto',t:'one',l:'Tem plano odontológico?',o:SNS},
   {k:'odontoOnde',t:'multi',l:'Onde o odontológico foi contratado?',s:temOd,o:['Banco','Corretor','Direto com a operadora','Empresa onde trabalho','Outro','Não sei']},
   {k:'odontoOper',t:'txt',l:'Operadora do odontológico',s:temOd},
   {k:'odontoCob',t:'multi',l:'O que o odontológico cobre?',s:temOd,o:['Consultas e limpeza','Tratamento de canal','Aparelho','Prótese','Não sei']},
   {k:'odontoSabe',t:'one',l:'Você sabe o valor pago no odontológico?',s:temOd,o:SN},
   {k:'odontoCusto',t:'money',l:'Valor do odontológico por mês',s:odSabe},
-  {k:'odontoDoc',t:'file',l:'Carteirinha ou proposta do odontológico',doc:'Carteirinha ou proposta do odontológico',s:tem('temOdonto',/^(Sim|Não sei)/)}]}]},
+  {k:'odontoDoc',t:'file',l:'Carteirinha ou proposta do odontológico',doc:'Carteirinha ou proposta do odontológico',como:COMO.plano,s:tem('temOdonto',/^(Sim|Não sei)/)}]}]},
 {k:'trib',ic:'🧾',n:'Planejamento tributário',ano:1,secoes:[
  RENDAS,
  {t:'Imposto de Renda',d:'Informe os valores de {ANO}, de janeiro a dezembro. Pode ser aproximado.',q:[
@@ -188,20 +208,20 @@ temas:[
   {k:'edu',t:'money',l:'Gastos com educação em {ANO}',d:'Seus e dos dependentes. Cursos livres e de idiomas não entram.',m:1},
   {k:'saudeAno',t:'money',l:'Gastos com saúde em {ANO}',d:'Plano de saúde, consultas, exames e tratamentos.',m:1},
   {k:'pensaoAlim',t:'money',l:'Pensão alimentícia judicial paga em {ANO}',d:'Deixe em branco se não paga.',m:1},
-  {k:'livro',t:'money',l:'Despesas da sua atividade em {ANO} (livro-caixa)',s:tem('trab',/liberal/),m:1},
+  {k:'livro',t:'money',l:'Despesas da sua atividade em {ANO} (livro-caixa)',d:'Aluguel da sala, material, funcionários e outros custos do trabalho por conta própria.',s:tem('trab',/liberal/),m:1},
   {k:'aporteFim',t:'money',l:'Quanto você conseguiria reservar até o fim de {ANO} para reduzir imposto, se valer a pena?',d:'Opcional.'},
-  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',d:'O PDF completo, não só o recibo.'}]},
+  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',como:COMO.ir,d:'O PDF completo, não só o recibo.'}]},
  PREV(1)]},
 {k:'prev',ic:'🌅',n:'Planejamento previdenciário',secoes:[
  RENDAS,
- {t:'INSS e tempo de contribuição',q:[SEXO('As regras de aposentadoria consideram esta informação.'),
+ {t:'INSS e tempo de contribuição',q:[
   {k:'contribAnos',t:'int',l:'Por quantos anos já contribuiu, mais ou menos?',d:'Some INSS e regime próprio. Deixe em branco se não souber.'},
-  {k:'declTeto',t:'one',l:'Você já avisou a cada lugar que também contribui para o INSS em outro?',s:function(a){return (a.vinc||[]).filter(function(v){return v&&v.nome}).length>1},o:SNS},
+  {k:'declTeto',t:'one',l:'Você já avisou a cada empresa que também contribui para o INSS em outro emprego?',s:function(a){return (a.vinc||[]).filter(function(v){return v&&v.nome}).length>1},o:SNS},
   {k:'contribComo',t:'one',l:'Como você contribui por conta própria ou pela empresa?',s:tem('trab',/liberal|Sócio|MEI/),o:['Sobre um salário mínimo','Sobre um valor maior','Não contribuo','Não sei']},
   {k:'prof',t:'one',l:'Você trabalha ou já trabalhou como professor(a) na educação infantil, no ensino fundamental ou no ensino médio?',o:SN},
   {k:'profAnos',t:'int',l:'Por quantos anos, mais ou menos?',s:tem('prof',/^Sim/)},
-  {k:'especiais',t:'multi',l:'Alguma destas situações faz parte da sua história de trabalho?',o:['Contato com agentes nocivos à saúde','Trabalho rural','Trabalho como pessoa com deficiência','Nenhuma destas']},
-  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',doc:'Extrato do INSS (CNIS)',d:'No site ou aplicativo Meu INSS: Extrato de Contribuição (CNIS) › Baixar PDF. Nunca envie a sua senha do gov.br: nós não pedimos senhas.'}]},
+  {k:'especiais',t:'multi',l:'Alguma destas situações faz parte da sua história de trabalho?',d:'Agentes nocivos são, por exemplo, ruído forte, calor, produtos químicos ou contato com doenças.',o:['Contato com agentes nocivos à saúde','Trabalho rural','Trabalho como pessoa com deficiência','Nenhuma destas']},
+  {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',doc:'Extrato do INSS (CNIS)',d:'É o histórico dos seus empregos e contribuições. O passo a passo está logo abaixo.',como:COMO.cnis}]},
  {t:'A aposentadoria que você quer',q:[
   {k:'idadeApos',t:'int',l:'Com que idade gostaria de se aposentar?',m:1},
   {k:'rendaApos',t:'money',l:'Quanto gostaria de ter por mês?',d:'Em valores de hoje, somando tudo.',m:1},
@@ -210,7 +230,7 @@ temas:[
  PREV(0)]},
 {k:'fam',ic:'🌳',n:'Sucessão familiar',secoes:[
  {t:'A sua família',q:[CIVIL,
-  {k:'regimeBens',t:'one',l:'Regime de bens',s:tem('civil',/Casad|União/),o:['Comunhão parcial','Comunhão universal','Separação total','Separação obrigatória','Outro','Não sei']},FILHOS,
+  {k:'regimeBens',t:'one',l:'Regime de bens',d:'Está na certidão de casamento ou no documento da união estável.',s:tem('civil',/Casad|União/),o:['Comunhão parcial','Comunhão universal','Separação total','Separação obrigatória','Outro','Não sei']},FILHOS,
   {k:'filhosOutro',t:'one',l:'Há filhos de outro relacionamento, seus ou do(a) cônjuge?',o:SN},
   {k:'herdCuid',t:'one',l:'Algum herdeiro é menor de idade ou precisa de cuidados especiais?',o:SN,x:'Quem?'},
   {k:'paisVivos',t:'one',l:'Os seus pais são vivos?',s:function(a){return !(a.filhos||[]).some(function(f){return f&&(f.nome||f.idade)})},o:['Sim, os dois','Sim, um deles','Não']},PESO,ALTURA]},
@@ -219,33 +239,33 @@ temas:[
   {k:'ufBens',t:'txt',l:'Em que estado ficam os bens?',m:1},
   {k:'imovReg',t:'one',l:'Os imóveis têm escritura e registro em nome da família?',o:['Todos','Só alguns','Não','Não tenho imóveis','Não sei']}]},
  {t:'O que já está organizado',q:[
-  {k:'orgSuc',t:'multi',l:'O que a família já fez para organizar a sucessão?',o:['Testamento','Doação em vida','Empresa para cuidar dos bens (holding)','Conversa com os herdeiros','Nenhuma destas','Não sei']},
+  {k:'orgSuc',t:'multi',l:'O que a família já fez para organizar a sucessão?',d:'Sucessão é a passagem dos bens para os herdeiros.',o:['Testamento','Doação em vida','Empresa para cuidar dos bens (holding)','Conversa com os herdeiros','Nenhuma destas','Não sei']},
   {k:'liqFam',t:'one',l:'A família teria dinheiro para pagar inventário e impostos sem vender bens?',o:['Sim','Só uma parte','Não','Não sei']},
   {k:'dispFam',t:'money',l:'Quanto dinheiro ela conseguiria usar logo?',d:'Conte só o que está em nome de outra pessoa da família. Deixe em branco se não souber.'},
   {k:'objFam',t:'multi',l:'O que é mais importante para você?',o:['Evitar conflitos entre os herdeiros','Reduzir custos e impostos','A família não precisar vender bens','Definir quem fica com cada bem','Proteger o cônjuge','Manter a empresa na família']},
-  {k:'sucDoc',t:'file',l:'Testamento, doação ou contrato, se existir',doc:'Testamento, doação ou contrato, se existir'},
-  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',d:'A parte de bens e direitos ajuda a conferir o patrimônio.'}]},
+  {k:'sucDoc',t:'file',l:'Testamento, doação ou contrato, se existir',doc:'Testamento, doação ou contrato, se existir',como:COMO.suc},
+  {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',como:COMO.ir,d:'A parte de bens e direitos ajuda a conferir o patrimônio.'}]},
  SEGVIDA,PREV(0)]},
 {k:'emp',ic:'🏢',n:'Sucessão empresarial',secoes:[
  {t:'A empresa',q:[
   {k:'empresa',t:'txt',l:'Razão social',r:1},{k:'cnpj',t:'txt',l:'CNPJ',m:1},
   {k:'func',t:'int',l:'Número de funcionários',m:1},
   {k:'ativ',t:'txt',l:'Atividade principal'},
-  {k:'regime',t:'one',l:'Regime tributário',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']},
+  {k:'regime',t:'one',l:'Regime tributário',d:'O contador da empresa sabe informar.',o:['Simples Nacional','Lucro Presumido','Lucro Real','MEI','Não sei']},
   {k:'fat',t:'money',l:'Faturamento médio por mês',m:1},{k:'lucro',t:'money',l:'Lucro médio por mês',d:'Antes da distribuição aos sócios.',m:1},
   {k:'empDiv',t:'money',l:'Dívidas e financiamentos da empresa',d:'O saldo que falta pagar.'}]},
  {t:'Os sócios',q:[
-  {k:'socios',t:'lista',l:'Sócios',d:'Inclua você. Peso e altura ajudam na análise de cada um.',r:1,add:'Incluir sócio',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'},{k:'pct',l:'% das cotas',t:'dec'},{k:'prolabore',l:'Pró-labore por mês',t:'money'},{k:'peso',l:'Peso (kg)',t:'int'},{k:'altura',l:'Altura (cm)',t:'int'}]},
+  {k:'socios',t:'lista',l:'Sócios',d:'Inclua você. Pró-labore é a retirada mensal pelo trabalho na empresa. Peso e altura ajudam na análise de cada um.',r:1,add:'Incluir sócio',c:[{k:'nome',l:'Nome',g:1},{k:'idade',l:'Idade',t:'int'},{k:'pct',l:'% das cotas',t:'dec'},{k:'prolabore',l:'Pró-labore por mês',t:'money'},{k:'peso',l:'Peso (kg)',t:'int'},{k:'altura',l:'Altura (cm)',t:'int'}]},
   {k:'semSocio',t:'one',l:'Se um sócio faltasse, a empresa:',o:['Continuaria normalmente','Continuaria, com dificuldades','Teria sérias dificuldades','Provavelmente pararia']},
   {k:'herdSoc',t:'one',l:'Os herdeiros de um sócio poderiam entrar na empresa?',o:['Sim','Não','Os sócios nunca conversaram sobre isso','Não sei']},
   {k:'chave',t:'long',l:'Alguém é peça-chave no negócio? Quem e por quê?'}]},
  {t:'O que já está combinado',q:[
   {k:'acordo',t:'one',l:'Está definido o que acontece com as cotas se um sócio falecer ou ficar inválido?',o:['Sim, no acordo de sócios','Sim, no contrato social','Não','Não sei']},
   {k:'liquidez',t:'one',l:'A empresa ou os sócios teriam dinheiro para comprar as cotas dos herdeiros de um sócio?',o:['Sim','Parcialmente','Não','Não sei']},
-  {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',doc:'Contrato social e última alteração'},
-  {k:'acordoDoc',t:'file',l:'Acordo de sócios, se existir',doc:'Acordo de sócios, se existir'},
-  {k:'balanco',t:'file',l:'Último balanço e DRE',doc:'Último balanço e DRE',d:'O contador da empresa costuma enviar em PDF.'}]},
- {t:'O que a empresa já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('soc','temSoc',{l:'Existe algum seguro que proteja os sócios ou a empresa na falta de um deles?',por:'Por sócio.',onde:['Banco','Corretor de seguros','Direto com a seguradora','Outro','Não sei'],doc:'socDoc',docL:'Apólice, proposta ou certificado do seguro dos sócios',docD:'O que a empresa já tem ou recebeu.'})}]}
+  {k:'contratoSocial',t:'file',l:'Contrato social e última alteração',doc:'Contrato social e última alteração',como:COMO.contrato},
+  {k:'acordoDoc',t:'file',l:'Acordo de sócios, se existir',doc:'Acordo de sócios, se existir',como:COMO.acordo},
+  {k:'balanco',t:'file',l:'Último balanço e resultado do ano (DRE)',doc:'Último balanço e resultado do ano (DRE)',como:COMO.bal}]},
+ {t:'O que a empresa já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('soc','temSoc',{l:'Existe algum seguro que proteja os sócios ou a empresa na falta de um deles?',por:'Por sócio.',onde:['Banco','Corretor de seguros','Direto com a seguradora','Outro','Não sei'],doc:'socDoc',docL:'Apólice, proposta ou certificado do seguro dos sócios',docD:'O que a empresa já tem ou recebeu.',como:COMO.soc})}]}
 ],
 fim:{t:'Para terminar',q:[{k:'extra',t:'long',l:'Tem algo que não perguntamos e que devemos saber?'}]}};
 FOCO.COB=COB;
@@ -257,7 +277,7 @@ FOCO.montar=function(ks,fora,ano){var vistos={},out=[];ks=FOCO.norm(ks);fora=for
  var tx=function(t){return t?String(t).split('{ANO}').join(ano):t};
  var sec=function(s,tema){var q=s.q.filter(function(x){if(vistos[x.k]||(!x.fx&&fora.indexOf(x.k)>=0)||(x.nf&&x.nf.some(function(n){return ks.indexOf(n)>=0})))return false;vistos[x.k]=1;return true}).map(function(x){var y={};for(var i in x)y[i]=x[i];y.l=tx(x.l);y.d=tx(x.d);return y});
   if(q.length)out.push({t:s.t,d:tx(s.d),tema:tema,q:q})};
- sec(FOCO.ident,'');FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){sec(s,t.k)})});sec(FOCO.fim,'');return out};
+ FOCO.ident.forEach(function(s){sec(s,'')});FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){sec(s,t.k)})});sec(FOCO.fim,'');return out};
 FOCO.tema=function(k){return FOCO.temas.filter(function(t){return t.k===k})[0]};
 FOCO.junta=function(n){return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+' e '+n[n.length-1]};
 FOCO.nomes=function(ks){ks=FOCO.norm(ks);return FOCO.junta(FOCO.temas.filter(function(t){return ks.indexOf(t.k)>=0}).map(function(t){return t.n}))};
@@ -271,7 +291,7 @@ g.FOCO=FOCO;
 var P=new URLSearchParams(location.search),ks=FOCO.norm((P.get('a')||'').split(/[,.]/)),fora=(P.get('x')||'').split(/[,.]/).filter(Boolean),
  COD=(P.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20),anoP=(P.get('ano')||'').match(/^20\d\d$/),ANO=anoP?anoP[0]:String(new Date().getFullYear()),livre=!ks.length;
 var EXEC='https://script.google.com/macros/s/AKfycby6T2VzxDIDvJDdWfoPjYzuVO--BjpmxvpTeBGXTGJFx30pb9wp1OOavabsORy3Jkyz1Q/exec';
-var $=function(s){return document.querySelector(s)},app=$('#app'),KEY='athosFoco.'+(COD||ks.join('-')||'geral'),A={},ARQ={},i=-1,enviando=false,token='',feitos={};
+var $=function(s){return document.querySelector(s)},app=$('#app'),KEY='athosFoco.'+(COD||ks.join('-')||'geral'),A={},ARQ={},i=-1,enviando=false,token='',feitos={},rev=false;/* rev: voltou da revisão para corrigir uma etapa */
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.A){A=sv.A;i=typeof sv.i==='number'?sv.i:-1;if(livre&&sv.ks)ks=FOCO.norm(sv.ks)}}catch(e){}
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify({A:A,i:i,ks:ks}))}catch(e){}}
 function vis(x){return !x.s||x.s(A)}
@@ -281,6 +301,7 @@ function moeda(v){var n=String(v||'').replace(/\D/g,'').slice(0,13);if(!n)return
 function linhas(k){return Array.isArray(A[k])&&A[k].length?A[k]:[{}]}
 function cheia(r){return !!r&&Object.keys(r).some(function(k){return String(r[k]||'').trim()})}
 function sub(){$('#st').textContent=ks.length?FOCO.nomes(ks):'Informações para a sua análise'}
+function guia(c,rot){return '<details class="como"><summary>'+esc(rot)+'</summary><p>'+esc(c.o)+'</p><b>Como conseguir</b><ol>'+c.p.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ol>'+(c.u||[]).map(function(u){return'<a href="'+esc(u[1])+'" target="_blank" rel="noopener noreferrer">'+esc(u[0])+'</a>'}).join('')+(c.n?'<p class="ob">'+esc(c.n)+'</p>':'')+'</details>'}
 function campo(q){
  var v=A[q.k],id='f_'+q.k,h='',req=q.r?' <span class="r" aria-label="obrigatório">*</span>':'',aj=q.d?'<p class="d" id="d_'+q.k+'">'+esc(q.d)+'</p>':'';
  var lab='<label for="'+id+'">'+esc(q.l)+req+'</label>'+aj,lb='<div class="lb" id="l_'+q.k+'">'+esc(q.l)+req+'</div>'+aj,at=' id="'+id+'" data-k="'+q.k+'"';
@@ -292,20 +313,29 @@ function campo(q){
  case'long':h=lab+'<textarea'+at+' maxlength="2000">'+esc(v)+'</textarea>';break;
  case'one':h=lb+'<div class="ops" role="radiogroup" aria-labelledby="l_'+q.k+'">'+q.o.map(function(o){var on=o===v;return'<label class="op'+(on?' on':'')+'"><input type="radio" name="'+q.k+'" data-k="'+q.k+'" value="'+esc(o)+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+'</div>'+(q.x&&v==='Sim'?'<input style="margin-top:8px" maxlength="400" type="text" data-k="'+q.k+'Qual" aria-label="'+esc(q.x)+'" placeholder="'+esc(q.x)+'" value="'+esc(A[q.k+'Qual'])+'">':'');break;
  case'multi':var arr=Array.isArray(v)?v:[];h=lb+'<div class="ops" role="group" aria-labelledby="l_'+q.k+'">'+q.o.map(function(o){var on=arr.indexOf(o)>=0;return'<label class="op'+(on?' on':'')+'"><input type="checkbox" data-mk="'+q.k+'" value="'+esc(o)+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+'</div>';break;
- case'file':var fs=ARQ[q.k]||[];h=lb+'<label class="up">📎 Anexar PDF ou foto<input type="file" data-fk="'+q.k+'" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*"></label><p class="d" style="margin-top:6px">PDF, JPG ou PNG, até 10 MB cada. Se não tiver agora, pode seguir sem anexar.</p>'+fs.map(function(f,j){return'<div class="fl"><span>'+esc(f.name)+'</span><button type="button" class="x" data-fx="'+q.k+'" data-j="'+j+'" aria-label="Remover '+esc(f.name)+'">×</button></div>'}).join('')+(A['_arq_'+q.k]&&!fs.length?'<p class="d"><b>Anexe de novo:</b> '+esc(A['_arq_'+q.k])+'. A página foi recarregada e os arquivos não ficam guardados.</p>':'');break;
+ case'file':var fs=ARQ[q.k]||[];h=lb+(q.como?guia(q.como,'O que é e como conseguir'):'')+'<label class="up">📎 Anexar PDF ou foto<input type="file" data-fk="'+q.k+'" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*"></label><p class="d" style="margin-top:6px">PDF, JPG ou PNG, até 10 MB cada. Se não tiver agora, pode seguir sem anexar.</p>'+fs.map(function(f,j){return'<div class="fl"><span>'+esc(f.name)+'</span><button type="button" class="x" data-fx="'+q.k+'" data-j="'+j+'" aria-label="Remover '+esc(f.name)+'">×</button></div>'}).join('')+(A['_arq_'+q.k]&&!fs.length?'<p class="d"><b>Anexe de novo:</b> '+esc(A['_arq_'+q.k])+'. A página foi recarregada e os arquivos não ficam guardados.</p>':'');break;
  case'lista':h=lb+linhas(q.k).map(function(r,j){return'<div class="li">'+q.c.map(function(c){var a2=' data-rk="'+q.k+'" data-j="'+j+'" data-f="'+c.k+'"',rot='<small>'+esc(c.l)+(c.r?' <span class="r">*</span>':'')+(c.t==='money'?' (R$)':'')+'</small>';
    return'<label class="'+(c.g?'g':'')+'">'+rot+(c.t==='sel'?'<select'+a2+'><option value="">Selecione</option>'+c.o.map(function(o){return'<option'+(o===r[c.k]?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>':'<input type="text" maxlength="120"'+a2+(c.t==='money'?' data-m="1" inputmode="numeric" placeholder="0,00"':c.t==='int'?' data-n="1" inputmode="numeric"':c.t==='dec'?' inputmode="decimal"':'')+' value="'+esc(r[c.k])+'">')+'</label>'}).join('')+(linhas(q.k).length>1?'<button type="button" class="rm" data-rx="'+q.k+'" data-j="'+j+'">Remover</button>':'')+'</div>'}).join('')+'<button type="button" class="add" data-ra="'+q.k+'">+ '+esc(q.add)+'</button>';break;
  }
  return '<div class="q'+(q.m?' m':'')+'" id="q_'+q.k+'">'+h+'<div class="err" id="e_'+q.k+'" role="alert"></div></div>'}
 function docs(){var o=[];secs().forEach(function(s){s.q.forEach(function(q){if(q.t==='file')o.push(q)})});return o}
-function render(){var S=secs();sub();if(i>=S.length)i=S.length-1;if(livre&&!ks.length)i=-1;
+function render(){var S=secs();sub();if(i>S.length)i=S.length;if(livre&&!ks.length)i=-1;
  if(i<0){var D=docs(),h='<div class="card"><h2>Seja bem-vindo(a)!</h2><p>'+(livre?'Escolha sobre o que quer conversar com a ATHOS One. As perguntas aparecem conforme a sua escolha.':'Estas informações vão nos ajudar a preparar <b>'+esc(FOCO.msg(ks))+'</b>. As perguntas são só sobre o que interessa agora.')+'</p>';
   if(livre)h+='<div class="ops" role="group" aria-label="Assuntos">'+FOCO.temas.map(function(t){var on=ks.indexOf(t.k)>=0;return'<label class="op'+(on?' on':'')+'"><input type="checkbox" data-tema="'+t.k+'"'+(on?' checked':'')+'><span>'+t.ic+' '+esc(t.n)+'</span></label>'}).join('')+'</div>';
-  if(ks.length&&D.length)h+='<div class="info" style="margin-top:14px"><b>Se puder, deixe à mão</b><ul style="margin:6px 0 0;padding-left:20px">'+D.map(function(q){return'<li>'+esc(q.doc||q.l)+'</li>'}).join('')+'</ul></div>';
-  h+='<p class="sec-d" style="margin-top:14px">Um valor aproximado já ajuda, e o que você digitar fica salvo neste aparelho até o envio. Nunca pedimos senhas.</p></div>';app.innerHTML=h;
+  if(ks.length&&D.length)h+='<div class="info" style="margin-top:14px"><b>Se puder, deixe à mão</b><p style="margin:4px 0 8px">Toque em cada documento para ver o que é e como conseguir.</p>'+D.map(function(q){return q.como?guia(q.como,q.doc||q.l):'<p>'+esc(q.doc||q.l)+'</p>'}).join('')+'</div>';
+  h+='<p class="sec-d" style="margin-top:14px">Não tem algum documento agora? Pode seguir sem ele e enviar depois. Um valor aproximado já ajuda, e o que você digitar fica salvo neste aparelho até o envio. Nunca pedimos senhas.</p></div>';app.innerHTML=h;
   $('#bv').style.visibility='hidden';$('#ba').textContent='Começar';$('#ba').disabled=!ks.length;$('#cn').textContent='';$('#pb').style.width='0';return}
- var s=S[i],t=s.tema&&FOCO.tema(s.tema);$('#bv').style.visibility='visible';$('#ba').disabled=false;$('#ba').textContent=i===S.length-1?'Enviar':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
+ if(i===S.length){revisao(S);return}
+ var s=S[i],t=s.tema&&FOCO.tema(s.tema);$('#bv').style.visibility='visible';$('#ba').disabled=false;$('#ba').textContent=rev?'Voltar à revisão':i===S.length-1?'Revisar respostas':'Continuar';$('#cn').textContent=(i+1)+' de '+S.length;$('#pb').style.width=Math.round((i+1)/S.length*100)+'%';
  app.innerHTML='<div class="card"><div class="sec-n">Etapa '+(i+1)+' de '+S.length+(t&&ks.length>1?' · '+esc(t.n):'')+'</div><h2>'+esc(s.t)+'</h2>'+(s.d?'<p class="sec-d">'+esc(s.d)+'</p>':'')+'<div class="qs">'+s.q.map(campo).join('')+'</div></div>'}
+/* última tela antes do envio: tudo o que foi respondido, com "Corrigir" em cada etapa */
+function resposta(q){var v=A[q.k],n;
+ if(q.t==='file'){n=(ARQ[q.k]||[]).map(function(f){return f.name});return n.length?n.join(', '):A['_arq_'+q.k]?'Anexe de novo: a página foi recarregada':''}
+ if(q.t==='lista')return linhas(q.k).filter(cheia).map(function(l){return q.c.filter(function(c){return String(l[c.k]||'').trim()}).map(function(c){return c.g?l[c.k]:c.l+': '+(c.t==='money'?'R$ ':'')+l[c.k]}).join(' · ')}).join('\n');
+ if(Array.isArray(v))return v.join(', ');v=String(v==null?'':v).trim();if(!v)return'';
+ if(q.t==='date')return v.split('-').reverse().join('/');if(q.t==='money')return'R$ '+v;return q.x&&v==='Sim'&&A[q.k+'Qual']?v+': '+A[q.k+'Qual']:v}
+function revisao(S){$('#bv').style.visibility='visible';$('#ba').disabled=false;$('#ba').textContent='Enviar';$('#cn').textContent='Revisão';$('#pb').style.width='100%';
+ app.innerHTML='<div class="card"><h2>Está quase pronto. Reveja as suas respostas</h2><p>Confira se está tudo certo e se quer acrescentar alguma coisa. Para mudar, toque em Corrigir. Quando terminar, toque em <b>Enviar</b>.</p></div>'+S.map(function(s,j){return'<div class="card rv"><div class="rvt"><h3>'+esc(s.t)+'</h3><button type="button" class="add" data-ed="'+j+'" aria-label="Corrigir '+esc(s.t)+'">Corrigir</button></div><dl>'+s.q.map(function(q){var v=resposta(q);return'<dt>'+esc(q.l)+'</dt><dd'+(v?'':' class="vz"')+'>'+esc(v||(q.t==='file'?'Sem anexo':'Em branco'))+'</dd>'}).join('')+'</dl></div>'}).join('')}
 function manter(){var a=document.activeElement,d=a&&a.dataset||{},sel=d.rk?'[data-rk="'+d.rk+'"][data-j="'+d.j+'"][data-f="'+d.f+'"]':d.mk?'[data-mk="'+d.mk+'"][value="'+CSS.escape(a.value)+'"]':d.tema?'[data-tema="'+d.tema+'"]':d.k?(a.type==='radio'?'[data-k="'+d.k+'"][value="'+CSS.escape(a.value)+'"]':'[data-k="'+d.k+'"]'):'',p=null,y=window.scrollY;try{p=a.selectionStart}catch(e){}
  render();window.scrollTo(0,y);var m=sel&&document.querySelector(sel);if(m){m.focus({preventScroll:true});if(p!=null)try{m.setSelectionRange(p,p)}catch(e){}}}
 app.addEventListener('input',function(e){var t=e.target,d=t.dataset;if(t.type==='checkbox'||t.type==='radio'||t.type==='file')return;
@@ -320,6 +350,7 @@ app.addEventListener('change',function(e){var t=e.target,d=t.dataset;
  if(d.fk){var fs=ARQ[d.fk]||[],er='';[].forEach.call(t.files,function(f){if(f.size>10*1024*1024){er=f.name+' passa de 10 MB.';return}if(!/\.(pdf|jpe?g|png)$/i.test(f.name)&&!/^(application\/pdf|image\/(jpeg|png|heic|webp))$/.test(f.type)){er=f.name+' não é PDF, JPG ou PNG.';return}fs.push(f)});ARQ[d.fk]=fs;arqTxt(d.fk);manter();if(er)erro(d.fk,er)}});
 function arqTxt(k){A['_arq_'+k]=(ARQ[k]||[]).map(function(f){return f.name}).join(', ');salvar()}
 app.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+ if(d.ed){i=+d.ed;rev=true;salvar();render();window.scrollTo(0,0);return}
  if(d.fx){ARQ[d.fx].splice(+d.j,1);arqTxt(d.fx);manter()}
  if(d.ra){var L=linhas(d.ra);L.push({});A[d.ra]=L;salvar();manter();var n=document.querySelector('[data-rk="'+d.ra+'"][data-j="'+(L.length-1)+'"]');if(n)n.focus()}
  if(d.rx){var L2=linhas(d.rx);L2.splice(+d.j,1);A[d.rx]=L2;salvar();manter()}});
@@ -347,11 +378,12 @@ async function enviar(){if(enviando)return;enviando=true;var ba=$('#ba'),bv=$('#
   ba.textContent='Enviando respostas…';var r=limpo();r.foco={v:FOCO.v,temas:ks,nome:r.nome,ano:ANO,fora:fora,faltam:falta};r.nome='Strategic Focus · '+r.nome;
   var z=await gs('enviar',[{forma:'pf',codigo:COD,token:token,respostas:r,anexos:L.map(function(x){return{k:x.k,nome:x.f.name}})}]);
   try{localStorage.removeItem(KEY)}catch(e){}
-  app.innerHTML='<div class="card ok"><h2>Pronto, recebemos as suas informações!</h2><p>Vamos analisar tudo com cuidado e entrar em contato para mostrar o resultado e os próximos passos.</p>'+(falta.length?'<p>Se encontrar depois algum documento que faltou, é só enviar pelo WhatsApp.</p>':'')+'<div class="pr">Protocolo '+esc(z.protocolo)+'</div><p class="sec-d">Dúvidas: WhatsApp (83) 99144-3695</p></div>';$('#nav').style.display='none';$('#pb').style.width='100%';window.scrollTo(0,0)
+  var pn=String(A.nome||'').trim().split(/\s+/)[0]||'',fd=[];docs().forEach(function(q){if(falta.indexOf(q.k)>=0)fd.push(q.doc||q.l)});
+  app.innerHTML='<div class="card ok"><h2>Parabéns'+(pn?', '+esc(pn):'')+'! Recebemos as suas informações</h2><p>Você deu um passo importante no seu planejamento. Agora é com a gente: vamos analisar tudo com todo o cuidado.</p><div style="text-align:left"><p style="margin-bottom:4px"><b>O que acontece agora</b></p><ol style="margin:0 0 14px;padding-left:22px;line-height:1.6"><li>Conferimos as suas respostas e os documentos.</li><li>Se faltar alguma informação, falamos com você pelo WhatsApp.</li><li>Entramos em contato para apresentar o resultado e os próximos passos.</li></ol>'+(fd.length?'<div class="info"><b>Se encontrar depois, envie pelo WhatsApp</b><ul style="margin:6px 0 0;padding-left:20px">'+fd.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+'</div><div class="pr">Protocolo '+esc(z.protocolo)+'</div><p class="sec-d">Dúvidas: WhatsApp (83) 99144-3695</p></div>';$('#nav').style.display='none';$('#pb').style.width='100%';window.scrollTo(0,0)
  }catch(err){ba.disabled=bv.disabled=false;ba.textContent='Enviar';enviando=false;var v=$('#falha');if(v)v.remove();var c=document.createElement('div');c.id='falha';c.className='card';c.setAttribute('role','alert');c.style.borderLeft='4px solid var(--er)';c.textContent='Não conseguimos enviar agora. As suas respostas continuam salvas neste aparelho. Verifique a internet e toque em Enviar de novo. Se persistir, fale conosco no WhatsApp (83) 99144-3695.';app.prepend(c);window.scrollTo(0,0)}
  app.inert=false}
-$('#ba').onclick=function(){var S=secs();if(i<0){if(!ks.length)return;i=0}else{if(!validar())return;if(i===S.length-1){enviar();return}i++}salvar();render();window.scrollTo(0,0)};
-$('#bv').onclick=function(){if(i>=0){i--;salvar();render();window.scrollTo(0,0)}};
+$('#ba').onclick=function(){var S=secs();if(i<0){if(!ks.length)return;i=0}else{if(i===S.length){for(var j=0;j<S.length;j++)if(S[j].q.some(function(q){return checa(q)})){i=j;rev=true;render();validar();return}enviar();return}if(!validar())return;if(rev){rev=false;i=secs().length}else i++}salvar();render();window.scrollTo(0,0)};
+$('#bv').onclick=function(){rev=false;if(i>=0){i--;salvar();render();window.scrollTo(0,0)}};
 render();
 })();
 </script>
