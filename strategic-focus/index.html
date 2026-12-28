@@ -88,6 +88,7 @@ footer.rod{text-align:center;color:var(--mu);font-size:12px;line-height:1.6;max-
    fx fixa (não dá para desmarcar na Central), s condição, x complemento quando a resposta é "Sim", m meia largura, doc nome curto do documento,
    nf assuntos que já trazem essa informação em outra pergunta (quando um deles está no link, esta não aparece).
    como: ajuda do documento {o: o que é, p: passos, n: observação, u: [[nome do site, endereço]]}; aparece na página inicial e junto do anexo.
+   Na etapa, se(assuntos do link) diz se ela entra.
    {ANO} vira o ano-base do link. A mesma chave em dois assuntos é perguntada uma vez só.
    Links antigos (ir, vida, suc) continuam valendo: FOCO.norm troca pelos assuntos atuais. */
 (function(g){
@@ -132,9 +133,9 @@ var SEG=function(p,tk,o){var sim=tem(tk,/^Sim/),sabe=e2(sim,tem(p+'Sabe',/^Sim/)
   {k:dk,t:'file',l:o.docL,doc:o.docL,d:o.docD,como:o.como,s:tem(tk,/^(Sim|Não sei)/)}])};
 var SEGVIDA={t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:SEG('vida','temVida',{l:'Você tem seguro de vida ou de acidentes pessoais?',d:'Conte também o da empresa onde trabalha e o que veio com conta, cartão ou financiamento.',doc:'apolices',docL:'Apólice, proposta ou certificado do seguro',docD:'O que você já tem ou recebeu.',como:COMO.seg})};
 /* previdência que a pessoa já tem; ir = pede também os totais do ano, que entram na conta do imposto */
-var PREV=function(ir){var sim=tem('temPrev',/^Sim/),sabe=e2(sim,tem('prevSabe',/^Sim/)),pg=tem('prev',/PGBL|dois/),vg=tem('prev',/VGBL|dois/),ri=tem('prevCob',/Pensão|Renda por/);
- return {t:'Previdência que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
-  {k:'temPrev',t:'one',l:'Você tem previdência privada ou fundo de pensão?',o:SNS},
+var PREV=function(ir,se){var sim=tem('temPrev',/^Sim/),sabe=e2(sim,tem('prevSabe',/^Sim/)),pg=tem('prev',/PGBL|dois/),vg=tem('prev',/VGBL|dois/),ri=tem('prevCob',/Pensão|Renda por/);
+ return {se:se,t:'Previdência que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
+  {k:'temPrev',t:'one',l:'Você tem previdência privada ou fundo de pensão?',o:SN},
   {k:'prevOnde',t:'multi',l:'Onde foi contratada?',s:sim,o:ONDE},
   {k:'prev',t:'one',l:'Qual é o tipo?',d:'Aparece no extrato e no aplicativo. Se não souber, marque "Não sei".',s:sim,o:['PGBL','VGBL','Os dois','Fundo de pensão da empresa ou do órgão','Não sei']},
   {k:'prevCob',t:'multi',l:'O que ela prevê?',d:'Pecúlio é um valor pago de uma vez.',s:sim,o:['Reserva para o futuro','Pensão por morte','Renda por invalidez','Pecúlio por morte ou invalidez','Não sei']},
@@ -149,9 +150,9 @@ ident:[{t:'A sua privacidade',d:'Antes de começar, leia e autorize o uso das in
  {t:'Sobre você',q:[
  {k:'nome',t:'txt',fx:1,r:1,l:'Nome completo'},
  {k:'sexo',t:'one',l:'Sexo',d:'Entra nos cálculos e nas regras de aposentadoria.',o:['Feminino','Masculino'],r:1},
- {k:'nasc',t:'date',l:'Data de nascimento',m:1},
- {k:'whats',t:'tel',l:'WhatsApp com DDD',m:1},
- {k:'email',t:'email',l:'E-mail'}]}],
+ {k:'nasc',t:'date',l:'Data de nascimento',m:1,r:1},
+ {k:'whats',t:'tel',l:'WhatsApp com DDD',m:1,r:1},
+ {k:'email',t:'email',l:'E-mail',r:1}]}],
 temas:[
 {k:'renda',ic:'🛡️',n:'Proteção de renda e da família',secoes:[
  {t:'Perfil',q:[PESO,ALTURA,
@@ -183,7 +184,7 @@ temas:[
   {k:'acomod',t:'one',l:'Acomodação em caso de internação',o:['Apartamento','Enfermaria','Tanto faz']},
   {k:'copart',t:'one',l:'Coparticipação',d:'Com coparticipação, a mensalidade é menor e você paga uma parte quando usa.',o:['Sem coparticipação','Com coparticipação','Tanto faz']}]},
  {t:'O que você já tem',d:'Se não souber alguma resposta, pode seguir.',q:[
-  {k:'temPlano',t:'one',l:'Tem plano de saúde hoje?',o:SNS},
+  {k:'temPlano',t:'one',l:'Tem plano de saúde hoje?',o:SN},
   {k:'planoOnde',t:'multi',l:'Onde o plano foi contratado?',s:temPl,o:['Corretor','Direto com a operadora','Empresa onde trabalho','Associação ou entidade de classe','Outro','Não sei']},
   {k:'operadora',t:'txt',l:'Operadora e nome do plano',s:temPl},
   {k:'planoAtual',t:'one',l:'Qual é o tipo do plano?',d:'Por adesão é o contratado por meio de associação ou entidade de classe. Empresarial é o contratado por um CNPJ.',s:temPl,o:['Individual ou familiar','Coletivo por adesão','Empresarial','Não sei']},
@@ -192,7 +193,7 @@ temas:[
   {k:'planoSabe',t:'one',l:'Você sabe o valor da mensalidade?',s:temPl,o:SN},
   {k:'custoPlano',t:'money',l:'Valor pago por mês, somando todos',s:plSabe},
   {k:'carteirinha',t:'file',l:'Carteirinha, proposta ou último boleto do plano',doc:'Carteirinha, proposta ou último boleto do plano',como:COMO.plano,s:tem('temPlano',/^(Sim|Não sei)/)},
-  {k:'temOdonto',t:'one',l:'Tem plano odontológico?',o:SNS},
+  {k:'temOdonto',t:'one',l:'Tem plano odontológico?',o:SN},
   {k:'odontoOnde',t:'multi',l:'Onde o odontológico foi contratado?',s:temOd,o:['Banco','Corretor','Direto com a operadora','Empresa onde trabalho','Outro','Não sei']},
   {k:'odontoOper',t:'txt',l:'Operadora do odontológico',s:temOd},
   {k:'odontoCob',t:'multi',l:'O que o odontológico cobre?',s:temOd,o:['Consultas e limpeza','Tratamento de canal','Aparelho','Prótese','Não sei']},
@@ -211,7 +212,7 @@ temas:[
   {k:'livro',t:'money',l:'Despesas da sua atividade em {ANO} (livro-caixa)',d:'Aluguel da sala, material, funcionários e outros custos do trabalho por conta própria.',s:tem('trab',/liberal/),m:1},
   {k:'aporteFim',t:'money',l:'Quanto você conseguiria reservar até o fim de {ANO} para reduzir imposto, se valer a pena?',d:'Opcional.'},
   {k:'declaracao',t:'file',l:'Última declaração do Imposto de Renda',doc:'Última declaração do Imposto de Renda',como:COMO.ir,d:'O PDF completo, não só o recibo.'}]},
- PREV(1)]},
+ PREV(1,function(ks){return ks.indexOf('prev')<0})]},
 {k:'prev',ic:'🌅',n:'Planejamento previdenciário',secoes:[
  RENDAS,
  {t:'INSS e tempo de contribuição',q:[
@@ -222,12 +223,13 @@ temas:[
   {k:'profAnos',t:'int',l:'Por quantos anos, mais ou menos?',s:tem('prof',/^Sim/)},
   {k:'especiais',t:'multi',l:'Alguma destas situações faz parte da sua história de trabalho?',d:'Agentes nocivos são, por exemplo, ruído forte, calor, produtos químicos ou contato com doenças.',o:['Contato com agentes nocivos à saúde','Trabalho rural','Trabalho como pessoa com deficiência','Nenhuma destas']},
   {k:'cnis',t:'file',l:'Extrato do INSS (CNIS)',doc:'Extrato do INSS (CNIS)',d:'É o histórico dos seus empregos e contribuições. O passo a passo está logo abaixo.',como:COMO.cnis}]},
+ /* a previdência vem depois do INSS e antes da aposentadoria desejada; com o tributário no link, pede também os totais do ano */
+ PREV(1,function(ks){return ks.indexOf('trib')>=0}),PREV(0),
  {t:'A aposentadoria que você quer',q:[
   {k:'idadeApos',t:'int',l:'Com que idade gostaria de se aposentar?',m:1},
   {k:'rendaApos',t:'money',l:'Quanto gostaria de ter por mês?',d:'Em valores de hoje, somando tudo.',m:1},
   {k:'reservaApos',t:'money',l:'Quanto já guardou para esse futuro?',d:'Sem contar a previdência privada.',m:1},
-  {k:'guardaMes',t:'money',l:'Quanto consegue guardar por mês?',m:1}]},
- PREV(0)]},
+  {k:'guardaMes',t:'money',l:'Quanto gostaria de investir por mês para a aposentadoria?',d:'Opcional. Some o que já investe hoje, se for o caso.',m:1}]}]},
 {k:'fam',ic:'🌳',n:'Sucessão familiar',secoes:[
  {t:'A sua família',q:[CIVIL,
   {k:'regimeBens',t:'one',l:'Regime de bens',d:'Está na certidão de casamento ou no documento da união estável.',s:tem('civil',/Casad|União/),o:['Comunhão parcial','Comunhão universal','Separação total','Separação obrigatória','Outro','Não sei']},FILHOS,
@@ -277,7 +279,7 @@ FOCO.montar=function(ks,fora,ano){var vistos={},out=[];ks=FOCO.norm(ks);fora=for
  var tx=function(t){return t?String(t).split('{ANO}').join(ano):t};
  var sec=function(s,tema){var q=s.q.filter(function(x){if(vistos[x.k]||(!x.fx&&fora.indexOf(x.k)>=0)||(x.nf&&x.nf.some(function(n){return ks.indexOf(n)>=0})))return false;vistos[x.k]=1;return true}).map(function(x){var y={};for(var i in x)y[i]=x[i];y.l=tx(x.l);y.d=tx(x.d);return y});
   if(q.length)out.push({t:s.t,d:tx(s.d),tema:tema,q:q})};
- FOCO.ident.forEach(function(s){sec(s,'')});FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){sec(s,t.k)})});sec(FOCO.fim,'');return out};
+ FOCO.ident.forEach(function(s){sec(s,'')});FOCO.temas.forEach(function(t){if(ks.indexOf(t.k)>=0)t.secoes.forEach(function(s){if(!s.se||s.se(ks))sec(s,t.k)})});sec(FOCO.fim,'');return out};
 FOCO.tema=function(k){return FOCO.temas.filter(function(t){return t.k===k})[0]};
 FOCO.junta=function(n){return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+' e '+n[n.length-1]};
 /* nomes na ordem do catálogo, sem repetir a primeira palavra: "Planejamento tributário e previdenciário", "Sucessão familiar e empresarial" */
