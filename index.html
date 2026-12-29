@@ -68,8 +68,9 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;opacity:1;margin-left:6px
 /* hero */
 .hero{background:radial-gradient(900px 560px at 85% 10%,rgba(4,86,198,.45),transparent 62%),var(--noite);color:#fff;padding:clamp(56px,8vw,104px) 0 clamp(56px,7vw,88px);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;line-height:1.04;letter-spacing:-.02em}
-.hero h1 .ser{display:block;color:var(--ciano);font-size:1.06em;margin-top:6px}
+.hero h1{font-size:min(4.25vw,47px);font-weight:700;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.hero .lab{margin-bottom:18px}.hero .acoes{margin-top:22px}
+@media(max-width:860px){.hero h1{font-size:min(7.7vw,47px)}}
 .hero .lead{font-size:19px}
 #instrumentos .lead{max-width:none}@media(min-width:1000px){#instrumentos .lead{white-space:nowrap}}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -300,7 +301,7 @@ details[open]>p{animation:desce .4s cubic-bezier(.2,.7,.2,1)}}
   <div class="wrap">
     <div>
       <span class="lab">Arquitetura Patrimonial <span class="lab2">para famílias, profissionais liberais e empresas</span></span>
-      <h1>Quem constrói com o próprio trabalho <span class="ser">precisa de uma estrutura.</span></h1>
+      <h1>Proteja o presente.<br>Planeje o seu futuro.<br>Preserve o seu legado.</h1>
       <div class="acoes">
         <a class="btn p" href="#contato">Agendar diagnóstico gratuito</a>
       </div>
