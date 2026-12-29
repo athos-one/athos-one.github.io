@@ -41,7 +41,7 @@ p{margin:0}
 .hero .lab{font-size:13.5px}
 @media(max-width:640px){.hero .lab{font-size:clamp(12.5px,3.7vw,14px);line-height:1.4}.hero .lab2{display:block}}
 .lead{font-size:18.5px;color:var(--cinza);max-width:640px;margin-top:18px}
-#atuacao .lead,#cenario .lead,#riscos .lead,#simuladores .lead{max-width:none}@media(min-width:1000px){#atuacao .lead{white-space:nowrap;font-size:min(18.5px,1.68vw)}}
+#atuacao .lead,#cenario .lead{max-width:none}@media(min-width:1000px){#atuacao .lead{white-space:nowrap;font-size:min(18.5px,1.68vw)}}
 br.dk{display:none}@media(min-width:1000px){br.dk{display:inline}#metodo h2,#para-quem h2{text-wrap:wrap}#metodo h2{font-size:min(39px,3.5vw)}#para-quem h2{font-size:min(37px,3.3vw)}}
 .dark .lead,.navy .lead,.hero .lead,.fim .lead{color:rgba(255,255,255,.72)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 15.5px var(--tit);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
@@ -136,59 +136,6 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;opacity:1;margin-left:6px
 .perfil .k{font:700 clamp(30px,3.4vw,40px)/1 var(--tit);color:var(--vivo);margin-bottom:16px;display:block}
 .prof{margin-top:22px;color:var(--cinza);font-size:15.5px}
 @media(max-width:860px){.perfil{grid-template-columns:1fr}}
-
-/* simuladores */
-.sim .abas .aba{border-color:var(--linhaC);background:#fff;color:var(--azul)}
-.sim .abas .aba[aria-selected=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
-.simbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin-top:26px;border-radius:26px;overflow:hidden;border:1px solid var(--linhaC);background:#fff;box-shadow:0 30px 70px -40px rgba(0,31,98,.45)}
-.ctr{padding:clamp(22px,3.5vw,40px);display:grid;gap:22px;align-content:start}
-.ctr h3{font-size:22px}.ctr>p{color:var(--cinza);font-size:16px;margin-top:-12px}
-.campo label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15.5px}
-.campo output{font:700 16px var(--tit);color:var(--vivo);white-space:nowrap}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:2px 0 0}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--vivo) var(--p,50%),#DDE3EE var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#DDE3EE}
-input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--vivo)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--vivo);box-shadow:0 4px 12px rgba(0,31,98,.25)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--vivo)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips button{min-height:42px;min-width:56px;padding:0 14px;border-radius:12px;border:1px solid var(--linhaC);background:#fff;font:600 15px var(--tit);color:var(--azul);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
-.res{background:var(--noite);color:#fff;padding:clamp(22px,3.5vw,40px);display:flex;flex-direction:column;gap:20px}
-.res .big{font:700 clamp(34px,4.6vw,54px)/1 var(--tit);letter-spacing:-.02em}
-.res .big small{display:block;font:400 16px/1.4 var(--txt);color:rgba(255,255,255,.7);letter-spacing:0;margin-top:10px}
-.res .msg{color:rgba(255,255,255,.82);font-size:16.5px}
-.res .msg b{color:var(--ciano);font-weight:600}
-.barras{display:grid;gap:12px}
-.barra{display:grid;gap:6px}
-.barra span{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:rgba(255,255,255,.75)}
-.barra span b{color:#fff;font-weight:600;white-space:nowrap}
-.barra i{display:block;height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
-.barra i em{display:block;height:100%;border-radius:8px;background:var(--ciano);transition:width .35s}
-.barra.v i em{background:var(--vivo)}.barra.w i em{background:#fff}
-.pilha{display:flex;height:22px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.08)}
-.pilha i{height:100%;transition:width .35s}
-.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:14.5px;color:rgba(255,255,255,.8)}
-.leg div{display:flex;justify-content:space-between;gap:10px}
-.leg div span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:8px}
-.leg b{color:#fff;font-weight:600;white-space:nowrap}
-svg.graf{width:100%;height:190px;display:block}
-.nota{font-size:13.5px;color:rgba(255,255,255,.5);margin-top:auto}
-.res .btn{align-self:flex-start;color:#fff;border-color:rgba(255,255,255,.4)}
-.simbox[hidden]{display:none}
-@media(max-width:900px){.simbox{grid-template-columns:1fr}}
-
-/* checklist de riscos */
-.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
-.itens{display:grid;gap:10px}
-.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:60px;padding:12px 18px;border-radius:16px;border:1px solid var(--linha);background:rgba(255,255,255,.04);color:#fff;font:400 16.5px var(--txt);cursor:pointer}
-.item i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent}
-.item[aria-pressed=true]{border-color:rgba(56,182,255,.5);background:rgba(56,182,255,.08)}
-.item[aria-pressed=true] i{background:var(--ciano);border-color:var(--ciano);color:var(--noite)}
-.anel{text-align:center}
-.anel svg{width:min(260px,70vw);height:auto}
-.anel p{margin:18px auto 0;max-width:340px;color:rgba(255,255,255,.8)}
-@media(max-width:860px){.chk{grid-template-columns:1fr}}
 
 /* método */
 .passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px;position:relative}
@@ -316,7 +263,24 @@ footer p span{display:block}
 .fmarca{display:flex;flex-direction:column;gap:0}.fmarca span{margin-top:5px}.fmarca small{margin-top:7px!important}.fmarca b{display:block;font-size:16px;line-height:1}.fmarca span{display:block;font-size:13.5px;line-height:1;color:var(--ciano)}.fmarca small{display:block;margin-top:0;font-size:11px;line-height:1;letter-spacing:.01em;word-spacing:-.05em;color:rgba(255,255,255,.55)}
 @media(min-width:1100px){footer .wrap{flex-wrap:nowrap;gap:32px}.fmarca{flex:none}footer p{flex:0 1 auto;font-size:12px}footer p span{white-space:nowrap}}
 @media(min-width:1100px) and (max-width:1239px){footer p{font-size:11.5px}}
+.aba br{display:none}@media(min-width:1080px){.aba br{display:inline}}
+/* padrão de títulos, 29/12/2026 12h48 */
+main>section:not(#instituicoes) h2{font-size:clamp(30px,4.2vw,37px)}
+@media(min-width:1000px){main>section:not(#instituicoes) h2{font-size:min(37px,3.3vw)}#quem-somos h2{width:max-content;margin-left:50%;transform:translateX(-50%);white-space:nowrap}#atuacao h2,#metodo h2,#instrumentos h2{white-space:nowrap}#como-pensamos h2 .ser{display:block}}
+#metodo .passo,#metodo .autonomia{background:var(--claro)}
+#instrumentos .aviso{margin-top:16px}#instrumentos .ins{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){#instrumentos .ins{grid-template-columns:1fr}}
+/* rolagem suave e entradas leves */
+html.lenis{height:auto;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:no-preference){
+.entra{opacity:0}
+.entra.ja{opacity:1;animation:sobe-suave .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+.espera .hero .wrap>*{opacity:0}
+.comeca .hero .wrap>*{animation:sobe-suave .9s cubic-bezier(.2,.7,.2,1) backwards}.comeca .hero .foto{animation-delay:.12s}
+details[open]>p{animation:desce .4s cubic-bezier(.2,.7,.2,1)}}
+@keyframes sobe-suave{from{opacity:0;translate:0 22px}}
+@keyframes desce{from{opacity:0;translate:0 -8px}}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('espera')</script>
 </head>
 <body>
 
@@ -324,7 +288,7 @@ footer p span{display:block}
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="img/logo-branco.png" alt=""><span><b>ATHOS One</b><small>Arquitetura Patrimonial</small></span></a>
     <nav aria-label="Seções">
-      <a href="#atuacao">Atuação</a><a href="#simuladores">Simuladores</a><a href="#metodo">Método</a><a href="#idealizador">Idealizador</a><a href="#duvidas">Dúvidas</a>
+      <a href="#atuacao">Atuação</a><a href="#metodo">Método</a><a href="#idealizador">Idealizador</a><a href="#duvidas">Dúvidas</a>
       <a class="btn p" href="#contato">Agendar diagnóstico</a>
     </nav>
   </div>
@@ -339,7 +303,6 @@ footer p span{display:block}
       <h1>Quem constrói com o próprio trabalho <span class="ser">precisa de uma estrutura.</span></h1>
       <div class="acoes">
         <a class="btn p" href="#contato">Agendar diagnóstico gratuito</a>
-        <a class="btn g" href="#simuladores">Fazer uma simulação</a>
       </div>
       <div class="pil"><span>Proteção</span><span>Crescimento</span><span>Continuidade</span></div>
     </div>
@@ -379,18 +342,9 @@ footer p span{display:block}
       <p class="lead">A ATHOS One não começa por um produto. Começa por um diagnóstico financeiro e patrimonial: renda, patrimônio, família, empresa, objetivos e riscos. Só depois escolhemos, com você, os instrumentos que fazem sentido para a sua realidade.</p>
     </div>
     <div class="lista">
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i><div><h3>Diagnóstico antes da solução</h3><p>Escuta ativa e estudo técnico da sua situação, com números e fontes conferidas.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i><div><h3>Entendemos a sua realidade</h3><p>Escuta ativa e estudo técnico da sua situação, com números e fontes conferidas.</p></div></div>
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><div><h3>Você decide com clareza</h3><p>O plano mostra o quê, quanto e por quê. Se preferir contratar um instrumento por conta própria, você pode: o planejamento continua seu.</p></div></div>
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></i><div><h3>Acompanhamento contínuo</h3><p>Revisamos a estrutura quando a vida muda: filhos, sociedade, mudança de renda, aposentadoria.</p></div></div>
-    </div>
-    <div class="pil4">
-      <h3>Uma visão completa do seu patrimônio.</h3>
-      <div class="pil4g">
-        <div><b>Proteção</b><p>Proteção de renda, patrimônio, saúde e capacidade de geração de recursos.</p></div>
-        <div><b>Crescimento</b><p>Construção patrimonial, investimentos e planejamento financeiro.</p></div>
-        <div><b>Preservação</b><p>Estratégias para conservar o patrimônio e reduzir riscos financeiros e patrimoniais.</p></div>
-        <div><b>Sucessão</b><p>Planejamento para transferência patrimonial e continuidade familiar e empresarial.</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -426,131 +380,14 @@ footer p span{display:block}
   </div>
 </section>
 
-<!-- NÚMEROS -->
-<section class="band" id="cenario">
-  <div class="wrap">
-    <span class="lab">O cenário</span>
-    <h2>O maior risco é não ter um planejamento.</h2>
-    <p class="lead">Dados públicos que ajudam a entender por que planejar. Atualizados em dezembro de 2026.</p>
-    <div class="nums">
-      <div><b>4,12 mi</b><p>afastamentos temporários concedidos pelo INSS em 2025, cerca de 17% a mais que em 2024</p><small>Fonte: INSS, dados de 2025</small></div>
-      <div><b>R$ 8.475,55</b><p>teto dos benefícios do INSS em 2026, mesmo para quem ganha muito mais</p><small>Fonte: INSS, 2026</small></div>
-      <div><b>76,6 anos</b><p>expectativa de vida ao nascer no Brasil, com o tempo de aposentadoria cada vez mais longo</p><small>Fonte: IBGE, Tábua de Mortalidade 2024</small></div>
-      <div><b>até 8%</b><p>de ITCMD sobre a herança, mais honorários e custas que variam conforme o estado, o patrimônio e o tipo de inventário</p><small>Fonte: EC 132/2023 e Resolução do Senado nº 9/1992</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- GESTÃO DE RISCOS: checklist -->
-<section class="band navy" id="riscos">
-  <div class="wrap">
-    <span class="lab">Mapa rápido de riscos</span>
-    <h2>Quantas dessas respostas você já tem?</h2>
-    <p class="lead">Marque o que já está resolvido. Leva menos de um minuto e nada sai deste aparelho.</p>
-    <div class="chk">
-      <div class="itens" id="itens"></div>
-      <div class="anel">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/><circle id="arco" cx="100" cy="100" r="84" fill="none" stroke="#38B6FF" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset .4s"/><text id="anelN" x="100" y="108" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial" font-weight="700" font-size="44">0/6</text><text x="100" y="134" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Titillium Web,Arial" font-size="14">pontos resolvidos</text></svg>
-        <p id="anelM"></p>
-        <div class="acoes" style="justify-content:center"><a class="btn p" href="#contato">Revisar os pontos em aberto</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SIMULADORES -->
-<section class="band sim" id="simuladores">
-  <div class="wrap">
-    <span class="lab">Simuladores</span>
-    <h2>Arraste e veja o tamanho do risco.</h2>
-    <p class="lead">Projeções simples para começar a conversa. O estudo completo é feito no diagnóstico, com os seus números reais.</p>
-    <div class="abas" role="tablist" id="abasSim"></div>
-
-    <!-- 1. renda -->
-    <div class="simbox" id="s-renda" role="tabpanel">
-      <div class="ctr">
-        <h3>Renda em risco</h3>
-        <p>E se você ficasse afastado do trabalho por doença ou acidente?</p>
-        <div class="campo"><label for="rRenda">Renda mensal <output id="oRenda"></output></label><input type="range" id="rRenda" min="3000" max="60000" step="500" value="15000"></div>
-        <div class="campo"><label for="rGasto">Custo de vida mensal <output id="oGasto"></output></label><input type="range" id="rGasto" min="2000" max="50000" step="500" value="11000"></div>
-        <div class="campo"><label for="rDias">Dias afastado <output id="oDias"></output></label><input type="range" id="rDias" min="15" max="365" step="5" value="90"></div>
-        <div class="campo"><label for="rRes">Reserva guardada <output id="oRes"></output></label><input type="range" id="rRes" min="0" max="300000" step="5000" value="25000"></div>
-      </div>
-      <div class="res">
-        <div class="big" id="bRenda"></div>
-        <div class="barras" id="brRenda"></div>
-        <p class="msg" id="mRenda"></p>
-        <p class="nota"><b>Premissas (referência: 2026).</b> Estimativa ilustrativa. Considera benefício do INSS de até 91% da renda, limitado ao teto de R$ 8.475,55, e o primeiro mês sem benefício. O direito e o valor do benefício público dependem da categoria do segurado, da carência e das regras vigentes, e o INSS usa a média das contribuições desde 1994. O seguro de renda é uma proteção privada, contratada à parte. Não substitui a análise individual.</p>
-      </div>
-    </div>
-
-    <!-- 2. aposentadoria -->
-    <div class="simbox" id="s-apos" role="tabpanel" hidden>
-      <div class="ctr">
-        <h3>Aposentadoria</h3>
-        <p>Quanto falta entre o INSS e a renda que você quer ter?</p>
-        <div class="campo"><label for="aIdade">Sua idade hoje <output id="oIdade"></output></label><input type="range" id="aIdade" min="22" max="60" step="1" value="35"></div>
-        <div class="campo"><label for="aApos">Idade para se aposentar <output id="oApos"></output></label><input type="range" id="aApos" min="50" max="75" step="1" value="62"></div>
-        <div class="campo"><label for="aRenda">Renda desejada por mês <output id="oARenda"></output></label><input type="range" id="aRenda" min="3000" max="60000" step="500" value="15000"></div>
-        <div class="campo"><label for="aInss">Aposentadoria esperada do INSS <output id="oInss"></output></label><input type="range" id="aInss" min="0" max="8475" step="25" value="4200"></div>
-        <div class="campo"><label for="aJa">Já guardado para isso <output id="oJa"></output></label><input type="range" id="aJa" min="0" max="2000000" step="10000" value="50000"></div>
-      </div>
-      <div class="res">
-        <div class="big" id="bApos"></div>
-        <svg class="graf" id="gApos" role="img" aria-label="Projeção do patrimônio acumulado até a aposentadoria"></svg>
-        <p class="msg" id="mApos"></p>
-        <p class="nota"><b>Premissas (referência: dezembro de 2026).</b> Estimativa ilustrativa. Hipótese de taxa real de 4% ao ano (acima da inflação), renda complementar por 25 anos e valores de hoje. Não considera impostos, taxas nem variações de mercado. Não é promessa de rentabilidade e não substitui a análise individual.</p>
-      </div>
-    </div>
-
-    <!-- 3. sucessão -->
-    <div class="simbox" id="s-suc" role="tabpanel" hidden>
-      <div class="ctr">
-        <h3>Custo do inventário</h3>
-        <p>Quanto a família precisaria ter em dinheiro para transferir o patrimônio?</p>
-        <div class="campo"><label for="sPat">Patrimônio total <output id="oPat"></output></label><input type="range" id="sPat" min="200000" max="10000000" step="50000" value="700000"></div>
-        <div class="campo"><label>Alíquota do ITCMD no seu estado</label><div class="chips" id="sAliq"></div></div>
-      </div>
-      <div class="res">
-        <div class="big" id="bSuc"></div>
-        <div class="pilha" id="pSuc" aria-hidden="true"></div>
-        <div class="leg" id="lSuc"></div>
-        <p class="msg" id="mSuc"></p>
-        <p class="nota"><b>Premissas (referência: 2026).</b> Resultado estimativo, não é regra geral. Os custos variam conforme o estado, o patrimônio, os tributos, a modalidade (judicial ou em cartório), a existência de litígio e os honorários. Referências usadas: ITCMD escolhido acima, honorários a partir de 6% (tabela da OAB, a conferir com a OAB-PB), custas e emolumentos em torno de 2% e custos pós-inventário em torno de 1%. Não substitui a análise individual.</p>
-      </div>
-    </div>
-
-    <!-- 4. IR -->
-    <div class="simbox" id="s-ir" role="tabpanel" hidden>
-      <div class="ctr">
-        <h3>Dedução no imposto de renda</h3>
-        <p>Para quem faz a declaração completa e contribui para o INSS.</p>
-        <div class="campo"><label for="iRenda">Renda bruta tributável no ano <output id="oIRenda"></output></label><input type="range" id="iRenda" min="60000" max="1500000" step="10000" value="240000"></div>
-        <div class="campo"><label for="iUso">Quanto você já deduz com previdência <output id="oIUso"></output></label><input type="range" id="iUso" min="0" max="12" step="1" value="0"></div>
-      </div>
-      <div class="res">
-        <div class="big" id="bIr"></div>
-        <div class="barras" id="brIr"></div>
-        <p class="msg" id="mIr"></p>
-        <p class="nota"><b>Premissas (referência: 2026).</b> Estimativa ilustrativa. Só o PGBL dá direito à dedução (VGBL e seguro de vida não), até 12% da renda bruta tributável, na declaração completa e para quem contribui para a previdência oficial. É diferimento, não isenção: o imposto é pago no resgate ou no recebimento da renda, conforme a tabela escolhida. Confirme sempre com o seu contador.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- MÉTODO -->
-<section class="band light" id="metodo">
+<section class="band" id="metodo">
   <div class="wrap">
     <span class="lab">Como atuamos</span>
     <h2>Um método para proteger, construir e preservar.</h2>
     <p class="lead">Planejamento e proteção ao longo de toda a vida financeira, em cinco etapas.</p>
     <div class="passos" id="passos"></div>
-        <div class="reun">
-      <div><b>Primeira reunião · Conversa inicial</b><p>Ouvimos você para compreender a sua realidade, as suas necessidades e os seus objetivos, e apresentamos a nossa metodologia de trabalho.</p></div>
-      <div class="meio"><span class="ser">Estudo técnico<br>e diagnóstico</span>entre as reuniões</div>
-      <div><b>Segunda reunião · Planejamento</b><p>Entregamos o plano com as soluções justificadas para a sua realidade, e você decide os próximos passos.</p></div>
-    </div>
-    <p class="autonomia">Você tem liberdade para decidir como implementar as estratégias apresentadas. Nosso papel é oferecer clareza, fundamentação técnica e acesso às soluções adequadas, respeitando as suas decisões.</p>
+        <p class="autonomia">Você tem liberdade para decidir como implementar as estratégias apresentadas. Nosso papel é oferecer clareza, fundamentação técnica e acesso às soluções adequadas, respeitando as suas decisões.</p>
   </div>
 </section>
 
@@ -559,16 +396,16 @@ footer p span{display:block}
   <div class="wrap">
     <span class="lab">Soluções</span>
     <h2>Soluções que dão forma ao planejamento.</h2>
-    <p class="lead">O planejamento integra estratégia, gestão de riscos e instrumentos em uma única arquitetura patrimonial.</p>
-    <div class="ferr"><span class="lab">Ferramentas</span><ul><li>ATHOS Strategic Mapping</li><li>Diagnóstico 360°</li><li>Mapa de riscos</li><li>Raio-X do INSS</li><li>Raio-X Tributário</li><li>Comparador de ativos</li><li>Teste de longevidade</li></ul></div>
-    <p class="aviso">Primeiro o diagnóstico, depois a solução. Indicamos o instrumento, o motivo e o valor. Cuidamos da contratação e do acompanhamento.</p>
+    <p class="lead">O planejamento integra estratégias, ferramentas e instrumentos em uma única Arquitetura Patrimonial.</p>
+    <div class="ferr"><span class="lab">Estratégias</span><ul><li>Gestão de riscos</li><li>Proteção patrimonial</li><li>Eficiência tributária</li><li>Liquidez</li></ul></div>
+    <div class="ferr"><span class="lab">Ferramentas</span><ul><li>ATHOS Strategic Mapping</li><li>ATHOS Strategic Focus</li><li>Diagnóstico 360°</li><li>Raio-X do INSS</li><li>Raio-X Tributário</li><li>Teste de longevidade</li></ul></div>
     <span class="lab ins-lab">Instrumentos</span>
     <div class="ins">
       <article><h3>Proteger</h3><span class="sub">Renda &amp; Saúde</span><ul><li>Seguro de vida</li><li>Seguro de renda profissional</li><li>Responsabilidade civil profissional</li><li>Planos de saúde</li><li>Planos odontológicos</li></ul></article>
-      <article><h3>Construir</h3><span class="sub">Futuro &amp; Aposentadoria</span><ul><li>Consórcios</li><li>Créditos e financiamentos</li><li>Soluções bancárias</li><li>Investimentos</li><li>Previdência privada (PGBL e VGBL)</li></ul></article>
-      <article><h3>Preservar</h3><span class="sub">Patrimônio &amp; Empresa</span><ul><li>Gestão de riscos</li><li>Estratégias de liquidez</li><li>Proteção patrimonial</li><li>Eficiência tributária</li></ul></article>
-      <article><h3>Dar continuidade</h3><span class="sub">Família &amp; Legado</span><ul><li>Seguros para sucessão</li><li>Previdência privada (PGBL e VGBL)</li><li>Holding e estruturação patrimonial</li></ul></article>
+      <article><h3>Construir</h3><span class="sub">Futuro &amp; Aposentadoria</span><ul><li>Consórcios</li><li>Previdência privada (PGBL e VGBL)</li><li>Investimentos</li><li>Créditos e financiamentos</li><li>Soluções bancárias</li></ul></article>
+      <article><h3>Dar continuidade</h3><span class="sub">Família &amp; Empresa</span><ul><li>Seguros para sucessão</li><li>Seguro para sócios</li><li>Previdência privada (PGBL e VGBL)</li><li>Holding e estruturação patrimonial</li></ul></article>
     </div>
+    <p class="aviso">Primeiro o diagnóstico, depois a solução. Indicamos o instrumento, o motivo e o valor. Cuidamos da contratação e do acompanhamento.</p>
   </div>
 </section>
 
@@ -631,13 +468,11 @@ footer p span{display:block}
     </div>
     <div id="faq">
       <details><summary>O que é a ATHOS One?</summary><p>A ATHOS One | Arquitetura Patrimonial é um escritório de Planejamento Financeiro e Corretora registrada na SUSEP. Integramos estratégia, conhecimento técnico e soluções de mercado para proteger, construir, preservar e dar continuidade ao patrimônio de famílias e empresas. Nossa atuação reúne Planejamento Financeiro, Previdenciário e Sucessório, Gestão de Riscos e soluções financeiras e patrimoniais, sempre considerando a realidade, os objetivos e o momento de cada cliente.</p></details>
-      <details><summary>Quais serviços e soluções a ATHOS One oferece?</summary><p>Atuamos com Planejamento Financeiro, Previdenciário e Sucessório, Gestão de Riscos e soluções como seguros de vida, proteção de renda, previdência privada, investimentos, planos de saúde, consórcios, soluções financeiras, crédito, financiamento e eficiência tributária. Cada solução é avaliada de acordo com a realidade e os objetivos de cada cliente.</p></details>
       <details><summary>A ATHOS One também realiza planejamento sucessório e empresarial?</summary><p>Sim. Atuamos na avaliação e estruturação de estratégias voltadas à proteção e à continuidade dos patrimônios familiares e empresariais. Consideramos diferentes instrumentos, como seguros de vida, previdência privada, doações, testamentos e estruturas societárias, conforme as características de cada situação. Quando necessário, trabalhamos em conjunto com advogados e contadores para que os aspectos jurídicos, tributários e societários sejam conduzidos pelos profissionais habilitados.</p></details>
       <details><summary>Quem pode contratar os serviços da ATHOS One?</summary><p>Atendemos famílias, empresários, profissionais liberais e empresas que desejam tomar decisões financeiras mais conscientes e estruturar estratégias para proteger, construir e preservar o seu patrimônio. Não é necessário possuir um patrimônio elevado para começar. O planejamento pode ser importante em diferentes fases da vida, desde o início da trajetória profissional e a construção patrimonial até a organização e preservação de um patrimônio já constituído.</p></details>
       <details><summary>O atendimento da ATHOS One é realizado somente em João Pessoa?</summary><p>Não. Embora a nossa sede esteja em João Pessoa-PB, atendemos clientes de diferentes regiões do Brasil, com reuniões e acompanhamento realizados também de forma on-line.</p></details>
-      <details><summary>Como funciona o planejamento financeiro da ATHOS One?</summary><p>Nosso trabalho começa com uma conversa para ouvir você e compreender a sua realidade, as suas necessidades e os seus objetivos. Em seguida, realizamos um mapeamento das informações relevantes e um diagnóstico, analisamos riscos e oportunidades e desenvolvemos um estudo personalizado. Depois, apresentamos as estratégias e soluções consideradas adequadas. A decisão sobre a implementação é sempre do cliente. Quando contratado, o trabalho também pode incluir acompanhamento e revisão ao longo do tempo.</p></details>
+      <details><summary>Como funciona o planejamento e como começar?</summary><p>O primeiro passo é agendar uma conversa, para compreendermos a sua realidade, as suas necessidades e os seus objetivos. Depois, fazemos o diagnóstico e um estudo personalizado e apresentamos as estratégias e soluções adequadas. A decisão sobre a implementação é sempre sua. Quando contratado, o trabalho também pode incluir acompanhamento e revisão ao longo do tempo.</p></details>
       <details><summary>Preciso contratar os produtos oferecidos pela ATHOS One para receber o planejamento?</summary><p>Não. O planejamento tem como objetivo analisar a sua realidade e apresentar estratégias fundamentadas. Você tem liberdade para decidir como e onde implementar as soluções propostas. Quando desejar, também podemos auxiliar na contratação e no acompanhamento dos instrumentos adequados, respeitando as condições e o escopo do serviço contratado.</p></details>
-      <details><summary>Como posso começar um planejamento com a ATHOS One?</summary><p>O primeiro passo é agendar uma conversa conosco. Nesse encontro inicial, buscamos ouvir você, compreender a sua realidade, conhecer as suas necessidades e os seus objetivos e realizar um primeiro mapeamento dos pontos que merecem atenção. Também apresentamos a nossa metodologia de trabalho e explicamos como podemos contribuir. A partir dessa conversa, podemos avançar para um diagnóstico mais aprofundado, seguido de uma análise técnica e da elaboração de estratégias personalizadas. Cada realidade tem características próprias. Por isso, acreditamos que um bom planejamento começa com uma compreensão cuidadosa de cada situação.</p></details>
       <details><summary>O diagnóstico tem custo?</summary><p>O diagnóstico inicial é gratuito e sem compromisso de contratação.</p></details>
     </div>
   </div>
@@ -661,7 +496,7 @@ footer p span{display:block}
 <footer id="rodape">
   <div class="wrap">
     <div class="fmarca"><b>ATHOS One</b><span>Arquitetura Patrimonial</span><small>Proteção • Crescimento • Continuidade</small></div>
-    <p><span>Athos Corretora LTDA · CNPJ 63.097.856/0001-47 · Registro SUSEP 252174052 · João Pessoa-PB.</span><span>Conteúdo informativo. As simulações são ilustrativas, sem promessa de rentabilidade nem de economia tributária, e não substituem o diagnóstico individual.</span><span>Tratamos os seus dados conforme a LGPD (Lei 13.709/2018). <a href="privacidade.html">Política de Privacidade</a> · <a href="#" id="abrirCookies">Preferências de cookies</a></span></p>
+    <p><span>Athos Corretora LTDA · CNPJ 63.097.856/0001-47 · Registro SUSEP 252174052 · João Pessoa-PB.</span><span>Conteúdo informativo, sem promessa de rentabilidade nem de economia tributária. Não substitui o diagnóstico individual.</span><span>Tratamos os seus dados conforme a LGPD (Lei 13.709/2018). <a href="privacidade.html">Política de Privacidade</a> · <a href="#" id="abrirCookies">Preferências de cookies</a></span></p>
   </div>
 </footer>
 
@@ -681,7 +516,7 @@ const AREAS=[
  {t:'Planejamento Sucessório',h:'Legado organizado, sem custo escondido para a família.',p:'Planejamos a transferência do patrimônio com liquidez para impostos e custos, menos conflito e continuidade para a família e para a empresa. Os aspectos jurídicos e tributários são conduzidos com advogados e contadores.',l:['Estimativa de custos de inventário e ITCMD','Liquidez para que a família não precise vender bens às pressas','Continuidade da empresa e acordo entre sócios'],i:['Seguros para sucessão','Previdência (VGBL e PGBL)','Holding','Estruturação patrimonial'],d:'até 8%',dp:'é a alíquota máxima de ITCMD, que passa a ser progressiva em todos os estados com a reforma tributária.',ds:'EC 132/2023'},
 ];
 const abasA=$('abasArea'),painA=$('painelArea');
-abasA.innerHTML=AREAS.map((a,k)=>`<button class="aba" role="tab" id="ta${k}" aria-selected="${k==0}" data-k="${k}">${a.t}</button>`).join('');
+abasA.innerHTML=AREAS.map((a,k)=>`<button class="aba" role="tab" id="ta${k}" aria-selected="${k==0}" data-k="${k}">${a.t.replace('Planejamento ','Planejamento <br>')}</button>`).join('');
 function area(k){
   const a=AREAS[k];
   abasA.querySelectorAll('.aba').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));
@@ -711,109 +546,6 @@ function perfil(t){
 $('pFam').onclick=()=>perfil('fam');$('pLib').onclick=()=>perfil('lib');$('pEmp').onclick=()=>perfil('emp');
 perfil('lib');
 
-/* SIMULADORES: abas */
-const SIMS=[['s-renda','Renda em risco'],['s-ir','Imposto de renda'],['s-apos','Aposentadoria'],['s-suc','Sucessão']];
-const abasS=$('abasSim');
-abasS.innerHTML=SIMS.map((s,k)=>`<button class="aba" role="tab" aria-selected="${k==0}" data-k="${k}">${s[1]}</button>`).join('');
-abasS.addEventListener('click',e=>{const b=e.target.closest('.aba');if(!b)return;const k=+b.dataset.k;
-  abasS.querySelectorAll('.aba').forEach(x=>x.setAttribute('aria-selected',x===b));
-  SIMS.forEach((s,i)=>$(s[0]).hidden=i!==k);if(SIMS[k][0]=='s-apos')apos();});
-
-const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
-const bar=(lab,val,w,cls='')=>`<div class="barra ${cls}"><span>${lab}<b>${val}</b></span><i><em style="width:${Math.max(0,Math.min(100,w))}%"></em></i></div>`;
-
-/* 1. renda */
-function renda(){
-  const R=+$('rRenda').value,G=+$('rGasto').value,D=+$('rDias').value,S=+$('rRes').value;
-  $('oRenda').textContent=brl(R);$('oGasto').textContent=brl(G);$('oDias').textContent=D+' dias';$('oRes').textContent=brl(S);
-  const m=D/30,B=Math.min(R,TETO)*.91,falta=Math.max(0,G-B);
-  const perde=R*m, precisa=G*Math.min(m,1)+falta*Math.max(0,m-1);
-  const cobre=precisa>0?Math.min(D,Math.floor(S/precisa*D)):D;
-  const mx=Math.max(perde,precisa,S,1);
-  $('bRenda').innerHTML=`${brl(perde)}<small>de renda que deixa de entrar em ${D} dias de afastamento</small>`;
-  $('brRenda').innerHTML=bar('Renda que deixa de entrar',brl(perde),perde/mx*100,'w')+bar('O que falta para pagar as contas',brl(precisa),precisa/mx*100,'v')+bar('Sua reserva',brl(S),S/mx*100);
-  $('mRenda').innerHTML=S>=precisa?`Sua reserva cobre o período, mas seria consumida em <b>${pct(precisa/Math.max(S,1)*100)}</b>. Uma invalidez ou doença longa dura bem mais do que isso.`:`Sua reserva cobre cerca de <b>${cobre} dias</b>. Depois disso, a família depende de dívidas ou da venda de bens. A proteção de renda cobre essa diferença.`;
-}
-['rRenda','rGasto','rDias','rRes'].forEach(id=>$(id).addEventListener('input',e=>{fill(e.target);renda()}));
-
-/* 2. aposentadoria */
-const iM=Math.pow(1.04,1/12)-1;
-function apos(){
-  let I=+$('aIdade').value,A=+$('aApos').value;
-  if(A<=I){A=I+1;$('aApos').value=A}
-  const Rd=+$('aRenda').value,In=+$('aInss').value,J=+$('aJa').value;
-  $('oIdade').textContent=I+' anos';$('oApos').textContent=A+' anos';$('oARenda').textContent=brl(Rd);$('oInss').textContent=brl(In);$('oJa').textContent=brl(J);
-  const n=(A-I)*12,gap=Math.max(0,Rd-In);
-  const alvo=gap*(1-Math.pow(1+iM,-300))/iM;
-  const fv=J*Math.pow(1+iM,n);
-  const pmt=Math.max(0,(alvo-fv)*iM/(Math.pow(1+iM,n)-1));
-  const n5=Math.max(12,n-60),pmt5=Math.max(0,(alvo-J*Math.pow(1+iM,n5))*iM/(Math.pow(1+iM,n5)-1));
-  $('bApos').innerHTML=gap>0?`${brl(pmt)}<small>por mês até os ${A} anos para complementar ${brl(gap)} mensais ao INSS</small>`:`R$ 0<small>o INSS esperado já cobre a renda desejada</small>`;
-  $('mApos').innerHTML=gap>0?`Meta de patrimônio aos ${A} anos: <b>${brl(alvo)}</b>. Se você começar daqui a 5 anos, o aporte sobe para <b>${brl(pmt5)}</b> por mês.`:'Ainda assim, vale conferir as regras de cálculo: o INSS usa a média de todas as contribuições.';
-  draw(n,J,pmt,alvo);
-  fill($('aApos'));
-}
-function draw(n,J,pmt,alvo){
-  const s=$('gApos'),W=s.clientWidth||520,H=190,p=8;
-  const pts=[];let v=J;for(let k=0;k<=n;k++){if(k%6==0||k==n)pts.push([k,v]);v=v*(1+iM)+pmt}
-  const mx=Math.max(alvo,v,1)*1.08;
-  const x=k=>p+(W-2*p)*k/Math.max(n,1),y=val=>H-24-(H-40)*val/mx;
-  const line=pts.map((q,k)=>(k?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ');
-  const yA=y(alvo);
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  s.innerHTML=`<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38B6FF" stop-opacity=".35"/><stop offset="1" stop-color="#38B6FF" stop-opacity="0"/></linearGradient></defs>
-  <line x1="${p}" x2="${W-p}" y1="${yA}" y2="${yA}" stroke="rgba(255,255,255,.45)" stroke-dasharray="5 6"/>
-  <text x="${W-p}" y="${yA-8}" text-anchor="end" fill="rgba(255,255,255,.75)" font-size="13" font-family="Titillium Web,Arial">Meta ${brl(alvo)}</text>
-  <path d="${line} L${x(n)} ${H-24} L${x(0)} ${H-24} Z" fill="url(#gA)"/>
-  <path d="${line}" fill="none" stroke="#38B6FF" stroke-width="2.5"/>
-  <text x="${p}" y="${H-6}" fill="rgba(255,255,255,.55)" font-size="13" font-family="Titillium Web,Arial">Hoje</text>
-  <text x="${W-p}" y="${H-6}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="13" font-family="Titillium Web,Arial">Aposentadoria</text>`;
-}
-['aIdade','aApos','aRenda','aInss','aJa'].forEach(id=>$(id).addEventListener('input',e=>{fill(e.target);apos()}));
-const ro=new ResizeObserver(()=>{if(!$('s-apos').hidden)apos()});ro.observe($('gApos'));
-
-/* 3. sucessão */
-let aliq=6;
-$('sAliq').innerHTML=[2,4,6,8].map(a=>`<button type="button" data-a="${a}" aria-pressed="${a==aliq}">${a}%</button>`).join('');
-$('sAliq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aliq=+b.dataset.a;$('sAliq').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));suc()});
-function suc(){
-  const P=+$('sPat').value;$('oPat').textContent=brl(P);
-  const it=[['ITCMD',aliq,'#38B6FF'],['Honorários',6,'#0456C6'],['Custas e emolumentos',2,'#FFFFFF'],['Pós-inventário',1,'#6B7280']];
-  const tot=it.reduce((s,x)=>s+x[1],0);
-  $('bSuc').innerHTML=`${brl(P*tot/100)}<small>cerca de ${tot}% do patrimônio, em dinheiro, durante o inventário</small>`;
-  $('pSuc').innerHTML=it.map(x=>`<i style="width:${x[1]/tot*100}%;background:${x[2]}"></i>`).join('');
-  $('lSuc').innerHTML=it.map(x=>`<div style="--c:${x[2]}"><span>${x[0]}</span><b>${brl(P*x[1]/100)}</b></div>`).join('');
-  $('mSuc').innerHTML=`O processo pode levar meses ou anos, e os bens ficam travados até a partilha. Planejar a <b>liquidez</b> evita que a família venda patrimônio às pressas.`;
-}
-$('sPat').addEventListener('input',e=>{fill(e.target);suc()});
-
-/* 4. IR */
-function ir(){
-  const R=+$('iRenda').value,U=+$('iUso').value;
-  $('oIRenda').textContent=brl(R);$('oIUso').textContent=U+'% da renda';
-  const lim=R*.12,usa=R*U/100,livre=Math.max(0,lim-usa),dif=livre*.275;
-  $('bIr').innerHTML=`${brl(livre)}<small>ainda podem sair da base de cálculo do imposto neste ano</small>`;
-  $('brIr').innerHTML=bar('Limite de dedução (12%)',brl(lim),100,'w')+bar('Você já usa',brl(usa),usa/Math.max(lim,1)*100,'v')+bar('Imposto diferido estimado (até 27,5%)',brl(dif),dif/Math.max(lim,1)*100);
-  $('mIr').innerHTML=livre>0?`Com contribuições ao PGBL, até <b>${brl(dif)}</b> de imposto podem deixar de ser pagos agora e passam a ser tratados no resgate, conforme a tabela escolhida.`:'Você já usa todo o limite. Vale revisar a tabela de tributação e o plano de resgate.';
-}
-['iRenda','iUso'].forEach(id=>$(id).addEventListener('input',e=>{fill(e.target);ir()}));
-
-document.querySelectorAll('input[type=range]').forEach(fill);
-renda();apos();suc();ir();
-
-/* CHECKLIST */
-const IT=['Sei quanto tempo a família mantém o padrão de vida se eu parar de trabalhar','Tenho reserva para pelo menos 6 meses de custo de vida','Sei qual será a minha aposentadoria pelo INSS e quanto falta','Tenho proteção de renda em caso de afastamento ou invalidez','Sei quanto custaria o inventário do meu patrimônio hoje','Minha empresa e meus sócios têm um plano de continuidade'];
-const itens=$('itens');
-itens.innerHTML=IT.map((t,k)=>`<button type="button" class="item" aria-pressed="false" data-k="${k}"><i>✓</i>${t}</button>`).join('');
-function anel(){
-  const n=itens.querySelectorAll('[aria-pressed=true]').length;
-  $('arco').style.strokeDashoffset=527.8*(1-n/6);
-  $('anelN').textContent=n+'/6';
-  $('anelM').textContent=n==6?'Ótima base. O próximo passo é revisar se cada resposta ainda vale para o seu momento.':n>=3?`Bom começo. Faltam ${6-n} pontos para a sua estrutura ficar completa.`:'Esses pontos em aberto são exatamente o que o diagnóstico organiza.';
-}
-itens.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');anel()});
-anel();
-
 /* MÉTODO */
 const PS=[['Conversa inicial','Ouvimos você para compreender a sua realidade, as suas necessidades e os seus objetivos, e apresentamos a nossa metodologia de trabalho.','Primeira reunião'],['Diagnóstico','Mapeamos as informações relevantes e identificamos riscos, necessidades e oportunidades.','Primeira reunião'],['Estudo técnico','Analisamos os dados e estruturamos estratégias compatíveis com a realidade identificada.','Entre as reuniões'],['Apresentação do planejamento','Explicamos as conclusões, as alternativas e os instrumentos possíveis.','Segunda reunião'],['Implementação e acompanhamento','Você decide como implementar. A ATHOS One pode apoiar a contratação e acompanhar as revisões, conforme o escopo acordado.','Sempre']];
 const ps=$('passos');
@@ -836,6 +568,21 @@ const v=localStorage.getItem(K);if(v==='s')ga();else if(!v)ck.hidden=false;
 document.getElementById('ckS').onclick=()=>{localStorage.setItem(K,'s');ck.hidden=true;ga()};
 document.getElementById('ckN').onclick=()=>{localStorage.setItem(K,'n');ck.hidden=true};
 document.getElementById('abrirCookies').onclick=e=>{e.preventDefault();localStorage.removeItem(K);ck.hidden=false};}
+</script>
+<script>/* Lenis, licença MIT, darkroom.engineering */
+function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(i){if(!this.isRunning)return;let e=!1;if(this.duration&&this.easing){this.currentTime+=i;const s=t(0,this.currentTime/this.duration,1);e=s>=1;const o=e?1:this.easing(s);this.value=this.from+(this.to-this.from)*o}else this.lerp?(this.value=function(t,i,e,s){return function(t,i,e){return(1-e)*t+e*i}(t,i,1-Math.exp(-e*s))}(this.value,this.to,60*this.lerp,i),Math.round(this.value)===this.to&&(this.value=this.to,e=!0)):(this.value=this.to,e=!0);e&&this.stop(),this.onUpdate?.(this.value,e)}stop(){this.isRunning=!1}fromTo(t,i,{lerp:e,duration:s,easing:o,onStart:n,onUpdate:r}){this.from=this.value=t,this.to=i,this.lerp=e,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,n?.(),this.onUpdate=r}};var e=class{constructor(t,i,{autoResize:e=!0,debounce:s=250}={}){this.wrapper=t,this.content=i,e&&(this.debouncedResize=function(t,i){let e;return function(...s){let o=this;clearTimeout(e),e=setTimeout((()=>{e=void 0,t.apply(o,s)}),i)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},s=class{events={};emit(t,...i){let e=this.events[t]||[];for(let t=0,s=e.length;t<s;t++)e[t]?.(...i)}on(t,i){return this.events[t]?.push(i)||(this.events[t]=[i]),()=>{this.events[t]=this.events[t]?.filter((t=>i!==t))}}off(t,i){this.events[t]=this.events[t]?.filter((t=>i!==t))}destroy(){this.events={}}},o=100/6,n={passive:!1},r=class{constructor(t,i={wheelMultiplier:1,touchMultiplier:1}){this.element=t,this.options=i,window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,n),this.element.addEventListener("touchstart",this.onTouchStart,n),this.element.addEventListener("touchmove",this.onTouchMove,n),this.element.addEventListener("touchend",this.onTouchEnd,n)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new s;on(t,i){return this.emitter.on(t,i)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,n),this.element.removeEventListener("touchstart",this.onTouchStart,n),this.element.removeEventListener("touchmove",this.onTouchMove,n),this.element.removeEventListener("touchend",this.onTouchEnd,n)}onTouchStart=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t,s=-(i-this.touchStart.x)*this.options.touchMultiplier,o=-(e-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:i,deltaY:e,deltaMode:s}=t;i*=1===s?o:2===s?this.window.width:1,e*=1===s?o:2===s?this.window.height:1,i*=this.options.wheelMultiplier,e*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:i,deltaY:e,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}},Lenis=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new i;emitter=new s;dimensions;virtualScroll;constructor({wrapper:t=window,content:i=document.documentElement,eventsTarget:s=t,smoothWheel:o=!0,syncTouch:n=!1,syncTouchLerp:l=.075,touchInertiaMultiplier:h=35,duration:a,easing:c=t=>Math.min(1,1.001-Math.pow(2,-10*t)),lerp:p=.1,infinite:d=!1,orientation:u="vertical",gestureOrientation:m="vertical",touchMultiplier:v=1,wheelMultiplier:S=1,autoResize:w=!0,prevent:g,virtualScroll:f,overscroll:y=!0,autoRaf:E=!1,anchors:T=!1,__experimental__naiveDimensions:z=!1}={}){window.lenisVersion="1.1.20",t&&t!==document.documentElement||(t=window),this.options={wrapper:t,content:i,eventsTarget:s,smoothWheel:o,syncTouch:n,syncTouchLerp:l,touchInertiaMultiplier:h,duration:a,easing:c,lerp:p,infinite:d,gestureOrientation:m,orientation:u,touchMultiplier:v,wheelMultiplier:S,autoResize:w,prevent:g,virtualScroll:f,overscroll:y,autoRaf:E,anchors:T,__experimental__naiveDimensions:z},this.dimensions=new e(t,i,{autoResize:w}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.addEventListener("click",this.onClick,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new r(s,{touchMultiplier:v,wheelMultiplier:S}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.removeEventListener("click",this.onClick,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,i){return this.emitter.on(t,i)}off(t,i){return this.emitter.off(t,i)}onScrollEnd=t=>{t instanceof CustomEvent||"smooth"!==this.isScrolling&&!1!==this.isScrolling||t.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent("scrollend",{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};setScroll(t){this.isHorizontal?this.options.wrapper.scrollTo({left:t,behavior:"instant"}):this.options.wrapper.scrollTo({top:t,behavior:"instant"})}onClick=t=>{const i=t.composedPath().find((t=>t instanceof HTMLAnchorElement&&t.getAttribute("href")?.startsWith("#")));if(i){const t=i.getAttribute("href");if(t){const i="object"==typeof this.options.anchors&&this.options.anchors?this.options.anchors:void 0;this.scrollTo(t,i)}}};onPointerDown=t=>{1===t.button&&this.reset()};onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:i,deltaY:e,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:i,deltaY:e,event:s}),s.ctrlKey)return;if(s.lenisStopPropagation)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;const r=0===i&&0===e;if(this.options.syncTouch&&o&&"touchstart"===s.type&&r&&!this.isStopped&&!this.isLocked)return void this.reset();const l="vertical"===this.options.gestureOrientation&&0===e||"horizontal"===this.options.gestureOrientation&&0===i;if(r||l)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>t instanceof HTMLElement&&("function"==typeof a&&a?.(t)||t.hasAttribute?.("data-lenis-prevent")||o&&t.hasAttribute?.("data-lenis-prevent-touch")||n&&t.hasAttribute?.("data-lenis-prevent-wheel")))))return;if(this.isStopped||this.isLocked)return void s.preventDefault();if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",this.animate.stop(),void(s.lenisStopPropagation=!0);let c=e;"both"===this.options.gestureOrientation?c=Math.abs(e)>Math.abs(i)?e:i:"horizontal"===this.options.gestureOrientation&&(c=i),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&(this.animatedScroll>0&&this.animatedScroll<this.limit||0===this.animatedScroll&&e>0||this.animatedScroll===this.limit&&e<0))&&(s.lenisStopPropagation=!0),s.preventDefault();const p=o&&this.options.syncTouch,d=o&&"touchend"===s.type&&Math.abs(c)>5;d&&(c=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+c,{programmatic:!1,...p?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.reset(),this.isStopped=!1)}stop(){this.isStopped||(this.reset(),this.isStopped=!0)}raf=t=>{const i=t-(this.time||t);this.time=t,this.animate.advance(.001*i),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(i,{offset:e=0,immediate:s=!1,lock:o=!1,duration:n=this.options.duration,easing:r=this.options.easing,lerp:l=this.options.lerp,onStart:h,onComplete:a,force:c=!1,programmatic:p=!0,userData:d}={}){if(!this.isStopped&&!this.isLocked||c){if("string"==typeof i&&["top","left","start"].includes(i))i=0;else if("string"==typeof i&&["bottom","right","end"].includes(i))i=this.limit;else{let t;if("string"==typeof i?t=document.querySelector(i):i instanceof HTMLElement&&i?.nodeType&&(t=i),t){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();e-=this.isHorizontal?t.left:t.top}const s=t.getBoundingClientRect();i=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof i){if(i+=e,i=Math.round(i),this.options.infinite?p&&(this.targetScroll=this.animatedScroll=this.scroll):i=t(0,i,this.limit),i===this.targetScroll)return h?.(this),void a?.(this);if(this.userData=d??{},s)return this.animatedScroll=this.targetScroll=i,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),a?.(this),this.userData={},void requestAnimationFrame((()=>{this.dispatchScrollendEvent()}));p||(this.targetScroll=i),this.animate.fromTo(this.animatedScroll,i,{duration:n,easing:r,lerp:l,onStart:()=>{o&&(this.isLocked=!0),this.isScrolling="smooth",h?.(this)},onUpdate:(t,i)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),p&&(this.targetScroll=t),i||this.emit(),i&&(this.reset(),this.emit(),a?.(this),this.userData={},requestAnimationFrame((()=>{this.dispatchScrollendEvent()})),this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){const t=this.options.wrapper;return this.isHorizontal?t.scrollX??t.scrollLeft:t.scrollY??t.scrollTop}get scroll(){return this.options.infinite?(t=this.animatedScroll,i=this.limit,(t%i+i)%i):this.animatedScroll;var t,i}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=Lenis,globalThis.Lenis.prototype=Lenis.prototype;</script>
+<script>
+{
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,raiz=document.documentElement;let lenis=null;
+if(!calmo&&window.Lenis){lenis=new Lenis({lerp:.09});const q=t=>{lenis.raf(t);requestAnimationFrame(q)};requestAnimationFrame(q)}
+if(lenis)document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href');if(h.length<2)return;a.addEventListener('click',e=>{const el=document.querySelector(h);if(!el)return;e.preventDefault();lenis.scrollTo(Math.round(el.getBoundingClientRect().top+scrollY-68),{duration:1.2})})});
+if(raiz.classList.contains('espera')){const f=document.querySelector('.hero img');
+Promise.race([Promise.all([f.decode().catch(()=>{}),document.fonts?document.fonts.ready:0]),new Promise(k=>setTimeout(k,1500))]).then(()=>raiz.classList.replace('espera','comeca'))}
+if(!calmo&&'IntersectionObserver' in window){
+const olho=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>0)return;e.target.classList.add('ja');olho.unobserve(e.target)}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+['.base .wrap>:not(.crencas)','.crencas>div','.postura .wrap>div:first-child','.lista>div','#atuacao .wrap>*','#para-quem .topo,#perfil,#profs','#metodo .wrap>:not(.passos)','#passos>*','#instrumentos .wrap>:not(.ins)','.ins>article','#instituicoes .wrap>*','.and .wrap>*','.faq .wrap>div:first-child','.faq details','.fim .wrap>*'
+].forEach(q=>{const pais=new Map();document.querySelectorAll(q).forEach(el=>{const n=pais.get(el.parentNode)||0;pais.set(el.parentNode,n+1);el.classList.add('entra');el.style.setProperty('--i',Math.min(n,4));olho.observe(el)})})}
+}
 </script>
 </body>
 </html>
