@@ -150,7 +150,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;opacity:1;margin-left:6px
 .det h3{font-size:24px}.det p{color:rgba(255,255,255,.8);margin-top:8px;max-width:720px}
 .det .q{font:700 15px var(--tit);color:var(--ciano);white-space:nowrap}
 .reun{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin-top:28px}.reun .meio{align-self:center}
-.passo{cursor:default}.passo:hover{transform:none}.passo p{color:var(--cinza);font-size:14.5px;line-height:1.5;margin:0}
+.passo{cursor:default}.passo:hover{transform:none}.passo p{color:var(--cinza);font-size:14.5px;line-height:1.5;margin:0;text-wrap:balance}
 .reun div{padding:24px;border-radius:20px;background:#fff;border:1px solid var(--linhaC)}
 .reun b{display:block;font:700 18px var(--tit);margin-bottom:6px}
 .reun p{color:var(--cinza);font-size:16px}
@@ -552,7 +552,7 @@ $('pFam').onclick=()=>perfil('fam');$('pLib').onclick=()=>perfil('lib');$('pEmp'
 perfil('lib');
 
 /* MÉTODO */
-const PS=[['Conversa inicial','Ouvimos você para compreender a sua realidade, as suas necessidades e os seus objetivos, e apresentamos a nossa metodologia de trabalho.','Primeira reunião'],['Diagnóstico','Mapeamos as informações relevantes e identificamos riscos, necessidades e oportunidades.','Primeira reunião'],['Estudo técnico','Analisamos os dados e estruturamos estratégias compatíveis com a realidade identificada.','Entre as reuniões'],['Apresentação do planejamento','Explicamos as conclusões, as alternativas e os instrumentos possíveis.','Segunda reunião'],['Implementação e acompanhamento','Você decide como implementar. A ATHOS One pode apoiar a contratação e acompanhar as revisões, conforme o escopo acordado.','Sempre']];
+const PS=[['Escuta Ativa','Conhecemos a sua realidade, os seus objetivos e prioridades.','Primeira reunião'],['Mapeamento de Riscos','Identificamos riscos, necessidades e oportunidades.','Primeira reunião'],['Diagnóstico 360°','Estruturamos o planejamento e explicamos as alternativas.','Entre as reuniões'],['Implementação da Estratégia','Você decide, e nós apoiamos a contratação.','Segunda reunião'],['Assessoria Contínua','Acompanhamos o seu planejamento ao longo do tempo.','Sempre']];
 const ps=$('passos');
 ps.innerHTML=PS.map((s,k)=>`<div class="passo"><span class="n">${k+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
